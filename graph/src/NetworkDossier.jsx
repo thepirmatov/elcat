@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState, useCallback } from "react";
 import { Landmark, Building2, Briefcase, ShieldAlert, Scale, Gavel, Router, Wifi, Smartphone, Cable, Network, Globe, Share2, Globe2, History, Satellite, Circle } from "lucide-react";
 const Icons = { Landmark, Building2, Briefcase, ShieldAlert, Scale, Gavel, Router, Wifi, Smartphone, Cable, Network, Globe, Share2, Globe2, History, Satellite, Circle };
-import { Search, Plus, Minus, RotateCcw, Tag, X, ExternalLink, Link2, CalendarDays, Activity, List, Network as NetIcon, Copy, Check } from "lucide-react";
+import { Home, Search, Plus, Minus, RotateCcw, Tag, X, ExternalLink, Link2, CalendarDays, Activity, List, Network as NetIcon, Copy, Check } from "lucide-react";
 import { NODES, EDGES, FACTIONS, REL } from "./data.js";
 import { analyse } from "./analysis.js";
 
@@ -26,7 +26,8 @@ const UI = {
   graph: { ru: "Граф", en: "Graph", ky: "Граф" },
   copy: { ru: "Копировать с источниками", en: "Copy with sources", ky: "Булактары менен көчүрүү" },
   method: { ru: "Связи — из BGP (RIPEstat, RIPE Atlas) и официальных документов. Размер узла — центральность по посредничеству; сообщества — метод распространения меток.", en: "Links come from BGP (RIPEstat, RIPE Atlas) and official documents. Node size = betweenness centrality; communities = label propagation.", ky: "Байланыштар BGP (RIPEstat, RIPE Atlas) жана расмий документтерден. Түйүндүн өлчөмү — ортомчулук борборлуулугу; жамааттар — белги таратуу ыкмасы." },
-  back: { ru: "← к исследованию", en: "← back to the research", ky: "← изилдөөгө кайтуу" },
+  back: { ru: "На главную", en: "Back to the main page", ky: "Башкы бетке" },
+  home: { ru: "Главная", en: "Home", ky: "Башкы бет" },
   none: { ru: "Ничего не найдено", en: "No matches", ky: "Эч нерсе табылган жок" },
   status: {
     official_text: { ru: "Официальный текст", en: "Official text", ky: "Расмий текст" }, official_press: { ru: "Официальное сообщение", en: "Official statement", ky: "Расмий билдирүү" },
@@ -263,7 +264,7 @@ export default function NetworkDossier({ lang: initialLang = "ru", backHref = "i
       <div className="absolute left-0 right-0 top-0 z-20 p-2 sm:p-3">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 rounded-2xl border border-ink-700 bg-ink-900/85 p-2 shadow-2xl shadow-black/40 backdrop-blur-md">
           <div className="flex items-center gap-2">
-            <a href={backHref + "?lang=" + lang} className="hidden shrink-0 font-mono text-[11px] text-slate-400 hover:text-white sm:block">{L(UI.back)}</a>
+            <a href={backHref + "?lang=" + lang} title={L(UI.back)} aria-label={L(UI.back)} className="flex shrink-0 items-center gap-1.5 rounded-full border border-ink-600 px-2.5 py-1 font-mono text-[11px] text-slate-300 hover:border-cyan-500/60 hover:text-white"><Home size={14} /><span className="hidden sm:inline">{L(UI.home)}</span></a>
             <h1 className="min-w-0 flex-1 truncate font-display text-sm font-bold uppercase tracking-[0.08em] text-white sm:text-base">{L(UI.title)}</h1>
             <div className="flex shrink-0 rounded-full border border-ink-600 p-0.5 font-mono text-[11px]">
               {["ru", "ky", "en"].map(l => <button key={l} onClick={() => setLanguage(l)} aria-pressed={lang === l} className={"rounded-full px-2 py-0.5 uppercase " + (lang === l ? "bg-white text-ink-950" : "text-slate-400 hover:text-white")}>{l}</button>)}

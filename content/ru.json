@@ -12,7 +12,8 @@
    "impact": "Последствия",
    "open": "Открытые вопросы",
    "sources": "Источники",
-   "contribute": "Ваш замер"
+   "contribute": "Ваш замер",
+   "overview": "Главная"
   },
   "status": {
    "official_text": "Официальный текст",
@@ -78,7 +79,12 @@
   },
   "dossier_kicker": "Интерактивное досье",
   "dossier_cta": "Открыть схему связей: государство → ЭлКат → операторы → зарубежные провайдеры",
-  "dossier_sub": "27 участников, 40+ связей, у каждой — дата, заметки и источники. Поиск, фильтры, масштаб."
+  "dossier_sub": "27 участников, 40+ связей, у каждой — дата, заметки и источники. Поиск, фильтры, масштаб.",
+  "explore": "Подробнее по темам",
+  "key_findings": "Ключевые выводы",
+  "countdown_k": "До срока по постановлению № 756",
+  "days": "дней",
+  "dossier_short": "Досье"
  },
  "summary": {
   "title": "Один шлюз на всю страну?",
@@ -712,5 +718,139 @@
   "31500": {
    "note": "Провайдер ЭлКат в 2025; в ноябре 2026 не виден."
   }
+ },
+ "speed": {
+  "q": "Интернет стал медленнее. Виноват ЭлКат?",
+  "lede": "Короткий ответ — по открытым данным, а затем подробности. Мы не обвиняем и не оправдываем: показываем, что измерено.",
+  "answer": [
+   {
+    "k": "know",
+    "t": "Что известно",
+    "x": "Почти весь международный трафик страны (86% адресов) теперь идёт через одну госкомпанию — ЭлКат. Массовые жалобы на скорость появились сразу после начала монополии (сентябрь 2025) и после постановления № 756 (ноябрь 2026).",
+    "src": [
+     "data/asn-map.json",
+     "https://24.kg/obschestvo/344596_polzovateli_massovo_jaluyutsya_nanbsprezkoe_padenie_skorosti_interneta_vnbspkyirgyizstane/"
+    ],
+    "status": "measured"
+   },
+   {
+    "k": "data",
+    "t": "Что показывают замеры",
+    "x": "Средняя скорость домашнего интернета продолжает расти, но медленнее (+26% за год против +52% до монополии). Мобильный — около 50 Мбит/с без изменений. Признаков вечерней перегрузки на каналах ЭлКат мы не нашли, но у отдельных зондов MEGA и Aknet выросли потери пакетов.",
+    "src": [
+     "data/measurements/ookla-kg-quarterly-2024Q1-2026Q3.json",
+     "data/measurements/atlas-ping-peak-vs-night.json"
+    ],
+    "status": "measured"
+   },
+   {
+    "k": "unknown",
+    "t": "Чего мы не знаем",
+    "x": "Открытые данные не делят скорость по операторам и не отделяют проблемы шлюза ЭлКат от проблем сетей операторов. ЭлКат говорит, что магистраль в порядке; операторы ссылаются на нагрузку и аварии.",
+    "src": [
+     "https://economist.kg/technology/2026/12/01/elkat-snizhenie-skorosti-interneta/",
+     "https://kaktus.media/doc/557766_chto_govoriat_sotovye_operatory_kr_o_snijenii_kachestva_i_skorosti_interneta.html"
+    ],
+    "status": "media"
+   },
+   {
+    "k": "do",
+    "t": "Чем вы можете помочь",
+    "x": "Сделайте замер скорости и добавьте его анонимно — так появятся данные по каждому оператору и району.",
+    "src": [],
+    "status": ""
+   }
+  ],
+  "pick": "Выберите своего оператора",
+  "pick_sub": "Как ваш оператор выходит в мировой интернет (по данным BGP на 29.11.2026) и что было измерено.",
+  "routes": {
+   "elcat": "Только через ЭлКат",
+   "partial": "Частично через ЭлКат",
+   "bypass": "В основном мимо ЭлКат"
+  },
+  "cta": "Добавить мой замер",
+  "bigger": "Главное — не только скорость",
+  "bigger_sub": "Монополия означает, что выход страны в интернет теперь в одних руках. Вот почему это важно.",
+  "ops": [
+   {
+    "id": "mega",
+    "name": "MEGA",
+    "route": "elcat",
+    "note": "Весь международный трафик покупает у ЭлКат (подтвердил глава ЭлКат). Зонд RIPE Atlas в сети MEGA: потери пакетов выросли с 0,08% (июнь 2025) до 7% (ноябрь 2026) — один зонд, не вся сеть.",
+    "src": [
+     "https://economist.kg/technology/2026/12/01/elkat-snizhenie-skorosti-interneta/",
+     "data/measurements/atlas-ping-peak-vs-night.json"
+    ]
+   },
+   {
+    "id": "beeline",
+    "name": "Beeline",
+    "route": "bypass",
+    "note": "Сохраняет прямой канал в Казахстан (TNS-Plus); 17 из 18 блоков адресов видны только через него. ЭлКат — второй провайдер с февраля 2026. Зонда Atlas в сети нет.",
+    "src": [
+     "https://economist.kg/technology/2026/12/01/elkat-snizhenie-skorosti-interneta/",
+     "https://stat.ripe.net/data/asn-neighbours/data.json?resource=AS41329"
+    ]
+   },
+   {
+    "id": "o",
+    "name": "O!",
+    "route": "partial",
+    "note": "Главный выход — через частный IPNET, второй — через ЭлКат («О! берёт у ЭлКат часть трафика»). Зонды Atlas в сети О!: потери ниже 1%.",
+    "src": [
+     "https://economist.kg/technology/2026/12/01/elkat-snizhenie-skorosti-interneta/",
+     "data/routing/atlas-outbound-2026-12-01.json"
+    ]
+   },
+   {
+    "id": "aknet",
+    "name": "Aknet",
+    "route": "elcat",
+    "note": "Принадлежит ЭлКат на 100%; выход только через ЭлКат с октября 2025. Зонд Atlas: потери 21% в ноябре 2026 — один зонд.",
+    "src": [
+     "data/routing/upstream-history.json",
+     "data/measurements/atlas-ping-peak-vs-night.json"
+    ]
+   },
+   {
+    "id": "megaline",
+    "name": "Mega-Line",
+    "route": "elcat",
+    "note": "Только через ЭлКат с декабря 2025. 7 зондов Atlas: потери 0,6–1,9%, вечерней перегрузки нет.",
+    "src": [
+     "data/routing/upstream-history.json",
+     "data/measurements/atlas-ping-peak-vs-night.json"
+    ]
+   },
+   {
+    "id": "kt",
+    "name": "Кыргызтелеком",
+    "route": "elcat",
+    "note": "Только через ЭлКат с августа 2026. 2 зонда Atlas: потери около 0,5%.",
+    "src": [
+     "data/routing/upstream-history.json",
+     "data/measurements/atlas-ping-peak-vs-night.json"
+    ]
+   },
+   {
+    "id": "saima",
+    "name": "Saima",
+    "route": "bypass",
+    "note": "Выходит через О!, а значит в основном через IPNET; 33 из 58 блоков адресов — мимо ЭлКат.",
+    "src": [
+     "https://stat.ripe.net/data/asn-neighbours/data.json?resource=AS29061"
+    ]
+   },
+   {
+    "id": "elcathome",
+    "name": "ElCat Home",
+    "route": "elcat",
+    "note": "Домашний интернет самого ЭлКат. Зонд Atlas ЭлКат: потери 0–0,6%.",
+    "src": [
+     "https://www.elcat.kg/en/rate",
+     "data/measurements/atlas-ping-peak-vs-night.json"
+    ]
+   }
+  ]
  }
 }

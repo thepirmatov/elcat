@@ -13,7 +13,8 @@
    "impact": "Таасири",
    "open": "Ачык суроолор",
    "sources": "Булактар",
-   "contribute": "Сиздин өлчөө"
+   "contribute": "Сиздин өлчөө",
+   "overview": "Башкы"
   },
   "status": {
    "official_text": "Расмий текст",
@@ -79,7 +80,12 @@
   },
   "dossier_kicker": "Интерактивдүү досье",
   "dossier_cta": "Байланыштар схемасын ачуу: мамлекет → ЭлКат → операторлор → чет элдик провайдерлер",
-  "dossier_sub": "27 катышуучу, 40+ байланыш, ар биринде дата, жазуулар жана булактар. Издөө, чыпкалар, масштаб."
+  "dossier_sub": "27 катышуучу, 40+ байланыш, ар биринде дата, жазуулар жана булактар. Издөө, чыпкалар, масштаб.",
+  "explore": "Темалар боюнча кененирээк",
+  "key_findings": "Негизги корутундулар",
+  "countdown_k": "№ 756 токтом боюнча мөөнөткө чейин",
+  "days": "күн",
+  "dossier_short": "Досье"
  },
  "phrases": {
   " пиров RIS": " RIS пири",
@@ -754,5 +760,139 @@
   "31500": {
    "note": "2025-жылы ЭлКаттын провайдери; 2026-ж. ноябрда көрүнбөйт."
   }
+ },
+ "speed": {
+  "q": "Интернет жайлады. ЭлКат күнөөлүүбү?",
+  "lede": "Адегенде ачык маалыматтар боюнча кыска жооп, андан кийин чоо-жайы. Биз эч кимди айыптабайбыз жана актабайбыз: өлчөнгөндү көрсөтөбүз.",
+  "answer": [
+   {
+    "k": "know",
+    "t": "Эмне белгилүү",
+    "x": "Өлкөнүн эл аралык трафигинин дээрлик баары (даректердин 86%) азыр бир мамлекеттик компания — ЭлКат аркылуу өтөт. Ылдамдык боюнча массалык даттануулар монополия башталгандан кийин дароо (2025-ж. сентябрь) жана № 756 токтомдон кийин (2026-ж. ноябрь) пайда болгон.",
+    "src": [
+     "data/asn-map.json",
+     "https://24.kg/obschestvo/344596_polzovateli_massovo_jaluyutsya_nanbsprezkoe_padenie_skorosti_interneta_vnbspkyirgyizstane/"
+    ],
+    "status": "measured"
+   },
+   {
+    "k": "data",
+    "t": "Өлчөөлөр эмнени көрсөтөт",
+    "x": "Үй интернетинин орточо ылдамдыгы өсүүдө, бирок жайыраак (монополияга чейинки +52%дын ордуна жылына +26%). Мобилдик — болжол менен 50 Мбит/с, өзгөрүүсүз. ЭлКаттын каналдарында кечки жүктөлүштүн белгилерин тапкан жокпуз, бирок MEGA жана Aknet'тин айрым зонддорунда пакеттердин жоголушу көбөйгөн.",
+    "src": [
+     "data/measurements/ookla-kg-quarterly-2024Q1-2026Q3.json",
+     "data/measurements/atlas-ping-peak-vs-night.json"
+    ],
+    "status": "measured"
+   },
+   {
+    "k": "unknown",
+    "t": "Эмнени билбейбиз",
+    "x": "Ачык маалыматтар ылдамдыкты операторлор боюнча бөлбөйт жана ЭлКат шлюзундагы көйгөйлөрдү операторлордун тармактарындагы көйгөйлөрдөн ажырата албайт. ЭлКат магистраль жакшы дейт; операторлор жүктөмгө жана кырсыктарга шилтеме кылышат.",
+    "src": [
+     "https://economist.kg/technology/2026/12/01/elkat-snizhenie-skorosti-interneta/",
+     "https://kaktus.media/doc/557766_chto_govoriat_sotovye_operatory_kr_o_snijenii_kachestva_i_skorosti_interneta.html"
+    ],
+    "status": "media"
+   },
+   {
+    "k": "do",
+    "t": "Кантип жардам бере аласыз",
+    "x": "Ылдамдыкты өлчөп, жашырын кошуңуз — ошондо ар бир оператор жана район боюнча маалымат пайда болот.",
+    "src": [],
+    "status": ""
+   }
+  ],
+  "pick": "Операторуңузду тандаңыз",
+  "pick_sub": "Операторуңуз дүйнөлүк интернетке кантип чыгат (BGP маалыматы, 29.11.2026) жана эмне өлчөнгөн.",
+  "routes": {
+   "elcat": "ЭлКат аркылуу гана",
+   "partial": "Жарым-жартылай ЭлКат аркылуу",
+   "bypass": "Негизинен ЭлКатты айланып"
+  },
+  "cta": "Өлчөөмдү кошуу",
+  "bigger": "Маселе ылдамдыкта гана эмес",
+  "bigger_sub": "Монополия өлкөнүн интернетке чыгуусу азыр бир колдо экенин билдирет. Мына эмне үчүн бул маанилүү.",
+  "ops": [
+   {
+    "id": "mega",
+    "name": "MEGA",
+    "route": "elcat",
+    "note": "Бардык эл аралык трафикти ЭлКаттан сатып алат (ЭлКаттын жетекчиси ырастаган). MEGA тармагындагы RIPE Atlas зонду: пакеттердин жоголушу 0,08%дан (2025-ж. июнь) 7%га (2026-ж. ноябрь) өскөн — бир зонд, бүт тармак эмес.",
+    "src": [
+     "https://economist.kg/technology/2026/12/01/elkat-snizhenie-skorosti-interneta/",
+     "data/measurements/atlas-ping-peak-vs-night.json"
+    ]
+   },
+   {
+    "id": "beeline",
+    "name": "Beeline",
+    "route": "bypass",
+    "note": "Казакстанга түз каналын сактайт (TNS-Plus); 18 дарек блогунун 17си ал аркылуу гана көрүнөт. ЭлКат 2026-ж. февралдан экинчи провайдер. Бул тармакта Atlas зонду жок.",
+    "src": [
+     "https://economist.kg/technology/2026/12/01/elkat-snizhenie-skorosti-interneta/",
+     "https://stat.ripe.net/data/asn-neighbours/data.json?resource=AS41329"
+    ]
+   },
+   {
+    "id": "o",
+    "name": "O!",
+    "route": "partial",
+    "note": "Негизги чыгуу — жеке IPNET аркылуу, экинчиси — ЭлКат аркылуу («О! ЭлКаттан трафиктин бир бөлүгүн алат»). О! тармагындагы Atlas зонддору: жоготуулар 1%дан төмөн.",
+    "src": [
+     "https://economist.kg/technology/2026/12/01/elkat-snizhenie-skorosti-interneta/",
+     "data/routing/atlas-outbound-2026-12-01.json"
+    ]
+   },
+   {
+    "id": "aknet",
+    "name": "Aknet",
+    "route": "elcat",
+    "note": "100% ЭлКатка таандык; 2025-ж. октябрдан ЭлКат аркылуу гана чыгат. Atlas зонду: 2026-ж. ноябрда 21% жоготуу — бир зонд.",
+    "src": [
+     "data/routing/upstream-history.json",
+     "data/measurements/atlas-ping-peak-vs-night.json"
+    ]
+   },
+   {
+    "id": "megaline",
+    "name": "Mega-Line",
+    "route": "elcat",
+    "note": "2025-ж. декабрдан ЭлКат аркылуу гана. 7 Atlas зонду: жоготуулар 0,6–1,9%, кечки жүктөлүш жок.",
+    "src": [
+     "data/routing/upstream-history.json",
+     "data/measurements/atlas-ping-peak-vs-night.json"
+    ]
+   },
+   {
+    "id": "kt",
+    "name": "Кыргызтелеком",
+    "route": "elcat",
+    "note": "2026-ж. августтан ЭлКат аркылуу гана. 2 Atlas зонду: жоготуулар болжол менен 0,5%.",
+    "src": [
+     "data/routing/upstream-history.json",
+     "data/measurements/atlas-ping-peak-vs-night.json"
+    ]
+   },
+   {
+    "id": "saima",
+    "name": "Saima",
+    "route": "bypass",
+    "note": "О! аркылуу, демек негизинен IPNET аркылуу чыгат; 58 дарек блогунун 33ү ЭлКатты айланып өтөт.",
+    "src": [
+     "https://stat.ripe.net/data/asn-neighbours/data.json?resource=AS29061"
+    ]
+   },
+   {
+    "id": "elcathome",
+    "name": "ElCat Home",
+    "route": "elcat",
+    "note": "ЭлКаттын өзүнүн үй интернети. ЭлКаттын Atlas зонду: жоготуулар 0–0,6%.",
+    "src": [
+     "https://www.elcat.kg/en/rate",
+     "data/measurements/atlas-ping-peak-vs-night.json"
+    ]
+   }
+  ]
  }
 }

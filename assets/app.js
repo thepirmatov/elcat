@@ -159,16 +159,64 @@
   const catLabel = k => { const v = CATL[k]; return typeof v === "string" ? v : (v[lang] || v.ru); };
 
   // ---------- sections ----------
-  const SECTIONS = ["summary", "timeline", "network", "legal", "precedents", "impact", "open", "contribute", "sources"];
+  const SECTIONS = ["overview", "network", "legal", "timeline", "precedents", "impact", "open", "contribute", "sources"];
+  const TOPIC = { overview: "overview", network: "network", legal: "legal", timeline: "timeline", precedents: "precedents", impact: "impact", open: "open", contribute: "contribute", sources: "sources" };
 
-  function renderSummary() {
-    const s = T("summary");
-    const k = s.kpis.map(x => "<div class='card kpi'><div class='v'>" + esc(x.value) + "</div><div class='l'>" + esc(x.label) + "</div><div class='meta'>" + badge(x.status) + "</div>" + chips(x.src) + "</div>").join("");
-    const pts = s.points.map((p, i) => reg({ id: "S" + (i + 1), text: p.text, status: p.status, src: p.src })).join("");
-    return "<section class='hero' id='summary'><div class='wrap'><div class='kicker'>" + esc(T("ui.updated")) + " · " + esc(fdate(D.config.data_updated)) + "</div><h1>" + esc(s.title) + "</h1><p class='lede'>" + esc(s.lede) + "</p>" +
-      (T("ui.lang_note") ? "<p class='langnote'>" + esc(T("ui.lang_note")) + "</p>" : "") +
-      "<div class='grid g2 g3l'>" + k + "</div><div class='grid g2' style='margin-top:12px'>" + pts + "</div></div></section>";
+  // ---------- dashboard home ----------
+  const NUMRE = /-?\d+(?:[.,]\d+)?/;
+  const countSpan = v => { const m = String(v).match(NUMRE); if (!m) return esc(v); const pre = String(v).slice(0, m.index), post = String(v).slice(m.index + m[0].length); return esc(pre) + "<span class='cu' data-to='" + m[0] + "'>" + esc(m[0]) + "</span>" + esc(post); };
+  const daysTo = iso => Math.max(0, Math.ceil((new Date(iso + "T00:00:00+06:00") - new Date()) / 86400000));
+  let donutKey = "after";
+  function donutSVG(v) {
+    const segs = [{ k: "elcat_only", c: "var(--d1)", l: T("ui.via_elcat") }, { k: "mixed", c: "var(--d2)", l: T("ui.mixed") }, { k: "no_elcat", c: "var(--d3)", l: T("ui.bypass") }];
+    const tot = segs.reduce((a, x) => a + (v[x.k] || 0), 0); let acc = 0, arcs = "";
+    segs.forEach((x, i) => { const pct = 100 * (v[x.k] || 0) / tot; if (pct <= 0) return; arcs += "<circle class='arc' r='42' cx='60' cy='60' pathLength='100' stroke='" + x.c + "' stroke-dasharray='" + Math.max(0, pct - 0.8).toFixed(2) + " " + (100 - Math.max(0, pct - 0.8)).toFixed(2) + "' stroke-dashoffset='" + (-acc).toFixed(2) + "' style='--d:" + (i * 0.15) + "s' data-tip='" + esc("<b>" + x.l + "</b>: " + nf(pct) + "% (" + (v[x.k] || 0) + " /24)") + "'/>"; acc += pct; });
+    const main = 100 * (v.elcat_only || 0) / tot;
+    return "<div class='donut'><svg viewBox='0 0 120 120' role='img' aria-label='donut'><circle r='42' cx='60' cy='60' class='track'/>" + arcs + "<text x='60' y='60' text-anchor='middle' class='dv'>" + nf(main, 0) + "%</text><text x='60' y='76' text-anchor='middle' class='dl'>" + esc(T("ui.via_elcat")) + "</text></svg>" +
+      "<ul class='dlegend'>" + segs.map(x => "<li><i style='background:" + x.c + "'></i><span>" + esc(x.l) + "</span><b>" + nf(100 * (v[x.k] || 0) / tot) + "%</b></li>").join("") + "</ul></div>";
   }
+  function barsHTML(rows, color) {
+    const max = Math.max(...rows.map(r => r.v));
+    return "<ul class='hbars'>" + rows.map((r, i) => "<li><span class='hb-l'>" + esc(r.l) + "</span><span class='hb-t'><span class='hb-f' style='width:" + (100 * r.v / max).toFixed(1) + "%;background:" + color + ";--d:" + (i * 0.07) + "s'></span></span><b>" + nf(r.v) + "%</b></li>").join("") + "</ul>";
+  }
+  function sparkSVG(a, b) {
+    const w = 300, h = 90, all = a.concat(b), mx = Math.max(...all) * 1.1;
+    const pts = arr => arr.map((v, i) => (i * w / (arr.length - 1)).toFixed(1) + "," + (h - h * v / mx).toFixed(1)).join(" ");
+    return "<svg viewBox='0 0 " + w + " " + (h + 4) + "' class='spark' preserveAspectRatio='none' aria-hidden='true'><polyline class='draw' points='" + pts(a) + "' stroke='var(--d1)'/><polyline class='draw' points='" + pts(b) + "' stroke='var(--d3)' style='--d:.2s'/></svg>";
+  }
+  function renderOverview() {
+    const s = T("summary"), hm = D.asn.headline;
+    const kpiTopic = ["network", "network", "legal", "timeline", "impact", "precedents"];
+    const kpis = s.kpis.map((x, i) => i === 3 ? "" : "<div class='card tile' data-t='" + kpiTopic[i] + "' style='--i:" + i + "'><div class='v'>" + countSpan(x.value) + "</div><div class='l'>" + esc(x.label) + "</div><div class='meta'>" + badge(x.status) + "</div>" + chips(x.src) + "</div>").join("");
+    const days = daysTo("2027-01-27");
+    const cd = "<div class='card tile tile-cd' data-t='timeline' style='--i:3'><div class='kick'>" + esc(T("ui.countdown_k")) + "</div><div class='v'><span class='cu' data-to='" + days + "'>" + days + "</span> <small>" + esc(T("ui.days")) + "</small></div><div class='l'>" + esc(s.kpis[3].label) + "</div><div class='meta'>" + badge(s.kpis[3].status) + "</div>" + chips(s.kpis[3].src) + "</div>";
+    const fo = hm.foreign_handoff_as_share_of_paths.current_2026_11_29;
+    const fbars = Object.entries(fo).slice(0, 5).map(([k, v]) => ({ l: k.replace(/^\d+ /, ""), v }));
+    const ok = D.ookla.data, fx = ok.filter(r => r.type === "fixed").map(r => r.kyrgyzstan.down_mbps), mb = ok.filter(r => r.type === "mobile").map(r => r.kyrgyzstan.down_mbps);
+    const charts3 =
+      "<div class='card tile tile-chart' data-t='network' style='--i:6'><div class='th'><h3>" + esc(T("charts.dependence.title")) + "</h3><div class='tabs' role='group'><button data-donut='before' aria-pressed='" + (donutKey === "before") + "'>" + esc(T("ui.before")) + "</button><button data-donut='after' aria-pressed='" + (donutKey === "after") + "'>" + esc(T("ui.after")) + "</button></div></div><div id='donut-host'>" + donutSVG(donutKey === "after" ? hm.current_2026_11_29 : hm.baseline_2025_06_01) + "</div>" + chips(["data/asn-map.json"]) + "</div>" +
+      "<div class='card tile tile-chart' data-t='network' style='--i:7;--shade:9'><div class='th'><h3>" + esc(T("charts.foreign.title")) + "</h3><span class='pill'>" + esc(T("ui.after")) + "</span></div>" + barsHTML(fbars, "var(--d1)") + chips(["data/asn-map.json"]) + "</div>" +
+      "<div class='card tile tile-chart' data-t='impact' style='--i:8'><div class='th'><h3>" + esc(T("charts.speeds.title")) + "</h3><span class='pill'>2024–2026</span></div><div class='sparkrow'><div><div class='v sm'><span class='cu' data-to='" + nf(fx[fx.length - 1], 0) + "'>" + nf(fx[fx.length - 1], 0) + "</span> <small>" + esc(T("ui.mbps")) + "</small></div><div class='l'><i class='dot' style='background:var(--d1)'></i>" + esc(T("ui.fixed")) + "</div></div><div><div class='v sm'><span class='cu' data-to='" + nf(mb[mb.length - 1], 0) + "'>" + nf(mb[mb.length - 1], 0) + "</span> <small>" + esc(T("ui.mbps")) + "</small></div><div class='l'><i class='dot' style='background:var(--d3)'></i>" + esc(T("ui.mobile")) + "</div></div></div>" + sparkSVG(fx, mb) + chips(["data/measurements/ookla-kg-quarterly-2024Q1-2026Q3.json"]) + "</div>";
+    const dossier = "<a class='card tile tile-dossier' href='dossier.html?lang=" + lang + "' style='--i:9'><span class='kick'>" + esc(T("ui.dossier_kicker")) + "</span><span class='dt'>" + esc(T("ui.dossier_cta")) + "</span><span class='ds'>" + esc(T("ui.dossier_sub")) + "</span><span class='go'>→</span></a>";
+    const counts = { network: D.asn.findings.length, legal: D.legal.powers.length, timeline: timelineItems().length, precedents: D.precedents.events.length, impact: D.impact.hypothesis_preferential_capacity.evidence_for.length + D.impact.hypothesis_preferential_capacity.evidence_against.length, open: (T("open") || []).length, contribute: "", sources: D.sources.length };
+    const explore = SECTIONS.slice(1).map((v, i) => "<a class='card tile tile-x' data-t='" + v + "' href='#/" + v + "' style='--i:" + (10 + i) + "'><span class='xn'>" + esc(String(counts[v])) + "</span><span class='xt'>" + esc(T("ui.nav." + v)) + "</span><span class='xs'>" + esc(String(T("sections." + v + ".intro")).split(/(?<=[.!?])\s/)[0]) + "</span></a>").join("");
+    const pts = s.points.map((p, i) => "<div class='kf' style='--i:" + i + "'>" + reg({ id: "S" + (i + 1), text: p.text, status: p.status, src: p.src }) + "</div>").join("");
+    const sp = T("speed");
+    const aTopic = { know: "network", data: "impact", unknown: "open", do: "contribute" };
+    const answer = sp.answer.map((a, i) => "<div class='card tile ans' data-t='" + aTopic[a.k] + "' style='--i:" + i + "'><div class='kick'>" + esc(a.t) + "</div><p>" + esc(a.x) + "</p>" + (a.status ? "<div class='meta'>" + badge(a.status) + "</div>" : "") + chips(a.src) +
+      (a.k === "do" ? "<a class='btn cta' href='#/contribute'>" + esc(sp.cta) + " →</a>" : "") + "</div>").join("");
+    const speedTile = charts3.split("<div class='card tile tile-chart' data-t='impact'")[1];
+    const ops = sp.ops.map((o, i) => "<details class='card tile op' data-route='" + o.route + "' style='--i:" + i + "'><summary><span class='on'>" + esc(o.name) + "</span><span class='rt'><i></i>" + esc(sp.routes[o.route]) + "</span></summary><p>" + esc(o.note) + "</p>" + chips(o.src) + "</details>").join("");
+    return "<section class='view hero' id='overview' data-t='overview'><div class='wrap'><div class='kicker'>" + esc(T("ui.updated")) + " · " + esc(fdate(D.config.data_updated)) + "</div><h1>" + esc(sp.q) + "</h1><p class='lede'>" + esc(sp.lede) + "</p>" +
+      (T("ui.lang_note") ? "<p class='langnote'>" + esc(T("ui.lang_note")) + "</p>" : "") +
+      "<div class='dash dash-a'>" + answer + "<div class='card tile tile-chart' data-t='impact'" + speedTile + "</div>" +
+      "<h2 class='dh'>" + esc(sp.pick) + "</h2><p class='dsub'>" + esc(sp.pick_sub) + "</p><div class='oplegend'>" + ["elcat", "partial", "bypass"].map(r => "<span data-route='" + r + "'><i></i>" + esc(sp.routes[r]) + "</span>").join("") + "</div><div class='dash dash-ops'>" + ops + "</div>" +
+      "<h2 class='dh'>" + esc(sp.bigger) + "</h2><p class='dsub'>" + esc(sp.bigger_sub) + "</p>" +
+      "<div class='dash'>" + kpis + cd + charts3.split("<div class='card tile tile-chart' data-t='impact'")[0] + dossier + "</div>" +
+      "<h2 class='dh'>" + esc(T("ui.explore")) + "</h2><div class='dash dash-x'>" + explore + "</div>" +
+      "<h2 class='dh'>" + esc(T("ui.key_findings")) + "</h2><div class='kfrow'>" + pts + "</div></div></section>";
+  }
+  document.addEventListener("click", e => { const b = e.target.closest("[data-donut]"); if (!b) return; donutKey = b.dataset.donut; document.querySelectorAll("[data-donut]").forEach(x => x.setAttribute("aria-pressed", x === b)); const hm = D.asn.headline; document.getElementById("donut-host").innerHTML = donutSVG(donutKey === "after" ? hm.current_2026_11_29 : hm.baseline_2025_06_01); });
 
   function timelineItems() {
     const it = [];
@@ -196,7 +244,7 @@
     document.querySelectorAll("ol.tl > li").forEach(li => { li.hidden = tlFilter !== "all" && li.dataset.kind !== tlFilter; });
   });
 
-  const block = (key, inner) => "<section class='block' id='" + key + "'><div class='wrap'><h2>" + esc(T("sections." + key + ".title")) + "</h2><p class='intro'>" + esc(T("sections." + key + ".intro")) + "</p>" + inner + "</div></section>";
+  const block = (key, inner) => "<section class='block view' data-t='" + key + "' id='" + key + "'><div class='wrap'><h2>" + esc(T("sections." + key + ".title")) + "</h2><p class='intro'>" + esc(T("sections." + key + ".intro")) + "</p>" + inner + "</div></section>";
 
   function renderNetwork() {
     const fs = D.asn.findings.map(f => reg({ id: f.id, title: TX("findings", f.id, "title", ""), text: TX("findings", f.id, "text", f.text), status: f.status, src: f.evidence }));
@@ -456,22 +504,49 @@
     document.title = T("ui.site_title");
     document.getElementById("brand-text").textContent = T("ui.site_short");
     document.querySelectorAll("#langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
-    document.getElementById("nav").innerHTML = SECTIONS.map(s => "<a href='#" + s + "' data-sec='" + s + "'>" + esc(T("ui.nav." + s)) + "</a>").join("");
+    document.getElementById("nav").innerHTML = SECTIONS.map(s => "<a href='#/" + s + "' data-sec='" + s + "' data-t='" + s + "'>" + esc(T("ui.nav." + s)) + "</a>").join("");
+    const dl = document.getElementById("dossier-link"); if (dl) { dl.href = "dossier.html?lang=" + lang; dl.title = T("ui.dossier_kicker"); const t = dl.querySelector(".dl-t"); if (t) t.textContent = T("ui.dossier_short"); }
     charts.length = 0; COPY.clear();
-    document.getElementById("app").innerHTML = renderSummary() + renderTimeline() + renderNetwork() + renderLegal() + renderPrecedents() + renderImpact() + renderOpen() + renderContribute() + renderSources();
+    document.getElementById("app").innerHTML = renderOverview() + renderTimeline() + renderNetwork() + renderLegal() + renderPrecedents() + renderImpact() + renderOpen() + renderContribute() + renderSources();
     document.getElementById("foot").innerHTML = "<p>" + esc(T("ui.footer")) + "</p><p>" + esc(T("ui.updated")) + ": " + esc(fdate(D.config.data_updated)) + (D.config.author ? " · " + esc(D.config.author) : "") + (D.config.contact ? " · " + esc(D.config.contact) : "") + "</p><p class='small'>Ookla data: Speedtest® by Ookla® Global Fixed and Mobile Network Performance Maps, CC BY-NC-SA 4.0. RIPE NCC data: RIPEstat, RIPE Atlas. IODA: Georgia Tech.</p>";
     mountCharts();
-    observe();
-    if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) setTimeout(() => el.scrollIntoView(), 50); }
+    route(true);
   }
-  let io;
-  function observe() {
-    if (io) io.disconnect();
-    io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.sec === e.target.id)); const on = document.querySelector("#nav a.on"); if (on && on.scrollIntoView) on.parentNode.scrollTo({ left: on.offsetLeft - 16, behavior: "smooth" }); } }), { rootMargin: "-40% 0px -55% 0px" });
-    SECTIONS.forEach(s => { const el = document.getElementById(s); if (el) io.observe(el); });
+  // ---------- views (one topic per screen) ----------
+  let curView = null;
+  function showView(v, keepScroll) {
+    if (!SECTIONS.includes(v)) v = "overview";
+    document.querySelectorAll("#app > section.view").forEach(sec => { sec.hidden = sec.id !== v; });
+    document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.sec === v));
+    const on = document.querySelector("#nav a.on"); if (on) on.parentNode.scrollTo({ left: on.offsetLeft - 16, behavior: curView ? "smooth" : "auto" });
+    const sec = document.getElementById(v);
+    charts.forEach(c => { if (sec.contains(c.el)) redraw(c); });
+    if (v === "network") drawNet();
+    if (!keepScroll) window.scrollTo(0, 0);
+    if (curView !== v) animateIn(sec);
+    curView = v;
+  }
+  function route(first) {
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (!h || h[0] === "/") { showView(h.slice(1) || "overview"); return; }
+    const el = document.getElementById(h);
+    if (el) { const sec = el.closest("section.view"); showView(sec ? sec.id : "overview", true); const d = el.closest("details"); if (d) d.open = true; setTimeout(() => el.scrollIntoView({ block: "start" }), first ? 80 : 10); }
+    else showView("overview");
+  }
+  window.addEventListener("hashchange", () => route(false));
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function animateIn(sec) {
+    sec.classList.remove("in"); void sec.offsetWidth; sec.classList.add("in");
+    if (reduce) return;
+    sec.querySelectorAll(".cu").forEach(el => {
+      const to = el.dataset.to, dec = (to.split(/[.,]/)[1] || "").length, sep = to.includes(",") ? "," : ".", target = parseFloat(to.replace(",", "."));
+      const t0 = performance.now(), dur = 900;
+      const step = now => { const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = (target * e).toFixed(dec).replace(".", sep); if (p < 1) requestAnimationFrame(step); else el.textContent = to; };
+      requestAnimationFrame(step);
+    });
   }
   document.getElementById("langs").addEventListener("click", e => { const b = e.target.closest("[data-lang]"); if (!b) return; lang = b.dataset.lang; store.set("lang", lang); try { const u = new URL(location.href); u.searchParams.set("lang", lang); history.replaceState(null, "", u); } catch (er) {} render(); });
-  const themes = ["auto", "light", "dark"]; let theme = store.get("theme") || "auto";
+  const themes = ["auto", "light", "dark"]; let theme = store.get("theme") || "dark";
   const applyTheme = () => { if (theme === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", theme); document.getElementById("theme").textContent = theme === "auto" ? "◐" : theme === "light" ? "☀" : "☾"; };
   document.getElementById("theme").addEventListener("click", () => { theme = themes[(themes.indexOf(theme) + 1) % 3]; store.set("theme", theme); applyTheme(); charts.forEach(redraw); drawNet(); });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { charts.forEach(redraw); drawNet(); });

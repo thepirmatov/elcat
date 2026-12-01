@@ -12,7 +12,8 @@
    "impact": "Impact",
    "open": "Open questions",
    "sources": "Sources",
-   "contribute": "Add a test"
+   "contribute": "Add a test",
+   "overview": "Overview"
   },
   "status": {
    "official_text": "Official text",
@@ -78,7 +79,12 @@
   },
   "dossier_kicker": "Interactive dossier",
   "dossier_cta": "Open the connections map: state → ElCat → operators → foreign carriers",
-  "dossier_sub": "27 parties, 40+ links, each with dates, notes and sources. Search, filters, zoom."
+  "dossier_sub": "27 parties, 40+ links, each with dates, notes and sources. Search, filters, zoom.",
+  "explore": "Explore by topic",
+  "key_findings": "Key findings",
+  "countdown_k": "Until the Resolution 756 deadline",
+  "days": "days",
+  "dossier_short": "Dossier"
  },
  "summary": {
   "title": "One gateway for a whole country?",
@@ -547,5 +553,139 @@
    "title": "Snapshot: 86% of addresses depend on ElCat alone",
    "text": "Bypasses remain via IPNET (O!, Saima, AsiaInfo, KG-IX) and Beeline's direct link to TNS-Plus."
   }
- ]
+ ],
+ "speed": {
+  "q": "The internet got slower. Is ElCat to blame?",
+  "lede": "The short answer from open data first, then the details. We don't accuse or defend anyone: we show what was measured.",
+  "answer": [
+   {
+    "k": "know",
+    "t": "What we know",
+    "x": "Almost all of the country's international traffic (86% of addresses) now goes through one state company, ElCat. Mass complaints about speed appeared right after the monopoly began (September 2025) and after Resolution No. 756 (November 2026).",
+    "src": [
+     "data/asn-map.json",
+     "https://24.kg/obschestvo/344596_polzovateli_massovo_jaluyutsya_nanbsprezkoe_padenie_skorosti_interneta_vnbspkyirgyizstane/"
+    ],
+    "status": "measured"
+   },
+   {
+    "k": "data",
+    "t": "What the measurements show",
+    "x": "Average home internet speed is still rising, but more slowly (+26% in a year vs +52% before the monopoly). Mobile stays around 50 Mbit/s. We found no sign of evening congestion on ElCat's links, but packet loss rose on individual MEGA and Aknet probes.",
+    "src": [
+     "data/measurements/ookla-kg-quarterly-2024Q1-2026Q3.json",
+     "data/measurements/atlas-ping-peak-vs-night.json"
+    ],
+    "status": "measured"
+   },
+   {
+    "k": "unknown",
+    "t": "What we don't know",
+    "x": "Open data doesn't split speed by operator, and can't separate problems at ElCat's gateway from problems inside operators' networks. ElCat says its backbone is fine; operators point to load and outages.",
+    "src": [
+     "https://economist.kg/technology/2026/12/01/elkat-snizhenie-skorosti-interneta/",
+     "https://kaktus.media/doc/557766_chto_govoriat_sotovye_operatory_kr_o_snijenii_kachestva_i_skorosti_interneta.html"
+    ],
+    "status": "media"
+   },
+   {
+    "k": "do",
+    "t": "How you can help",
+    "x": "Run a speed test and add it anonymously. That builds the per-operator, per-district data nobody has yet.",
+    "src": [],
+    "status": ""
+   }
+  ],
+  "pick": "Pick your operator",
+  "pick_sub": "How your operator reaches the global internet (BGP data, 29 Nov 2026) and what was measured.",
+  "routes": {
+   "elcat": "Only through ElCat",
+   "partial": "Partly through ElCat",
+   "bypass": "Mostly bypasses ElCat"
+  },
+  "cta": "Add my speed test",
+  "bigger": "It's not only about speed",
+  "bigger_sub": "The monopoly means the country's connection to the internet is now in one pair of hands. Here's why that matters.",
+  "ops": [
+   {
+    "id": "mega",
+    "name": "MEGA",
+    "route": "elcat",
+    "note": "Buys all international traffic from ElCat (confirmed by ElCat's CEO). RIPE Atlas probe on MEGA: packet loss rose from 0.08% (June 2025) to 7% (Nov 2026) — one probe, not the whole network.",
+    "src": [
+     "https://economist.kg/technology/2026/12/01/elkat-snizhenie-skorosti-interneta/",
+     "data/measurements/atlas-ping-peak-vs-night.json"
+    ]
+   },
+   {
+    "id": "beeline",
+    "name": "Beeline",
+    "route": "bypass",
+    "note": "Keeps a direct link to Kazakhstan (TNS-Plus); 17 of 18 address blocks are seen only through it. ElCat is a second upstream since Feb 2026. No Atlas probe on this network.",
+    "src": [
+     "https://economist.kg/technology/2026/12/01/elkat-snizhenie-skorosti-interneta/",
+     "https://stat.ripe.net/data/asn-neighbours/data.json?resource=AS41329"
+    ]
+   },
+   {
+    "id": "o",
+    "name": "O!",
+    "route": "partial",
+    "note": "Main exit through the private IPNET, second through ElCat ('O! buys part of its traffic from ElCat'). Atlas probes on O!: loss below 1%.",
+    "src": [
+     "https://economist.kg/technology/2026/12/01/elkat-snizhenie-skorosti-interneta/",
+     "data/routing/atlas-outbound-2026-12-01.json"
+    ]
+   },
+   {
+    "id": "aknet",
+    "name": "Aknet",
+    "route": "elcat",
+    "note": "100% owned by ElCat; exits only via ElCat since Oct 2025. Atlas probe: 21% loss in Nov 2026 — one probe.",
+    "src": [
+     "data/routing/upstream-history.json",
+     "data/measurements/atlas-ping-peak-vs-night.json"
+    ]
+   },
+   {
+    "id": "megaline",
+    "name": "Mega-Line",
+    "route": "elcat",
+    "note": "Only via ElCat since Dec 2025. 7 Atlas probes: loss 0.6–1.9%, no evening congestion.",
+    "src": [
+     "data/routing/upstream-history.json",
+     "data/measurements/atlas-ping-peak-vs-night.json"
+    ]
+   },
+   {
+    "id": "kt",
+    "name": "Kyrgyztelecom",
+    "route": "elcat",
+    "note": "Only via ElCat since Aug 2026. 2 Atlas probes: loss about 0.5%.",
+    "src": [
+     "data/routing/upstream-history.json",
+     "data/measurements/atlas-ping-peak-vs-night.json"
+    ]
+   },
+   {
+    "id": "saima",
+    "name": "Saima",
+    "route": "bypass",
+    "note": "Exits via O!, so mostly via IPNET; 33 of 58 address blocks bypass ElCat.",
+    "src": [
+     "https://stat.ripe.net/data/asn-neighbours/data.json?resource=AS29061"
+    ]
+   },
+   {
+    "id": "elcathome",
+    "name": "ElCat Home",
+    "route": "elcat",
+    "note": "ElCat's own home internet. ElCat Atlas probe: loss 0–0.6%.",
+    "src": [
+     "https://www.elcat.kg/en/rate",
+     "data/measurements/atlas-ping-peak-vs-night.json"
+    ]
+   }
+  ]
+ }
 }
