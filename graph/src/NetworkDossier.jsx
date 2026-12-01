@@ -110,7 +110,7 @@ export default function NetworkDossier({ lang: initialLang = "ru", backHref = "i
   useEffect(() => { fit(); const r = () => fit(); window.addEventListener("resize", r); return () => window.removeEventListener("resize", r); }, [fit]);
   const zoomAt = (factor, cx, cy) => setView(v => { const k = Math.min(3, Math.max(0.2, v.k * factor)); const f = k / v.k; return { k, x: cx - (cx - v.x) * f, y: cy - (cy - v.y) * f }; });
   const zoomBtn = f => { const el = wrapRef.current; zoomAt(f, el.clientWidth / 2, el.clientHeight / 2); };
-  const centerOn = id => { const el = wrapRef.current; const p = pos[id]; setView(v => { const k = Math.max(v.k, 0.9); const narrow = el.clientWidth < 640; return { k: narrow ? Math.max(v.k, 0.7) : k, x: el.clientWidth / 2 - (el.clientWidth > 900 ? 180 : 0) - p.x * (narrow ? Math.max(v.k, 0.7) : k), y: (narrow ? el.clientHeight * 0.17 + 120 : el.clientHeight / 2) - p.y * (narrow ? Math.max(v.k, 0.7) : k) }; }); };
+  const centerOn = id => { const el = wrapRef.current; const p = pos[id]; setView(v => { const k = Math.max(v.k, 0.9); const narrow = el.clientWidth < 1024, kk = narrow ? Math.max(v.k, el.clientWidth < 640 ? 0.7 : 0.85) : k; return { k: kk, x: el.clientWidth / 2 - (narrow ? 0 : 180) - p.x * kk, y: (narrow ? (160 + el.clientHeight * 0.38) / 2 : el.clientHeight / 2) - p.y * kk }; }); };
 
   // pointer pan + pinch
   const ptrs = useRef(new Map()), drag = useRef(null);
@@ -386,10 +386,10 @@ export default function NetworkDossier({ lang: initialLang = "ru", backHref = "i
 
       {/* slide-over dossier */}
       <aside aria-hidden={!sel} className={"slide absolute z-30 overflow-y-auto border-ink-700 bg-ink-900/95 p-5 shadow-2xl shadow-black/60 backdrop-blur-xl transition-transform duration-300 ease-out " +
-        "inset-x-0 bottom-0 max-h-[72%] rounded-t-3xl border-t sm:inset-x-auto sm:bottom-0 sm:right-0 sm:top-0 sm:max-h-none sm:w-[400px] sm:rounded-none sm:border-l sm:border-t-0 " +
-        (sel ? "translate-y-0 sm:translate-x-0" : "translate-y-full sm:translate-x-full sm:translate-y-0")}>
+        "inset-x-0 bottom-0 max-h-[62%] rounded-t-3xl border-t lg:inset-x-auto lg:bottom-0 lg:right-0 lg:top-0 lg:max-h-none lg:w-[400px] lg:rounded-none lg:border-l lg:border-t-0 " +
+        (sel ? "translate-y-0 lg:translate-x-0" : "translate-y-full lg:translate-x-full lg:translate-y-0")}>
         <button onClick={() => setSel(null)} aria-label="Close" className="absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-full border border-ink-600 text-slate-400 hover:text-white"><X size={15} /></button>
-        <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-ink-600 sm:hidden" />
+        <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-ink-600 lg:hidden" />
         {panel}
       </aside>
     </div>

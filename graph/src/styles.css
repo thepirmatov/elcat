@@ -19,3 +19,9 @@
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
 @media (prefers-reduced-motion: reduce) { .node-g, .edge-g, .slide { transition: none !important; } }
+/* touch screens: comfortable tap targets */
+@media (pointer: coarse) {
+  .dossier-canvas button { min-height: 34px; }
+  .dossier-canvas input { min-height: 38px; font-size: 16px; } /* 16px stops iOS zoom-on-focus */
+  .dossier-canvas aside a { min-height: 38px; align-items: center; }
+}
