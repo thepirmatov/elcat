@@ -1,0 +1,384 @@
+{
+ "meta": {
+  "title": "User impact: speeds, prices, and the preferential-capacity hypothesis",
+  "checked": "2026-12-01",
+  "measurement_files": [
+   "data/measurements/ookla-kg-quarterly-2024Q1-2026Q3.json",
+   "data/measurements/atlas-ping-peak-vs-night.json"
+  ],
+  "tools": [
+   "tools/ookla_kg.py"
+  ]
+ },
+ "speeds": {
+  "ookla_open_data": {
+   "status": "measured",
+   "source": "https://github.com/teamookla/ookla-open-data",
+   "license": "CC BY-NC-SA 4.0 (attribution required, non-commercial)",
+   "method": "Zoom-16 tiles inside a simplified KG border, test-weighted mean per quarter",
+   "important_caveat": "Speedtest usually picks a nearby, often in-country server, so these numbers mostly show access-network speed, not international capacity. A bottleneck at the international gateway can be invisible here.",
+   "fixed": [
+    {
+     "period": "2024-Q1",
+     "down": 49.6,
+     "up": 52.5,
+     "lat": 11.2
+    },
+    {
+     "period": "2024-Q2",
+     "down": 65.6,
+     "up": 69.1,
+     "lat": 11.0
+    },
+    {
+     "period": "2024-Q3",
+     "down": 77.3,
+     "up": 84.6,
+     "lat": 10.7
+    },
+    {
+     "period": "2024-Q4",
+     "down": 98.7,
+     "up": 105.5,
+     "lat": 9.3
+    },
+    {
+     "period": "2025-Q1",
+     "down": 108.4,
+     "up": 118.1,
+     "lat": 8.8
+    },
+    {
+     "period": "2025-Q2",
+     "down": 116.3,
+     "up": 118.7,
+     "lat": 10.6
+    },
+    {
+     "period": "2025-Q3",
+     "down": 117.2,
+     "up": 121.3,
+     "lat": 11.6
+    },
+    {
+     "period": "2025-Q4",
+     "down": 128.0,
+     "up": 127.2,
+     "lat": 12.0
+    },
+    {
+     "period": "2026-Q1",
+     "down": 137.9,
+     "up": 134.6,
+     "lat": 10.8
+    },
+    {
+     "period": "2026-Q2",
+     "down": 139.7,
+     "up": 136.5,
+     "lat": 10.5
+    },
+    {
+     "period": "2026-Q3",
+     "down": 147.5,
+     "up": 143.5,
+     "lat": 10.2
+    }
+   ],
+   "mobile": [
+    {
+     "period": "2024-Q1",
+     "down": 34.1,
+     "up": 16.3,
+     "lat": 31.3
+    },
+    {
+     "period": "2024-Q2",
+     "down": 51.3,
+     "up": 20.3,
+     "lat": 32.7
+    },
+    {
+     "period": "2024-Q3",
+     "down": 47.6,
+     "up": 18.2,
+     "lat": 33.6
+    },
+    {
+     "period": "2024-Q4",
+     "down": 44.7,
+     "up": 18.5,
+     "lat": 31.2
+    },
+    {
+     "period": "2025-Q1",
+     "down": 44.8,
+     "up": 18.0,
+     "lat": 30.3
+    },
+    {
+     "period": "2025-Q2",
+     "down": 52.2,
+     "up": 18.5,
+     "lat": 31.7
+    },
+    {
+     "period": "2025-Q3",
+     "down": 50.8,
+     "up": 18.1,
+     "lat": 31.1
+    },
+    {
+     "period": "2025-Q4",
+     "down": 47.1,
+     "up": 18.2,
+     "lat": 29.1
+    },
+    {
+     "period": "2026-Q1",
+     "down": 49.1,
+     "up": 18.7,
+     "lat": 30.2
+    },
+    {
+     "period": "2026-Q2",
+     "down": 49.2,
+     "up": 17.9,
+     "lat": 28.7
+    },
+    {
+     "period": "2026-Q3",
+     "down": 49.8,
+     "up": 17.7,
+     "lat": 31.5
+    }
+   ],
+   "units": "Mbit/s, ms",
+   "reading": "Fixed broadband kept rising after Aug 2025, but more slowly: +52% from 2024-Q3 to 2025-Q3 (77.3→117.2 Mbit/s), then +26% from 2025-Q3 to 2026-Q3 (117.2→147.5). The slowdown cannot be attributed to the monopoly from this data, because growth often slows as networks mature. Mobile was flat at about 45–52 Mbit/s across the whole period, with a dip in 2025-Q4 (47.1, from 50.8) that recovered to 49–50. There is no operator breakdown, so this cannot answer per-operator questions."
+  },
+  "ookla_global_index_as_reported": {
+   "status": "media",
+   "summary": "ElCat's CEO cited Speedtest Global Index fixed medians of 83.9 Mbit/s (Oct 2025) and 89.68 (Oct 2026), +7%. Economist.kg reported mobile at 50.95 Mbit/s in Oct 2026 (−1.8%), Kyrgyzstan 80th for mobile and 92nd for fixed. These are medians, which is why they are lower than the means above.",
+   "sources": [
+    "https://economist.kg/technology/2026/12/01/elkat-snizhenie-skorosti-interneta/",
+    "https://kaktus.media/doc/557766_chto_govoriat_sotovye_operatory_kr_o_snijenii_kachestva_i_skorosti_interneta.html"
+   ]
+  },
+  "complaints": {
+   "status": "media",
+   "summary": "Mass complaints about slow internet were reported in Sep 2025, just after the monopoly began, with no official explanation at the time, and again in late Nov 2026, just after Resolution No. 756. ElCat says it has no backbone capacity problems and that the quality of the final service depends on operators' own networks. Beeline blamed cable damage and power cuts. O! cited location and load. MEGA did not respond.",
+   "sources": [
+    "https://24.kg/obschestvo/344596_polzovateli_massovo_jaluyutsya_nanbsprezkoe_padenie_skorosti_interneta_vnbspkyirgyizstane/",
+    "https://kaktus.media/doc/557656_kyrgyzstancy_jalyutsia_na_rezkoe_snijenie_skorosti_interneta.html",
+    "https://kaktus.media/doc/557766_chto_govoriat_sotovye_operatory_kr_o_snijenii_kachestva_i_skorosti_interneta.html"
+   ]
+  },
+  "mlab": {
+   "status": "not_done",
+   "note": "M-Lab NDT data (which measures to servers outside the access network, closer to an international-capacity view) requires Google BigQuery access. The public statistics API returned 404. Worth doing with a GCP account: per-ASN monthly download/upload medians for AS8449, AS50223, AS41750, AS12997, AS47237, AS41329, AS29061, Jan 2025 – Nov 2026."
+  }
+ },
+ "prices": {
+  "wholesale": {
+   "unified_tariff_usd_per_mbps": 0.75,
+   "status": "media",
+   "sources": [
+    "https://24.kg/en/article/387040",
+    "https://knews.kg/2026/08/29/kompaniya-elkat-stanet-edinstvennym-postavshhikom-mezhdunarodnogo-internet-trafika-v-kyrgyzstan"
+   ],
+   "claimed_savings": "Five major operators save about 11 million som/month (Presidential Affairs Department, via 24.kg/Knews). Not independently verifiable: no pre-monopoly price per Mbps was found in open sources.",
+   "historical_context": "In 2016 the wholesale price was reported at about $30/Mbps after Kazakh carriers tripled prices. IP NET's director said it had cut its price from about $60 to $40 earlier (Akchabar, 2017). These figures are not comparable to 2025 without current market data.",
+   "historical_sources": [
+    "https://www.akchabar.kg/ru/article/business/internet-santa-barbara"
+   ],
+   "sanity_check": {
+    "status": "computed",
+    "text": "1.7 Tbit/s × $0.75/Mbps ≈ $1.28M a month ≈ $15.3M a year ≈ 1.3bn som at ~87 som/USD. Reported 2025 revenue of ~1.7bn som (Knews), with traffic still ramping during 2025, is the same order of magnitude. The figures are mutually plausible if the tariff is applied to committed capacity."
+   },
+   "revenue_forecast_2026": {
+    "value": ">2.2bn som",
+    "status": "unverified",
+    "note": "Not found in sources reached in this research."
+   }
+  },
+  "retail_snapshot_2026_12_01": {
+   "status": "live pages / secondary",
+   "note": "No pre-monopoly baseline: Wayback Machine access was blocked for the fetch tool. A before/after retail comparison is still open.",
+   "mobile": [
+    {
+     "operator": "Beeline",
+     "plan": "Unlimited 500 Pro Max",
+     "som": 330,
+     "days": 30,
+     "data": "unlimited",
+     "source": "https://beeline.kg/en/tariffs"
+    },
+    {
+     "operator": "Beeline",
+     "plan": "Seniki",
+     "som": 250,
+     "days": 30,
+     "data_gb": 50,
+     "source": "https://beeline.kg/en/tariffs"
+    },
+    {
+     "operator": "Beeline",
+     "plan": "This 100 GB",
+     "som": 690,
+     "days": 30,
+     "data_gb": 100,
+     "source": "https://beeline.kg/en/tariffs"
+    },
+    {
+     "operator": "O!",
+     "plan": "СуперХит 230",
+     "som": 230,
+     "days": 28,
+     "data_gb": 50,
+     "source": "https://www.o.kg/tariffs"
+    },
+    {
+     "operator": "O!",
+     "plan": "Переходи на О!",
+     "som": 160,
+     "days": 7,
+     "data_gb": 20,
+     "source": "https://www.o.kg/tariffs"
+    },
+    {
+     "operator": "MEGA",
+     "plan": "Элдики 160+",
+     "som": 160,
+     "days": 7,
+     "data_gb": 20,
+     "source": "https://the-tech.media/articles/internet-v-kyrgyzstane-v-2026-godu-kakie-tarify-predlagayut-operatory",
+     "as_of": "2026-04-17"
+    },
+    {
+     "operator": "MEGA",
+     "plan": "Элдики 245+",
+     "som": 245,
+     "days": 7,
+     "data": "unlimited",
+     "source": "https://the-tech.media/articles/internet-v-kyrgyzstane-v-2026-godu-kakie-tarify-predlagayut-operatory",
+     "as_of": "2026-04-17"
+    }
+   ],
+   "fixed": [
+    {
+     "operator": "ElCat",
+     "plan": "Home 1+",
+     "mbps": 50,
+     "som": 900,
+     "source": "https://www.elcat.kg/en/rate"
+    },
+    {
+     "operator": "ElCat",
+     "plan": "Home 2+",
+     "mbps": 70,
+     "som": 1050,
+     "source": "https://www.elcat.kg/en/rate"
+    },
+    {
+     "operator": "ElCat",
+     "plan": "Home 3+",
+     "mbps": 100,
+     "som": 1650,
+     "source": "https://www.elcat.kg/en/rate"
+    },
+    {
+     "operator": "Homeline",
+     "plan": "Hi-100",
+     "mbps": 100,
+     "som": 891,
+     "source": "https://the-tech.media/articles/internet-v-kyrgyzstane-v-2026-godu-kakie-tarify-predlagayut-operatory",
+     "as_of": "2026-04-17"
+    }
+   ]
+  }
+ },
+ "hypothesis_preferential_capacity": {
+  "question": "Does ElCat, or any operator, get preferential international capacity? Is MEGA's new number range or growth tied to the monopoly?",
+  "evidence_for": [
+   {
+    "text": "MEGA (state-owned Alfa Telecom) is the only mobile operator that buys all of its international traffic from ElCat (ElCat CEO, 1 Dec 2026). BGP confirms ElCat is its only upstream since Oct 2025. Both companies are state-owned national operators (Resolution No. 104).",
+    "status": "verified",
+    "sources": [
+     "https://economist.kg/technology/2026/12/01/elkat-snizhenie-skorosti-interneta/",
+     "data/asn-map.json"
+    ],
+    "id": "HF1"
+   },
+   {
+    "text": "ElCat's own Atlas probe (AS8449) had 0–0.6% packet loss in all three windows. The MEGA probe (AS50223, 64356) went from 0.08% loss (Jun 2025) to 4.6% (Nov 2025) and 7.0% (Nov 2026), and the Aknet probe (52877) had 21% loss in Nov 2026. If representative, ElCat's downstream customers are seeing more loss than ElCat itself.",
+    "status": "measured (single probes)",
+    "sources": [
+     "data/measurements/atlas-ping-peak-vs-night.json"
+    ],
+    "id": "HF2"
+   },
+   {
+    "text": "RTT to i-root roughly doubled between Nov 2025 and Nov 2026 for several networks behind ElCat: Mega-Line 26075 (75→133 ms), Kyrgyztelecom 65240 (69→138), MEGA 64356 (95→158), Aknet 52877 (78→129). ElCat's own probe stayed about 66–69 ms. IPNET-side probes stayed low: O! 65204 (34 ms), Saima 65714 (26 ms). So ElCat's customers now reach this destination by a longer path than ElCat itself does.",
+    "status": "measured",
+    "sources": [
+     "data/measurements/atlas-ping-peak-vs-night.json"
+    ],
+    "id": "HF3"
+   }
+  ],
+  "evidence_against": [
+   {
+    "text": "No evening-peak congestion: on probes behind ElCat (Mega-Line, Kyrgyztelecom, Optinetworks, Skynet, MEGA), evening (20–24h) RTT is within about ±4 ms of night RTT in every window. The classic sign of an under-provisioned link, evening RTT inflation, does not appear on ElCat paths.",
+    "status": "measured",
+    "sources": [
+     "data/measurements/atlas-ping-peak-vs-night.json"
+    ],
+    "id": "HA1"
+   },
+   {
+    "text": "Loss on most ElCat-dependent probes (Mega-Line ×7, Kyrgyztelecom ×2, Optinetworks, Skynet ×2) stayed under about 2% after the switch. The high loss is limited to one MEGA probe and one Aknet probe and may come from their access networks, not the gateway.",
+    "status": "measured",
+    "sources": [
+     "data/measurements/atlas-ping-peak-vs-night.json"
+    ],
+    "id": "HA2"
+   },
+   {
+    "text": "The only evening RTT inflation seen in Nov 2026 was on IPNET-side probes (KG-IX probe 7342: 29→43 ms; RFE/RL probe 51811: 22→45 ms), not on ElCat paths.",
+    "status": "measured",
+    "sources": [
+     "data/measurements/atlas-ping-peak-vs-night.json"
+    ],
+    "id": "HA3"
+   },
+   {
+    "text": "Ookla open data shows fixed speeds still rising after the monopoly (more slowly) and mobile flat. There is no sharp country-level drop at the switch dates.",
+    "status": "measured",
+    "sources": [
+     "data/measurements/ookla-kg-quarterly-2024Q1-2026Q3.json"
+    ],
+    "id": "HA4"
+   },
+   {
+    "text": "MEGA's code 880 was announced on 29 Apr 2026 as a 20th-anniversary offer of memorable numbers. The article does not describe it as a newly allocated range and does not connect it to ElCat or the monopoly. No subscriber-growth figures for MEGA were found.",
+    "status": "media",
+    "sources": [
+     "https://24.kg/biznes_info/372366_MEGA_otkryivaet_kod_880_dlya_vseh_abonentov_vchest_20-letiya_kompanii/"
+    ],
+    "id": "HA5"
+   }
+  ],
+  "assessment": "Inconclusive. There is no measured evidence of preferential capacity for any operator and no evidence linking MEGA's code 880 to the monopoly. Two things are measured and need explaining: ElCat's downstream customers now take longer paths to some destinations than ElCat itself, and one MEGA probe and one Aknet probe show more packet loss. Neither shows that one operator is favoured over another. They may reflect how ElCat hands traffic to its customers, or problems in single access networks.",
+  "how_to_test_further": [
+   "Per-ASN M-Lab NDT medians (BigQuery), which measure to off-net servers.",
+   "One-off RIPE Atlas traceroutes (needs credits) from ElCat-only, IPNET-side and Beeline networks to the same foreign targets (e.g. a Frankfurt and an Almaty host), every hour for a week.",
+   "Crowdsourced tests on the site (see docs/crowd-form-design.md), collected with operator and area so results can be compared between operators."
+  ]
+ },
+ "open_questions": [
+  "Retail prices before Aug 2025 (needs archived tariff pages).",
+  "Pre-monopoly wholesale price per Mbps, to check the claimed 11m som/month savings.",
+  "MEGA subscriber numbers 2024–2026 (operator reports or regulator statistics).",
+  "Whether Ookla's Kyrgyz test servers sit behind ElCat or inside operators' networks (decides what Ookla numbers can say about the gateway)."
+ ]
+}

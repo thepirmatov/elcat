@@ -1,0 +1,22 @@
+{
+  "name": "elcat-dossier-graph",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Investigative network graph (React + Tailwind + Lucide), bundled offline into ../assets/dossier/",
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i src/styles.css -o ../assets/dossier/tw.css --minify",
+    "build:js": "esbuild src/main.jsx --bundle --minify --format=iife --target=es2019 --outfile=../assets/dossier/dossier.js --loader:.woff2=file --loader:.woff=file --asset-names=fonts/[name]-[hash] --jsx=automatic --define:process.env.NODE_ENV=\\\"production\\\"",
+    "build": "npm run build:js && npm run build:css"
+  },
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "@fontsource/oswald": "5.3.0",
+    "lucide-react": "1.85.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "tailwindcss": "3.4.17"
+  }
+}

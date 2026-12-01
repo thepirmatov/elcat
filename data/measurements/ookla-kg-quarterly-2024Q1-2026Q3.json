@@ -1,0 +1,623 @@
+{
+ "source": "Ookla Open Data, https://github.com/teamookla/ookla-open-data (CC BY-NC-SA 4.0)",
+ "method": "Zoom-16 tiles with centroid inside a simplified KG polygon (johan/world.geo.json); test-weighted means. Quarter = tests taken in that quarter.",
+ "caveat": "Self-selected Speedtest users; no operator breakdown in open data; simplified border may include or exclude edge tiles.",
+ "data": [
+  {
+   "type": "fixed",
+   "period": "2024-Q1",
+   "kyrgyzstan": {
+    "tests": 32969,
+    "devices": 11146,
+    "tiles": 3704,
+    "down_mbps": 49.59,
+    "up_mbps": 52.53,
+    "latency_ms": 11.2
+   },
+   "Bishkek": {
+    "tests": 16240,
+    "devices": 5644,
+    "tiles": 1015,
+    "down_mbps": 54.58,
+    "up_mbps": 56.71,
+    "latency_ms": 4.1
+   },
+   "Osh": {
+    "tests": 3707,
+    "devices": 1332,
+    "tiles": 340,
+    "down_mbps": 43.81,
+    "up_mbps": 47.14,
+    "latency_ms": 13.5
+   }
+  },
+  {
+   "type": "fixed",
+   "period": "2024-Q2",
+   "kyrgyzstan": {
+    "tests": 25492,
+    "devices": 9914,
+    "tiles": 3538,
+    "down_mbps": 65.61,
+    "up_mbps": 69.06,
+    "latency_ms": 11.0
+   },
+   "Bishkek": {
+    "tests": 13240,
+    "devices": 5125,
+    "tiles": 979,
+    "down_mbps": 71.61,
+    "up_mbps": 73.74,
+    "latency_ms": 5.1
+   },
+   "Osh": {
+    "tests": 2447,
+    "devices": 1134,
+    "tiles": 326,
+    "down_mbps": 51.85,
+    "up_mbps": 58.61,
+    "latency_ms": 13.7
+   }
+  },
+  {
+   "type": "fixed",
+   "period": "2024-Q3",
+   "kyrgyzstan": {
+    "tests": 26653,
+    "devices": 10444,
+    "tiles": 3598,
+    "down_mbps": 77.25,
+    "up_mbps": 84.63,
+    "latency_ms": 10.7
+   },
+   "Bishkek": {
+    "tests": 13943,
+    "devices": 5407,
+    "tiles": 987,
+    "down_mbps": 86.81,
+    "up_mbps": 95.32,
+    "latency_ms": 3.8
+   },
+   "Osh": {
+    "tests": 2595,
+    "devices": 899,
+    "tiles": 295,
+    "down_mbps": 67.34,
+    "up_mbps": 73.28,
+    "latency_ms": 13.5
+   }
+  },
+  {
+   "type": "fixed",
+   "period": "2024-Q4",
+   "kyrgyzstan": {
+    "tests": 33475,
+    "devices": 11436,
+    "tiles": 3758,
+    "down_mbps": 98.69,
+    "up_mbps": 105.48,
+    "latency_ms": 9.3
+   },
+   "Bishkek": {
+    "tests": 18269,
+    "devices": 6183,
+    "tiles": 1039,
+    "down_mbps": 102.82,
+    "up_mbps": 110.47,
+    "latency_ms": 3.7
+   },
+   "Osh": {
+    "tests": 2767,
+    "devices": 1028,
+    "tiles": 319,
+    "down_mbps": 81.45,
+    "up_mbps": 79.34,
+    "latency_ms": 15.1
+   }
+  },
+  {
+   "type": "fixed",
+   "period": "2025-Q1",
+   "kyrgyzstan": {
+    "tests": 36018,
+    "devices": 12310,
+    "tiles": 4106,
+    "down_mbps": 108.35,
+    "up_mbps": 118.13,
+    "latency_ms": 8.8
+   },
+   "Bishkek": {
+    "tests": 18716,
+    "devices": 6320,
+    "tiles": 1050,
+    "down_mbps": 109.02,
+    "up_mbps": 120.15,
+    "latency_ms": 3.9
+   },
+   "Osh": {
+    "tests": 3073,
+    "devices": 1065,
+    "tiles": 336,
+    "down_mbps": 109.29,
+    "up_mbps": 99.4,
+    "latency_ms": 13.7
+   }
+  },
+  {
+   "type": "fixed",
+   "period": "2025-Q2",
+   "kyrgyzstan": {
+    "tests": 30941,
+    "devices": 11385,
+    "tiles": 3955,
+    "down_mbps": 116.29,
+    "up_mbps": 118.69,
+    "latency_ms": 10.6
+   },
+   "Bishkek": {
+    "tests": 16189,
+    "devices": 5951,
+    "tiles": 1034,
+    "down_mbps": 116.38,
+    "up_mbps": 121.57,
+    "latency_ms": 4.9
+   },
+   "Osh": {
+    "tests": 2730,
+    "devices": 1031,
+    "tiles": 323,
+    "down_mbps": 149.17,
+    "up_mbps": 122.3,
+    "latency_ms": 12.7
+   }
+  },
+  {
+   "type": "fixed",
+   "period": "2025-Q3",
+   "kyrgyzstan": {
+    "tests": 30109,
+    "devices": 11934,
+    "tiles": 4181,
+    "down_mbps": 117.24,
+    "up_mbps": 121.32,
+    "latency_ms": 11.6
+   },
+   "Bishkek": {
+    "tests": 15115,
+    "devices": 5811,
+    "tiles": 1042,
+    "down_mbps": 122.99,
+    "up_mbps": 128.05,
+    "latency_ms": 4.7
+   },
+   "Osh": {
+    "tests": 2689,
+    "devices": 1087,
+    "tiles": 339,
+    "down_mbps": 154.77,
+    "up_mbps": 136.02,
+    "latency_ms": 13.3
+   }
+  },
+  {
+   "type": "fixed",
+   "period": "2025-Q4",
+   "kyrgyzstan": {
+    "tests": 37223,
+    "devices": 12834,
+    "tiles": 4175,
+    "down_mbps": 128.01,
+    "up_mbps": 127.19,
+    "latency_ms": 12.0
+   },
+   "Bishkek": {
+    "tests": 19309,
+    "devices": 6580,
+    "tiles": 1053,
+    "down_mbps": 125.12,
+    "up_mbps": 124.26,
+    "latency_ms": 4.8
+   },
+   "Osh": {
+    "tests": 3441,
+    "devices": 1228,
+    "tiles": 336,
+    "down_mbps": 149.4,
+    "up_mbps": 132.57,
+    "latency_ms": 13.1
+   }
+  },
+  {
+   "type": "fixed",
+   "period": "2026-Q1",
+   "kyrgyzstan": {
+    "tests": 40812,
+    "devices": 13696,
+    "tiles": 4340,
+    "down_mbps": 137.85,
+    "up_mbps": 134.61,
+    "latency_ms": 10.8
+   },
+   "Bishkek": {
+    "tests": 20383,
+    "devices": 6964,
+    "tiles": 1082,
+    "down_mbps": 136.16,
+    "up_mbps": 135.57,
+    "latency_ms": 4.5
+   },
+   "Osh": {
+    "tests": 3502,
+    "devices": 1236,
+    "tiles": 357,
+    "down_mbps": 183.72,
+    "up_mbps": 147.48,
+    "latency_ms": 12.5
+   }
+  },
+  {
+   "type": "fixed",
+   "period": "2026-Q2",
+   "kyrgyzstan": {
+    "tests": 34190,
+    "devices": 12621,
+    "tiles": 4434,
+    "down_mbps": 139.7,
+    "up_mbps": 136.52,
+    "latency_ms": 10.5
+   },
+   "Bishkek": {
+    "tests": 16777,
+    "devices": 6151,
+    "tiles": 1070,
+    "down_mbps": 139.83,
+    "up_mbps": 139.63,
+    "latency_ms": 4.1
+   },
+   "Osh": {
+    "tests": 2829,
+    "devices": 1038,
+    "tiles": 326,
+    "down_mbps": 195.27,
+    "up_mbps": 156.97,
+    "latency_ms": 13.4
+   }
+  },
+  {
+   "type": "fixed",
+   "period": "2026-Q3",
+   "kyrgyzstan": {
+    "tests": 34930,
+    "devices": 13845,
+    "tiles": 4776,
+    "down_mbps": 147.47,
+    "up_mbps": 143.47,
+    "latency_ms": 10.2
+   },
+   "Bishkek": {
+    "tests": 15590,
+    "devices": 6259,
+    "tiles": 1065,
+    "down_mbps": 155.98,
+    "up_mbps": 156.03,
+    "latency_ms": 3.8
+   },
+   "Osh": {
+    "tests": 2711,
+    "devices": 1140,
+    "tiles": 342,
+    "down_mbps": 197.28,
+    "up_mbps": 159.22,
+    "latency_ms": 13.3
+   }
+  },
+  {
+   "type": "mobile",
+   "period": "2024-Q1",
+   "kyrgyzstan": {
+    "tests": 14069,
+    "devices": 7235,
+    "tiles": 3492,
+    "down_mbps": 34.1,
+    "up_mbps": 16.32,
+    "latency_ms": 31.3
+   },
+   "Bishkek": {
+    "tests": 5435,
+    "devices": 2793,
+    "tiles": 765,
+    "down_mbps": 34.88,
+    "up_mbps": 17.75,
+    "latency_ms": 24.7
+   },
+   "Osh": {
+    "tests": 1338,
+    "devices": 712,
+    "tiles": 227,
+    "down_mbps": 28.44,
+    "up_mbps": 18.56,
+    "latency_ms": 32.2
+   }
+  },
+  {
+   "type": "mobile",
+   "period": "2024-Q2",
+   "kyrgyzstan": {
+    "tests": 21611,
+    "devices": 8925,
+    "tiles": 4108,
+    "down_mbps": 51.29,
+    "up_mbps": 20.25,
+    "latency_ms": 32.7
+   },
+   "Bishkek": {
+    "tests": 9432,
+    "devices": 3421,
+    "tiles": 805,
+    "down_mbps": 57.48,
+    "up_mbps": 22.92,
+    "latency_ms": 27.2
+   },
+   "Osh": {
+    "tests": 1552,
+    "devices": 642,
+    "tiles": 216,
+    "down_mbps": 46.39,
+    "up_mbps": 21.24,
+    "latency_ms": 36.3
+   }
+  },
+  {
+   "type": "mobile",
+   "period": "2024-Q3",
+   "kyrgyzstan": {
+    "tests": 14569,
+    "devices": 7716,
+    "tiles": 3859,
+    "down_mbps": 47.56,
+    "up_mbps": 18.23,
+    "latency_ms": 33.6
+   },
+   "Bishkek": {
+    "tests": 5363,
+    "devices": 2610,
+    "tiles": 766,
+    "down_mbps": 51.64,
+    "up_mbps": 20.75,
+    "latency_ms": 27.3
+   },
+   "Osh": {
+    "tests": 1181,
+    "devices": 601,
+    "tiles": 215,
+    "down_mbps": 49.05,
+    "up_mbps": 21.8,
+    "latency_ms": 34.2
+   }
+  },
+  {
+   "type": "mobile",
+   "period": "2024-Q4",
+   "kyrgyzstan": {
+    "tests": 15545,
+    "devices": 7092,
+    "tiles": 3413,
+    "down_mbps": 44.73,
+    "up_mbps": 18.5,
+    "latency_ms": 31.2
+   },
+   "Bishkek": {
+    "tests": 7374,
+    "devices": 2846,
+    "tiles": 763,
+    "down_mbps": 46.65,
+    "up_mbps": 20.0,
+    "latency_ms": 25.2
+   },
+   "Osh": {
+    "tests": 1259,
+    "devices": 622,
+    "tiles": 227,
+    "down_mbps": 41.14,
+    "up_mbps": 19.21,
+    "latency_ms": 33.7
+   }
+  },
+  {
+   "type": "mobile",
+   "period": "2025-Q1",
+   "kyrgyzstan": {
+    "tests": 15096,
+    "devices": 7181,
+    "tiles": 3516,
+    "down_mbps": 44.83,
+    "up_mbps": 17.95,
+    "latency_ms": 30.3
+   },
+   "Bishkek": {
+    "tests": 6907,
+    "devices": 2862,
+    "tiles": 813,
+    "down_mbps": 47.05,
+    "up_mbps": 19.47,
+    "latency_ms": 24.1
+   },
+   "Osh": {
+    "tests": 1218,
+    "devices": 620,
+    "tiles": 225,
+    "down_mbps": 37.99,
+    "up_mbps": 18.69,
+    "latency_ms": 30.8
+   }
+  },
+  {
+   "type": "mobile",
+   "period": "2025-Q2",
+   "kyrgyzstan": {
+    "tests": 11168,
+    "devices": 5954,
+    "tiles": 3260,
+    "down_mbps": 52.17,
+    "up_mbps": 18.45,
+    "latency_ms": 31.7
+   },
+   "Bishkek": {
+    "tests": 4615,
+    "devices": 2371,
+    "tiles": 759,
+    "down_mbps": 56.99,
+    "up_mbps": 21.53,
+    "latency_ms": 25.6
+   },
+   "Osh": {
+    "tests": 753,
+    "devices": 436,
+    "tiles": 201,
+    "down_mbps": 51.14,
+    "up_mbps": 19.22,
+    "latency_ms": 34.0
+   }
+  },
+  {
+   "type": "mobile",
+   "period": "2025-Q3",
+   "kyrgyzstan": {
+    "tests": 14354,
+    "devices": 7652,
+    "tiles": 4377,
+    "down_mbps": 50.77,
+    "up_mbps": 18.05,
+    "latency_ms": 31.1
+   },
+   "Bishkek": {
+    "tests": 4665,
+    "devices": 2185,
+    "tiles": 764,
+    "down_mbps": 55.01,
+    "up_mbps": 22.38,
+    "latency_ms": 23.1
+   },
+   "Osh": {
+    "tests": 806,
+    "devices": 453,
+    "tiles": 208,
+    "down_mbps": 41.44,
+    "up_mbps": 18.09,
+    "latency_ms": 31.4
+   }
+  },
+  {
+   "type": "mobile",
+   "period": "2025-Q4",
+   "kyrgyzstan": {
+    "tests": 15093,
+    "devices": 6994,
+    "tiles": 3620,
+    "down_mbps": 47.07,
+    "up_mbps": 18.24,
+    "latency_ms": 29.1
+   },
+   "Bishkek": {
+    "tests": 6143,
+    "devices": 2643,
+    "tiles": 793,
+    "down_mbps": 47.42,
+    "up_mbps": 20.14,
+    "latency_ms": 23.3
+   },
+   "Osh": {
+    "tests": 1248,
+    "devices": 599,
+    "tiles": 243,
+    "down_mbps": 49.18,
+    "up_mbps": 19.21,
+    "latency_ms": 27.8
+   }
+  },
+  {
+   "type": "mobile",
+   "period": "2026-Q1",
+   "kyrgyzstan": {
+    "tests": 18286,
+    "devices": 8040,
+    "tiles": 3861,
+    "down_mbps": 49.09,
+    "up_mbps": 18.66,
+    "latency_ms": 30.2
+   },
+   "Bishkek": {
+    "tests": 8690,
+    "devices": 3366,
+    "tiles": 884,
+    "down_mbps": 47.22,
+    "up_mbps": 18.98,
+    "latency_ms": 28.5
+   },
+   "Osh": {
+    "tests": 1294,
+    "devices": 633,
+    "tiles": 251,
+    "down_mbps": 46.29,
+    "up_mbps": 19.3,
+    "latency_ms": 28.8
+   }
+  },
+  {
+   "type": "mobile",
+   "period": "2026-Q2",
+   "kyrgyzstan": {
+    "tests": 18527,
+    "devices": 9316,
+    "tiles": 4887,
+    "down_mbps": 49.2,
+    "up_mbps": 17.9,
+    "latency_ms": 28.7
+   },
+   "Bishkek": {
+    "tests": 6958,
+    "devices": 3138,
+    "tiles": 901,
+    "down_mbps": 49.46,
+    "up_mbps": 20.45,
+    "latency_ms": 24.4
+   },
+   "Osh": {
+    "tests": 1300,
+    "devices": 705,
+    "tiles": 266,
+    "down_mbps": 49.45,
+    "up_mbps": 19.3,
+    "latency_ms": 29.1
+   }
+  },
+  {
+   "type": "mobile",
+   "period": "2026-Q3",
+   "kyrgyzstan": {
+    "tests": 21536,
+    "devices": 10641,
+    "tiles": 5357,
+    "down_mbps": 49.77,
+    "up_mbps": 17.72,
+    "latency_ms": 31.5
+   },
+   "Bishkek": {
+    "tests": 6889,
+    "devices": 3279,
+    "tiles": 913,
+    "down_mbps": 51.88,
+    "up_mbps": 20.3,
+    "latency_ms": 23.9
+   },
+   "Osh": {
+    "tests": 1766,
+    "devices": 693,
+    "tiles": 271,
+    "down_mbps": 48.28,
+    "up_mbps": 16.17,
+    "latency_ms": 30.9
+   }
+  }
+ ]
+}

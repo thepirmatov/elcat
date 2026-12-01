@@ -1,0 +1,6 @@
+# local tooling: contains machine-specific paths, never publish
+.claude/
+.DS_Store
+*.pyc
+__pycache__/
+graph/node_modules/

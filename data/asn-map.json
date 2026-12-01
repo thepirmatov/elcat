@@ -1,0 +1,1046 @@
+{
+ "meta": {
+  "title": "Kyrgyzstan international routing map (ElCat chokepoint study)",
+  "snapshot_current": "2026-11-29 (RIPEstat BGP state) / 2026-12-01 13:35–14:19 UTC (RIPE Atlas traceroutes)",
+  "snapshot_baseline": "2025-06-01 (RIPEstat BGP state), before the 15 Aug 2025 decree",
+  "method_note": "docs/methodology-routing.md",
+  "raw_outputs": [
+   "data/routing/exit-classification-2026-11-29.json",
+   "data/routing/exit-classification-2025-06-01.json",
+   "data/routing/atlas-outbound-2026-12-01.json"
+  ],
+  "scope_caveat": "Control-plane (BGP) data seen by public route collectors plus a small set of traceroutes. It shows which networks announce and carry routes, not traffic volumes, contracts, or private/backup links that are not announced to collectors."
+ },
+ "headline_metrics": {
+  "unit": "IPv4 /24 blocks originated by Kyrgyz-registered ASNs that are physically in KG (AS50053 and AS219438 excluded: registered in KG but routed abroad, see excluded_asns)",
+  "baseline_2025_06_01": {
+   "total": 1038,
+   "elcat_only": 190,
+   "mixed": 297,
+   "no_elcat": 551,
+   "elcat_only_pct": 18.3,
+   "no_elcat_pct": 53.1
+  },
+  "current_2026_11_29": {
+   "total": 1068,
+   "elcat_only": 914,
+   "mixed": 34,
+   "no_elcat": 120,
+   "elcat_only_pct": 85.6,
+   "no_elcat_pct": 11.2
+  },
+  "definitions": {
+   "elcat_only": "Every collector path to this block crosses AS8449 before leaving Kyrgyz-registered ASNs.",
+   "mixed": "Some collector paths cross AS8449, some do not.",
+   "no_elcat": "No collector path crosses AS8449: the block reaches foreign networks through another Kyrgyz AS."
+  },
+  "kg_exit_as_share_of_paths": {
+   "baseline_2025_06_01": {
+    "8449 ElCat": 33.1,
+    "12764 Aknet": 18.5,
+    "61010 IPNET": 17.1,
+    "50223 Alfa Telecom": 9.6,
+    "12997 Kyrgyztelecom": 7.2,
+    "41750 Mega-Line": 7.0,
+    "41329 Sky Mobile": 4.4,
+    "207192 Optinetworks": 3.0
+   },
+   "current_2026_11_29": {
+    "8449 ElCat": 80.6,
+    "61010 IPNET": 15.7,
+    "41329 Sky Mobile": 3.7
+   }
+  },
+  "foreign_handoff_as_share_of_paths": {
+   "baseline_2025_06_01": {
+    "35168 TNS-Plus (KZ)": 61.3,
+    "41798 TransTelecom (KZ)": 16.3,
+    "3216 Vimpelcom (RU)": 5.3,
+    "9002 RETN": 5.0,
+    "209141 China Mobile Intl (RU)": 3.6
+   },
+   "current_2026_11_29": {
+    "35168 TNS-Plus (KZ)": 67.3,
+    "28910 Uzbektelecom (UZ)": 12.8,
+    "209141 China Mobile Intl (RU)": 4.8,
+    "41798 TransTelecom (KZ)": 4.0,
+    "205103 Telegraph42 (DE)": 2.1,
+    "9002 RETN": 2.1,
+    "3216 Vimpelcom (RU)": 2.1,
+    "25091 IP-Max (CH)": 2.1
+   }
+  },
+  "share_note": "Path-count shares are weighted by how many collector peers see each path, so they are not traffic shares."
+ },
+ "findings": [
+  {
+   "id": "F1",
+   "status": "verified",
+   "text": "In the BGP data, most Kyrgyz address space now reaches the outside world only through ElCat (AS8449): 85.6% of /24 blocks on 29 Nov 2026, up from 18.3% on 1 Jun 2025.",
+   "evidence": [
+    "data/routing/exit-classification-2026-11-29.json",
+    "data/routing/exit-classification-2025-06-01.json"
+   ]
+  },
+  {
+   "id": "F2",
+   "status": "verified",
+   "text": "There is still a second international gateway: IPNET (AS61010). It has seven or more foreign upstreams of its own (Transtelecom KZ, Telegraph42, RETN, Vimpelcom, China Mobile Intl Russia, Kazakhtelecom, IP-Max), and that set did not change after the decree. NurTelecom/O! (AS47237, AS50251), Saima Telecom (AS29061, via NurTelecom), AsiaInfo (AS8511, which hosts the .kg ccTLD name servers ns.kg/ns2.kg), Transfer (AS25035), KG-IX (AS61399) and RFE/RL (AS206718) reach foreign networks over this path. On 1 Dec 2026, RIPE Atlas traceroutes from probes on NurTelecom, Saima, KG-IX and RFE/RL went out via IPNET to foreign networks without crossing ElCat.",
+   "evidence": [
+    "https://stat.ripe.net/data/asn-neighbours/data.json?resource=AS61010",
+    "data/routing/atlas-outbound-2026-12-01.json"
+   ]
+  },
+  {
+   "id": "F3",
+   "status": "verified",
+   "text": "Sky Mobile/Beeline (AS41329) still has a direct BGP session with TNS-Plus (AS35168, Kazakhstan). ElCat was added as a second upstream from about Feb 2026. On 29 Nov 2026, 17 of its 18 /24 blocks were seen only via TNS-Plus directly. No RIPE Atlas probe sits on Sky Mobile, so its outbound path was not measured.",
+   "evidence": [
+    "https://stat.ripe.net/data/bgp-state/data.json?resource=139.28.28.0/22",
+    "https://stat.ripe.net/data/bgp-state/data.json?resource=91.247.57.0/24"
+   ]
+  },
+  {
+   "id": "F4",
+   "status": "verified",
+   "text": "Aknet, Alfa Telecom (MEGA), Mega-Line and Kyrgyztelecom moved to ElCat as their only visible upstream between Oct 2025 and Aug 2026. Aknet and Alfa Telecom first moved from Rostelecom to TNS-Plus (Jul 2025) and then to ElCat (Oct 2025). Mega-Line dropped RETN and TNS-Plus by Dec 2025. Kyrgyztelecom dropped its direct TNS-Plus session between Jun and Aug 2026. Atlas traceroutes from all of these networks exit via AS8449.",
+   "evidence": [
+    "https://stat.ripe.net/data/asn-neighbours/data.json?resource=AS12764",
+    "data/routing/atlas-outbound-2026-12-01.json"
+   ]
+  },
+  {
+   "id": "F5",
+   "status": "verified",
+   "text": "ElCat's own foreign upstreams changed. Telecom Armenia (AS12297) disappeared after Apr 2025. Uzbektelecom (AS28910) appeared in Oct 2025 and is now the second-largest hand-off (12.8% of paths) after TNS-Plus (67.3%). RETN, Hurricane Electric and IP-Max are smaller. The Uzbektelecom–ElCat border link (Kuvasay–Kyzyl-Kiya) has existed since 2018, but it does not appear as an ElCat transit upstream in BGP until Oct 2025.",
+   "evidence": [
+    "https://stat.ripe.net/data/asn-neighbours/data.json?resource=AS8449",
+    "https://samenacouncil.org/samena_daily_news?news=69418"
+   ]
+  },
+  {
+   "id": "F6",
+   "status": "verified",
+   "text": "Whichever Kyrgyz gateway is used, TNS-Plus (AS35168, Kazakhstan) is the largest single foreign hand-off: 67% of collector paths on 29 Nov 2026 (61% in Jun 2025). The upstream concentration is one level up, outside Kyrgyzstan, as well as at ElCat.",
+   "evidence": [
+    "data/routing/exit-classification-2026-11-29.json"
+   ]
+  },
+  {
+   "id": "F7",
+   "status": "verified",
+   "text": "A domestic exchange exists. KG-IX Bishkek (PeeringDB ix 2145, route server AS61399) lists ElCat, Mega-Line, Kyrgyztelecom, IPNET, NurTelecom, Saima, Neotelecom, Skynet, Optinetworks and Ak Bulut. It also lists content and anycast networks: Cloudflare, Akamai, G-Core, PCH, K-root (RIPE NCC) and an ICANN-run root instance (AS42). Alfa Telecom (MEGA), Sky Mobile (Beeline) and Aknet are not listed as KG-IX members in PeeringDB. Two other Bishkek IXPs are listed with very few members: SR-IX (ElCat, Uzbektelecom) and PITER-IX Bishkek. Atlas traceroutes to K-root ended inside Kyrgyzstan (local AS25152 node) for most probes.",
+   "evidence": [
+    "https://www.peeringdb.com/ix/2145",
+    "https://www.peeringdb.com/ix/2457",
+    "https://www.peeringdb.com/ix/4823",
+    "data/routing/atlas-outbound-2026-12-01.json"
+   ]
+  },
+  {
+   "id": "F8",
+   "status": "inference",
+   "text": "If international links were cut, services hosted in Kyrgyzstan would probably stay reachable between Kyrgyz networks, because they interconnect via KG-IX and via ElCat. This includes gov.kg and president.kg (AS8449), tunduk.kg (AS12997), mbank.kg, o.kg, megacom.kg and beeline.kg, and the .kg name servers (AS8511; also a RIPE anycast instance reachable at KG-IX). Major news sites checked on 1 Dec 2026 are hosted abroad and would probably become unreachable: kaktus.media (Google Cloud), 24.kg (Hetzner), economist.kg (Fastly), akchabar.kg (DigitalOcean). Content served from caches at KG-IX (Cloudflare, Akamai, G-Core) may partly keep working; untested. This was not measured during a real outage.",
+   "evidence": [
+    "DNS lookups + https://stat.ripe.net/data/network-info/ (1 Dec 2026)"
+   ]
+  },
+  {
+   "id": "F9",
+   "status": "inference",
+   "text": "Technical chokepoint answer: ElCat alone cannot currently cut all international connectivity at the routing level. Doing that would also take IPNET (AS61010) and Sky Mobile's direct TNS-Plus link. A coordinated order to three or four operators, or a cut at the Kazakh upstream, would cover nearly everything visible in BGP. Cabinet Resolution No. 756 of 19 Nov 2026 (official text verified) gives operators 60 days after entry into force to agree contract transfers to ElCat. If carried out, it would likely remove the remaining bypasses around late January 2027, close to the 27 Jan 2027 election. That timing is a projection, not an observation.",
+   "evidence": [
+    "https://economist.kg/vlast/2026/11/20/elkat-stal-edinstvennym-operatorom-mezhdunarodnogo-internet-trafika-v-kyrgyzstane/",
+    "https://cbd.minjust.gov.kg/7-59236/edition/61842/ru"
+   ]
+  },
+  {
+   "id": "F10",
+   "status": "verified",
+   "text": "Both remaining bypasses run through Kazakhstan. IPNET's largest upstream is Transtelecom (KZ, AS41798), and it states fiber routes to the KZ border at Korday and Chaldovar. Beeline's bypass is TNS-Plus (KZ). ElCat itself depends mostly on TNS-Plus (KZ). Uzbektelecom is the only large non-Kazakh hand-off.",
+   "evidence": [
+    "https://stat.ripe.net/data/asn-neighbours/data.json?resource=AS61010",
+    "https://ipnet.kg/"
+   ]
+  },
+  {
+   "id": "F11",
+   "status": "inference",
+   "text": "Starlink (AS14593) appears in BGP as a downstream neighbour of ElCat (AS8449). Starlink launched in Kyrgyzstan on 23 May 2026 with ElCat as partner and local IP addresses, which suggests Kyrgyz Starlink traffic hands off through ElCat and is not a bypass. Not confirmed.",
+   "evidence": [
+    "https://stat.ripe.net/data/asn-neighbours/data.json?resource=AS8449",
+    "https://ru.themoscowtimes.com/2026/05/25/v-kirgizstane-zapustili-sputnikovii-internet-starlink-a196150"
+   ]
+  }
+ ],
+ "operators": [
+  {
+   "asn": 8449,
+   "name": "ElCat",
+   "brand": "ElCat / ЭлКат",
+   "role": "state international gateway (monopoly holder)",
+   "kg_ix": true,
+   "upstreams_2025_06": [
+    35168,
+    12297,
+    41798,
+    31500,
+    6939
+   ],
+   "upstreams_2026_11": [
+    35168,
+    28910,
+    9002,
+    6939,
+    25091,
+    41327
+   ],
+   "elcat_dependency_2026_11": "self"
+  },
+  {
+   "asn": 61010,
+   "name": "IPNET OOO",
+   "brand": "IPNET (ipnet.kg)",
+   "role": "independent international gateway / wholesale transit",
+   "kg_ix": true,
+   "upstreams_2025_06": [
+    41798,
+    3216,
+    9002,
+    209141,
+    9198,
+    6939,
+    25091
+   ],
+   "upstreams_2026_11": [
+    41798,
+    205103,
+    9002,
+    209141,
+    3216,
+    9198,
+    25091
+   ],
+   "elcat_dependency_2026_11": "none visible",
+   "peeringdb_traffic": "300-500Gbps"
+  },
+  {
+   "asn": 12764,
+   "name": "AKNET Ltd.",
+   "brand": "Aknet",
+   "role": "ISP; 100% stake transferred to ElCat (2025 decree)",
+   "kg_ix": false,
+   "upstreams_2025_06": [
+    35168
+   ],
+   "upstreams_2026_11": [
+    8449
+   ],
+   "upstream_history": [
+    {
+     "period": "≤2025-04",
+     "upstreams": [
+      12389
+     ]
+    },
+    {
+     "period": "2025-07..2025-09",
+     "upstreams": [
+      35168
+     ]
+    },
+    {
+     "period": "2025-10..",
+     "upstreams": [
+      8449
+     ]
+    }
+   ],
+   "elcat_dependency_2026_11": "full"
+  },
+  {
+   "asn": 50223,
+   "name": "Alfa Telecom CJSC",
+   "brand": "MEGA (Megacom)",
+   "role": "mobile operator",
+   "kg_ix": false,
+   "upstream_history": [
+    {
+     "period": "≤2025-04",
+     "upstreams": [
+      12389
+     ]
+    },
+    {
+     "period": "2025-07..2025-09",
+     "upstreams": [
+      35168
+     ]
+    },
+    {
+     "period": "2025-10..",
+     "upstreams": [
+      8449
+     ]
+    }
+   ],
+   "elcat_dependency_2026_11": "full"
+  },
+  {
+   "asn": 41750,
+   "name": "Mega-Line Ltd.",
+   "brand": "Mega-Line",
+   "role": "fixed ISP",
+   "kg_ix": true,
+   "upstream_history": [
+    {
+     "period": "≤2025-09",
+     "upstreams": [
+      9002,
+      35168
+     ]
+    },
+    {
+     "period": "2025-10",
+     "upstreams": [
+      35168
+     ]
+    },
+    {
+     "period": "2025-12..",
+     "upstreams": [
+      8449
+     ]
+    }
+   ],
+   "elcat_dependency_2026_11": "full"
+  },
+  {
+   "asn": 12997,
+   "name": "OJSC Kyrgyztelecom",
+   "brand": "Kyrgyztelecom",
+   "role": "state incumbent fixed operator",
+   "kg_ix": true,
+   "upstream_history": [
+    {
+     "period": "≤2026-04",
+     "upstreams": [
+      35168,
+      8449
+     ]
+    },
+    {
+     "period": "2026-06",
+     "upstreams": [
+      8449,
+      35168
+     ]
+    },
+    {
+     "period": "2026-08..",
+     "upstreams": [
+      8449
+     ]
+    }
+   ],
+   "elcat_dependency_2026_11": "full"
+  },
+  {
+   "asn": 41329,
+   "name": "Sky Mobile LLC",
+   "brand": "Beeline",
+   "role": "mobile operator",
+   "kg_ix": false,
+   "upstream_history": [
+    {
+     "period": "≤2025-04",
+     "upstreams": [
+      35168,
+      3216
+     ]
+    },
+    {
+     "period": "2025-07..2026-01",
+     "upstreams": [
+      35168
+     ]
+    },
+    {
+     "period": "2026-02..",
+     "upstreams": [
+      35168,
+      8449
+     ]
+    }
+   ],
+   "elcat_dependency_2026_11": "partial (17 of 18 /24 bypass ElCat)"
+  },
+  {
+   "asn": 47237,
+   "name": "NUR Telecom LLC",
+   "brand": "O!",
+   "role": "mobile operator",
+   "kg_ix": true,
+   "upstream_history": [
+    {
+     "period": "2025-01..2026-11 (unchanged)",
+     "upstreams": [
+      61010,
+      8449
+     ]
+    }
+   ],
+   "elcat_dependency_2026_11": "partial (8 of 15 /24 no ElCat, 6 ElCat-only, 1 mixed)"
+  },
+  {
+   "asn": 50251,
+   "name": "NUR Telecom LLC (AS2)",
+   "brand": "O!",
+   "role": "mobile operator (second AS)",
+   "kg_ix": false,
+   "upstream_history": [
+    {
+     "period": "unchanged",
+     "upstreams": [
+      47237
+     ]
+    }
+   ],
+   "elcat_dependency_2026_11": "BGP: ElCat-only for its 4 /24; Atlas outbound: via IPNET (inbound/outbound asymmetry)"
+  },
+  {
+   "asn": 29061,
+   "name": "CJSC Saima Telecom",
+   "brand": "Saima",
+   "role": "fixed ISP",
+   "kg_ix": true,
+   "upstream_history": [
+    {
+     "period": "unchanged",
+     "upstreams": [
+      47237
+     ]
+    }
+   ],
+   "elcat_dependency_2026_11": "partial (33 of 58 /24 no ElCat)"
+  },
+  {
+   "asn": 8511,
+   "name": "ASIAINFO LLC",
+   "brand": "AsiaInfo (.kg registry)",
+   "role": "ISP; operates ns.kg / ns2.kg",
+   "kg_ix": false,
+   "upstream_history": [
+    {
+     "period": "unchanged",
+     "upstreams": [
+      61010
+     ]
+    }
+   ],
+   "elcat_dependency_2026_11": "none visible"
+  },
+  {
+   "asn": 25035,
+   "name": "Transfer Ltd",
+   "brand": "Transfer",
+   "role": "ISP",
+   "kg_ix": false,
+   "upstream_history": [
+    {
+     "period": "unchanged",
+     "upstreams": [
+      61010
+     ]
+    }
+   ],
+   "elcat_dependency_2026_11": "none visible"
+  },
+  {
+   "asn": 207192,
+   "name": "Anfeya LLC",
+   "brand": "Optinetworks",
+   "role": "ISP",
+   "kg_ix": true,
+   "upstream_history": [
+    {
+     "period": "2025-06",
+     "upstreams": [
+      47864,
+      35168
+     ]
+    },
+    {
+     "period": "2026-11",
+     "upstreams": [
+      8449
+     ]
+    }
+   ],
+   "elcat_dependency_2026_11": "mostly (Atlas outbound via ElCat; 2 /24 still no-ElCat in BGP)"
+  },
+  {
+   "asn": 42581,
+   "name": "Inform Communications",
+   "brand": "Neotelecom",
+   "role": "ISP",
+   "kg_ix": true,
+   "upstream_history": [
+    {
+     "period": "2025-06",
+     "upstreams": [
+      50223,
+      207192
+     ]
+    },
+    {
+     "period": "2026-11",
+     "upstreams": [
+      8449
+     ]
+    }
+   ],
+   "elcat_dependency_2026_11": "full"
+  },
+  {
+   "asn": 207369,
+   "name": "Skynet Telecom",
+   "brand": "Skynet",
+   "role": "ISP",
+   "kg_ix": true,
+   "upstream_history": [
+    {
+     "period": "unchanged",
+     "upstreams": [
+      8449
+     ]
+    }
+   ],
+   "elcat_dependency_2026_11": "full"
+  },
+  {
+   "asn": 42837,
+   "name": "Extra Line LLC",
+   "brand": "Extraline",
+   "role": "ISP",
+   "kg_ix": false,
+   "upstream_history": [
+    {
+     "period": "unchanged",
+     "upstreams": [
+      8449
+     ]
+    }
+   ],
+   "elcat_dependency_2026_11": "full"
+  },
+  {
+   "asn": 39659,
+   "name": "SI Kyzmat (Office of the President)",
+   "brand": "Infocom",
+   "role": "government network",
+   "kg_ix": false,
+   "upstream_history": [
+    {
+     "period": "unchanged",
+     "upstreams": [
+      12764,
+      12997
+     ]
+    }
+   ],
+   "elcat_dependency_2026_11": "full (both upstreams now behind ElCat)"
+  },
+  {
+   "asn": 197119,
+   "name": "KRENA",
+   "brand": "KRENA",
+   "role": "research & education network",
+   "kg_ix": false,
+   "upstream_history": [
+    {
+     "period": "unchanged",
+     "upstreams": [
+      8449,
+      12764
+     ]
+    }
+   ],
+   "elcat_dependency_2026_11": "full"
+  },
+  {
+   "asn": 206718,
+   "name": "RFE/RL, Inc.",
+   "brand": "Azattyk (RFE/RL) network in KG",
+   "role": "media organisation's own network",
+   "kg_ix": false,
+   "upstream_history": [
+    {
+     "period": "2026-11",
+     "upstreams": [
+      12764,
+      61010
+     ]
+    }
+   ],
+   "elcat_dependency_2026_11": "BGP mostly via Aknet→ElCat; Atlas outbound via IPNET"
+  },
+  {
+   "asn": 61399,
+   "name": "KG-IX LLC",
+   "brand": "KG-IX route server / services",
+   "role": "internet exchange",
+   "kg_ix": true,
+   "upstream_history": [
+    {
+     "period": "2025-06",
+     "upstreams": [
+      61010
+     ]
+    },
+    {
+     "period": "2026-11",
+     "upstreams": [
+      61010,
+      8449
+     ]
+    }
+   ],
+   "elcat_dependency_2026_11": "partial"
+  }
+ ],
+ "foreign_upstreams": [
+  {
+   "asn": 35168,
+   "name": "TNS-Plus LLP",
+   "country": "KZ",
+   "note": "Largest foreign hand-off for Kyrgyzstan before and after the decree."
+  },
+  {
+   "asn": 28910,
+   "name": "Uzbektelecom JSC",
+   "country": "UZ",
+   "note": "ElCat upstream since ~Oct 2025."
+  },
+  {
+   "asn": 41798,
+   "name": "JSC Transtelecom (Astana)",
+   "country": "KZ"
+  },
+  {
+   "asn": 3216,
+   "name": "PJSC Vimpelcom",
+   "country": "RU"
+  },
+  {
+   "asn": 209141,
+   "name": "China Mobile International (Russia)",
+   "country": "RU"
+  },
+  {
+   "asn": 9002,
+   "name": "RETN Limited",
+   "country": "GB/intl"
+  },
+  {
+   "asn": 205103,
+   "name": "Telegraph42 Management GmbH",
+   "country": "DE"
+  },
+  {
+   "asn": 9198,
+   "name": "JSC Kazakhtelecom",
+   "country": "KZ"
+  },
+  {
+   "asn": 25091,
+   "name": "IP-Max SA",
+   "country": "CH"
+  },
+  {
+   "asn": 6939,
+   "name": "Hurricane Electric",
+   "country": "US"
+  },
+  {
+   "asn": 12389,
+   "name": "PJSC Rostelecom",
+   "country": "RU",
+   "note": "Aknet and Alfa Telecom upstream until mid-2025; gone now."
+  },
+  {
+   "asn": 12297,
+   "name": "Telecom Armenia",
+   "country": "AM",
+   "note": "ElCat upstream until ~Apr 2025; gone now."
+  },
+  {
+   "asn": 31500,
+   "name": "Global Network Management",
+   "country": "intl",
+   "note": "ElCat upstream in 2025; not visible Nov 2026."
+  }
+ ],
+ "excluded_asns": [
+  {
+   "asn": 50053,
+   "name": "VDSKA (Anton Levin)",
+   "reason": "Registered in KG but its prefixes geolocate to the Netherlands and have only foreign neighbours; hosting network, not part of KG access."
+  },
+  {
+   "asn": 219438,
+   "name": "Super Hit LLC",
+   "reason": "KG-registered, only foreign upstreams (Psychz, Cloud Lease, ProNow); prefixes from non-KG ranges."
+  }
+ ],
+ "ixps": [
+  {
+   "name": "KG-IX Bishkek",
+   "peeringdb": "https://www.peeringdb.com/ix/2145",
+   "website": "https://www.ix.kg",
+   "members_asn": [
+    8449,
+    41750,
+    12997,
+    61010,
+    47237,
+    29061,
+    42581,
+    207369,
+    207192,
+    51898,
+    51346,
+    13335,
+    20940,
+    199524,
+    3856,
+    42,
+    197000,
+    25152,
+    54994,
+    47864,
+    21030,
+    139341
+   ]
+  },
+  {
+   "name": "SR-IX (Bishkek)",
+   "peeringdb": "https://www.peeringdb.com/ix/2457",
+   "members_asn": [
+    8449,
+    28910,
+    39160
+   ]
+  },
+  {
+   "name": "PITER-IX Bishkek",
+   "peeringdb": "https://www.peeringdb.com/ix/4823",
+   "members_asn": [
+    50210
+   ]
+  }
+ ],
+ "domestic_hosting_check_2026_12_01": [
+  {
+   "host": "gov.kg",
+   "asn": 8449,
+   "in_kg": true
+  },
+  {
+   "host": "president.kg",
+   "asn": 8449,
+   "in_kg": true
+  },
+  {
+   "host": "tunduk.kg",
+   "asn": 12997,
+   "in_kg": true
+  },
+  {
+   "host": "mbank.kg",
+   "asn": 45001,
+   "in_kg": true
+  },
+  {
+   "host": "o.kg",
+   "asn": 47237,
+   "in_kg": true
+  },
+  {
+   "host": "megacom.kg",
+   "asn": 50223,
+   "in_kg": true
+  },
+  {
+   "host": "beeline.kg",
+   "asn": 41329,
+   "in_kg": true
+  },
+  {
+   "host": "ns.kg / ns2.kg (.kg TLD)",
+   "asn": 8511,
+   "in_kg": true
+  },
+  {
+   "host": "kaktus.media",
+   "asn": 396982,
+   "in_kg": false,
+   "provider": "Google Cloud"
+  },
+  {
+   "host": "24.kg",
+   "asn": 24940,
+   "in_kg": false,
+   "provider": "Hetzner"
+  },
+  {
+   "host": "economist.kg",
+   "asn": 54113,
+   "in_kg": false,
+   "provider": "Fastly"
+  },
+  {
+   "host": "akchabar.kg",
+   "asn": 14061,
+   "in_kg": false,
+   "provider": "DigitalOcean"
+  },
+  {
+   "host": "azattyk.org",
+   "asn": 20940,
+   "in_kg": "unknown (Akamai; KG-IX member, local cache possible)"
+  }
+ ],
+ "open_questions": [
+  "IPNET (AS61010) ownership: the register confirms 3 participants but not their names. Current names need a paid or full register extract. Its status under the 19 Nov 2026 resolution is not reported anywhere. It was re-registered on 1 Jul 2025, for reasons not public.",
+  "Do the remaining direct links (IPNET's foreign upstreams, Sky Mobile↔TNS-Plus) carry live traffic, or are they kept for announcements/backup? BGP cannot show volumes.",
+  "Were Sky Mobile's and NurTelecom's contracts 'transferred' on paper (billing via ElCat) while the physical BGP sessions stayed? That would match both the decree text and these data.",
+  "Who owns TNS-Plus (AS35168, Kazakhstan), the dominant foreign hand-off?",
+  "Outbound path from Sky Mobile (no Atlas probe) and from Alfa Telecom mobile (as opposed to fixed) users: needs traceroutes from inside those networks.",
+  "Whether domestic traffic between ElCat-only networks and IPNET-side networks crosses KG-IX or 'trombones' abroad: needs targeted Atlas traceroutes between KG probes (costs Atlas credits) or your own traceroutes."
+ ],
+ "sources": [
+  {
+   "id": "ripestat-country",
+   "url": "https://stat.ripe.net/data/country-asns/data.json?resource=KG&lod=1",
+   "what": "List of KG-registered ASNs (71 registered, 61 routed on 29 Nov 2026)"
+  },
+  {
+   "id": "ripestat-neighbours",
+   "url": "https://stat.ripe.net/docs/data-api/api-endpoints/asn-neighbours",
+   "what": "Upstream/downstream adjacency per ASN; queried at 13 dates Jan 2025–Nov 2026"
+  },
+  {
+   "id": "ripestat-bgpstate",
+   "url": "https://stat.ripe.net/docs/data-api/api-endpoints/bgp-state",
+   "what": "Full AS paths from RIS collectors per originating ASN"
+  },
+  {
+   "id": "peeringdb-kgix",
+   "url": "https://www.peeringdb.com/ix/2145",
+   "what": "KG-IX membership"
+  },
+  {
+   "id": "peeringdb-srix",
+   "url": "https://www.peeringdb.com/ix/2457",
+   "what": "SR-IX membership"
+  },
+  {
+   "id": "atlas-5001",
+   "url": "https://atlas.ripe.net/measurements/5001/",
+   "what": "Built-in traceroute to K-root"
+  },
+  {
+   "id": "atlas-5004",
+   "url": "https://atlas.ripe.net/measurements/5004/",
+   "what": "Built-in traceroute to F-root"
+  },
+  {
+   "id": "atlas-5005",
+   "url": "https://atlas.ripe.net/measurements/5005/",
+   "what": "Built-in traceroute to I-root"
+  },
+  {
+   "id": "samena-uztelecom",
+   "url": "https://samenacouncil.org/samena_daily_news?news=69418",
+   "what": "Uzbektelecom–ElCat cross-border link (2018)"
+  },
+  {
+   "id": "economist-2026-11-20",
+   "url": "https://economist.kg/vlast/2026/11/20/elkat-stal-edinstvennym-operatorom-mezhdunarodnogo-internet-trafika-v-kyrgyzstane/",
+   "what": "Cabinet resolution of 19 Nov 2026: ElCat sole operator on an indefinite basis; 60-day transfer schedule"
+  },
+  {
+   "id": "24kg-2026-08-29",
+   "url": "https://24.kg/en/article/387040",
+   "what": "Aug 2026 draft; $0.75/Mbps unified tariff"
+  },
+  {
+   "id": "kaktus-528527",
+   "url": "https://kaktus.media/doc/528527_elkat_polychil_ekskluzivnoe_pravo_na_postavky_mejdynarodnogo_internet_trafika.html",
+   "what": "July 2025 decree"
+  },
+  {
+   "id": "economist-2025-07-29",
+   "url": "https://economist.kg/biznes/2025/07/29/elkat-poluchit-ghosmonopoliiu-na-miezhdunarodnyi-intierniet-trafik-i-100-doli-v-akniet/",
+   "what": "Decree; Aknet stake transfer"
+  },
+  {
+   "id": "ipnet-site",
+   "url": "https://ipnet.kg/",
+   "what": "IPNET self-description"
+  },
+  {
+   "id": "ripe-whois-as61010",
+   "url": "https://apps.db.ripe.net/db-web-ui/query?searchtext=AS61010",
+   "what": "IPNET aut-num, org, as-set AS-IPNETPEERS-1"
+  },
+  {
+   "id": "economist-2026-12-01",
+   "url": "https://economist.kg/technology/2026/12/01/elkat-snizhenie-skorosti-interneta/",
+   "what": "ElCat CEO on which operators buy from ElCat"
+  },
+  {
+   "id": "kaktus-557766",
+   "url": "https://kaktus.media/doc/557766_chto_govoriat_sotovye_operatory_kr_o_snijenii_kachestva_i_skorosti_interneta.html",
+   "what": "Operators' replies on speed; operator split"
+  },
+  {
+   "id": "knews-2026-08-29",
+   "url": "https://knews.kg/2026/08/29/kompaniya-elkat-stanet-edinstvennym-postavshhikom-mezhdunarodnogo-internet-trafika-v-kyrgyzstan",
+   "what": "Switching status, $0.75/Mbps, 1.7 Tbit/s, revenue"
+  },
+  {
+   "id": "elcat-rates",
+   "url": "https://elcat.kg/en/rate",
+   "what": "ElCat retail Home+ tariffs"
+  },
+  {
+   "id": "minjust-ipnet",
+   "url": "https://record.minjust.gov.kg/view/01907201110210",
+   "what": "Official register extract for IP NET LLC"
+  },
+  {
+   "id": "akchabar-2016",
+   "url": "https://www.akchabar.kg/ru/article/business/kyrnet-404-not-found",
+   "what": "2016 analysis of KG international transit; IP NET role"
+  },
+  {
+   "id": "akchabar-2017",
+   "url": "https://www.akchabar.kg/ru/article/business/internet-santa-barbara",
+   "what": "2017 article on possible provider collusion; IP NET director interview"
+  }
+ ],
+ "ipnet_profile": {
+  "asn": 61010,
+  "legal_name": "Общество с ограниченной ответственностью \"IP NET\" (\"АйПи Нет\")",
+  "ripe_org": "ORG-IO21-RIPE (LIR since 2013-02-01; AS61010 assigned 2013-03-15)",
+  "ripe_reg_nr": "27493611",
+  "address_ripe": "Razzakova 55, Bishkek",
+  "self_description": "Broadband/IP-transit provider for businesses and operators; IP transit up to 1 Tbit/s; claims 20–25% of the Kyrgyz market (self-reported); 'Google Cache'.",
+  "self_description_source": "https://ipnet.kg/",
+  "stated_fiber_routes": [
+   "Korday (KZ) – Bishkek – south KG",
+   "Chaldovar – KG/KZ border"
+  ],
+  "partner_logos_on_site": [
+   "Kyrgyztelecom",
+   "Jysan Mobile (KZ)",
+   "Megaline",
+   "Telecom.kz (KZ)",
+   "AkNet",
+   "O!",
+   "TTC (KZ)",
+   "IX.kg",
+   "DC.kg",
+   "Satcom",
+   "Transfer.kg",
+   "China Mobile"
+  ],
+  "peeringdb_traffic": "300-500Gbps (self-reported)",
+  "foreign_upstreams_bgp_2026_11": [
+   {
+    "asn": 41798,
+    "name": "Transtelecom",
+    "country": "KZ"
+   },
+   {
+    "asn": 205103,
+    "name": "Telegraph42",
+    "country": "DE"
+   },
+   {
+    "asn": 9002,
+    "name": "RETN",
+    "country": "intl"
+   },
+   {
+    "asn": 209141,
+    "name": "China Mobile Intl (Russia)",
+    "country": "RU"
+   },
+   {
+    "asn": 3216,
+    "name": "Vimpelcom",
+    "country": "RU"
+   },
+   {
+    "asn": 9198,
+    "name": "Kazakhtelecom",
+    "country": "KZ"
+   },
+   {
+    "asn": 25091,
+    "name": "IP-Max",
+    "country": "CH"
+   }
+  ],
+  "registry_policy_note": "RIPE aut-num (last modified 2024-10-08) declares sessions with Saima, Kazakhtelecom, Kvant-Telecom, MSK-IX route server, NurTelecom, Russian TransTeleCom (AS20485), ElCat, V-NET, Vimpelcom. It exports a full table ('ANY') only to NurTelecom (AS47237). Registry policy is self-declared and may be stale.",
+  "customer_cone": {
+   "v4_prefixes_with_ipnet_exit_2025_06_01": 83,
+   "v4_prefixes_with_ipnet_exit_2026_11_29": 84,
+   "main_customers": "Saima (39 prefixes), NurTelecom/O! (9+1), KG-IX, Keremet Bank, AsiaInfo (.kg), Transfer, Ak Bulut, banks (Eldik, FINCA, KICB/BBK, O!Bank)",
+   "note": "Stable across the decree: the cone neither shrank nor grew."
+  },
+  "ownership": "PARTLY VERIFIED. The official register (1 Dec 2026) shows 3 founders/participants but does not name them. A 2016 Akchabar article named three private individuals as founders and did not link any of them to a telecom operator, state body or official. The company was re-registered on 1 Jul 2025, two weeks before the decree. Re-registration can follow a change of founders, director, name or address, so the 2016 list may be out of date. No shared RIPE maintainers or contacts with NurTelecom, Saima or AsiaInfo were found, so the registry gives no evidence of common control.",
+  "status_under_monopoly": "NOT FOUND. No news report mentions IPNET in connection with the 2025 decree or the 19 Nov 2026 resolution.",
+  "official_register": {
+   "source": "https://record.minjust.gov.kg/view/01907201110210",
+   "checked": "2026-12-01",
+   "inn": "01907201110210",
+   "okpo": "27493611",
+   "reg_no": "117773-3301-ООО",
+   "legal_address": "Бишкек, Свердловский район, ул. Суюнбаева, 15",
+   "first_registered": "2011-07-19",
+   "status": "Перерегистрация",
+   "re_registered": "2025-07-01",
+   "number_of_founders_participants": 3,
+   "founder_names_shown": false,
+   "head": "listed in the register extract (company director); not reproduced here"
+  },
+  "historical_reporting": [
+   {
+    "url": "https://www.akchabar.kg/ru/article/business/kyrnet-404-not-found",
+    "date": "2016-10-28",
+    "points": "IP NET named with ElCat and SaimaNet as direct large suppliers of external traffic, each with its own junction on the Kazakh border. Kazakhtelecom works with IP NET; NurTelecom and AsiaInfo connect through it. Founders: 3 individuals."
+   },
+   {
+    "url": "https://www.akchabar.kg/ru/article/business/internet-santa-barbara",
+    "date": "2017-02-15",
+    "points": "Unconfirmed industry rumour (anonymous source) of affiliation with Kazakhtelecom management; the article itself says it was not confirmed. Context: 2016 Kazakh transit price dispute."
+   }
+  ],
+  "unverified_claims": [
+   "Affiliation with Kazakhtelecom management: 2017 anonymous rumour only, not confirmed."
+  ]
+ },
+ "operator_statements_2026_12_01": {
+  "text": "ElCat CEO Nuradil Bayasov, answering speed complaints: MEGA buys all of its traffic from ElCat, O! only part, and Beeline uses alternative channels without ElCat. This matches the BGP data independently.",
+  "sources": [
+   "https://economist.kg/technology/2026/12/01/elkat-snizhenie-skorosti-interneta/",
+   "https://kaktus.media/doc/557766_chto_govoriat_sotovye_operatory_kr_o_snijenii_kachestva_i_skorosti_interneta.html"
+  ],
+  "aug_2026_status_per_knews": "Fully switched to ElCat's network: Alfa Telecom (MEGA), Mega-Line, Aknet. Upstream contracts transferred to ElCat: Sky Mobile (Beeline), NurTelecom (O!). Full transition pending a Bishkek–Kara-Balta fiber upgrade.",
+  "aug_2026_source": "https://knews.kg/2026/08/29/kompaniya-elkat-stanet-edinstvennym-postavshhikom-mezhdunarodnogo-internet-trafika-v-kyrgyzstan"
+ }
+}

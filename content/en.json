@@ -1,0 +1,551 @@
+{
+ "lang": "en",
+ "ui": {
+  "site_title": "ElCat: who controls Kyrgyzstan's way out to the internet",
+  "site_short": "ElCat · research",
+  "nav": {
+   "summary": "Summary",
+   "timeline": "Timeline",
+   "network": "Network map",
+   "legal": "Legal powers",
+   "precedents": "Precedents",
+   "impact": "Impact",
+   "open": "Open questions",
+   "sources": "Sources",
+   "contribute": "Add a test"
+  },
+  "status": {
+   "official_text": "Official text",
+   "verified": "Verified",
+   "measured": "Measured",
+   "media": "Media report",
+   "official_press": "Official statement",
+   "inference": "Inference",
+   "computed": "Calculated",
+   "unverified": "Unverified",
+   "draft": "Draft"
+  },
+  "sources_label": "Sources",
+  "copy": "Copy with sources",
+  "copied": "Copied",
+  "table_view": "Table",
+  "chart_view": "Chart",
+  "theme": "Theme",
+  "updated": "Data updated",
+  "lang_note": "",
+  "filter_all": "All",
+  "filter_legal": "Legal",
+  "filter_network": "Network",
+  "filter_precedent": "Precedents",
+  "before": "June 2025",
+  "after": "November 2026",
+  "download_data": "Download data (JSON)",
+  "method": "Method",
+  "show_more": "Details",
+  "close": "Close",
+  "node_hint": "Tap a node to see its data and sources.",
+  "legend": "Legend",
+  "via_elcat": "Via ElCat",
+  "mixed": "Partly",
+  "bypass": "Bypasses ElCat",
+  "fixed": "Fixed",
+  "mobile": "Mobile",
+  "mbps": "Mbit/s",
+  "ms": "ms",
+  "loss": "Packet loss, %",
+  "rtt": "Latency to i-root, ms",
+  "share_paths": "Share of paths, %",
+  "share_blocks": "Share of /24 address blocks, %",
+  "footer": "Independent research. No trackers, no external analytics. The data is open: copy and mirror it, keeping the source links.",
+  "who": "Who can order it",
+  "court": "Court needed?",
+  "limit": "Time limit",
+  "scope": "What is restricted",
+  "grounds": "Grounds",
+  "for": "Evidence for",
+  "against": "Evidence against",
+  "assessment": "Assessment",
+  "edges_note": "Lines are BGP adjacencies visible to RIPE RIS collectors. Line width does not show traffic volume.",
+  "netmap_title": "Who connects to whom",
+  "types": {
+   "full_blackout": "full blackout",
+   "mobile_only": "mobile only",
+   "regional": "regional",
+   "platform_block": "platform blocks",
+   "throttling": "throttling",
+   "dpi_filtering": "DPI filtering",
+   "unknown": "unknown"
+  },
+  "dossier_kicker": "Interactive dossier",
+  "dossier_cta": "Open the connections map: state → ElCat → operators → foreign carriers",
+  "dossier_sub": "27 parties, 40+ links, each with dates, notes and sources. Search, filters, zoom."
+ },
+ "summary": {
+  "title": "One gateway for a whole country?",
+  "lede": "Since August 2025 the state-owned company ElCat has become Kyrgyzstan's main gateway to the global internet. On 19 November 2026 the Cabinet made that role permanent. This page sets out what public routing data shows, what the documents say, and what we still don't know.",
+  "kpis": [
+   {
+    "value": "86%",
+    "label": "of Kyrgyz address space reaches the world only through ElCat (June 2025: 18%)",
+    "status": "measured",
+    "src": [
+     "data/asn-map.json",
+     "https://stat.ripe.net/docs/data-api/api-endpoints/bgp-state"
+    ]
+   },
+   {
+    "value": "2",
+    "label": "routes around ElCat remain: IPNET and Beeline's direct link to Kazakhstan",
+    "status": "measured",
+    "src": [
+     "https://stat.ripe.net/data/asn-neighbours/data.json?resource=AS61010",
+     "https://economist.kg/technology/2026/12/01/elkat-snizhenie-skorosti-interneta/"
+    ]
+   },
+   {
+    "value": "No. 756",
+    "label": "Cabinet resolution of 19 Nov 2026 making ElCat the sole operator, with no end date",
+    "status": "official_text",
+    "src": [
+     "https://cbd.minjust.gov.kg/7-59236/edition/61842/ru"
+    ]
+   },
+   {
+    "value": "27 Jan 2027",
+    "label": "the 60-day deadline for agreeing contract transfers falls on presidential election day",
+    "status": "computed",
+    "src": [
+     "https://cbd.minjust.gov.kg/7-59236/edition/61842/ru"
+    ]
+   },
+   {
+    "value": "$0.75",
+    "label": "ElCat's unified price per Mbit/s; traffic through ElCat is 1.7 Tbit/s",
+    "status": "media",
+    "src": [
+     "https://24.kg/en/article/387040",
+     "https://knews.kg/2026/08/29/kompaniya-elkat-stanet-edinstvennym-postavshhikom-mezhdunarodnogo-internet-trafika-v-kyrgyzstan"
+    ]
+   },
+   {
+    "value": "45/100",
+    "label": "Freedom on the Net 2026 score (was 47); the monopoly on international traffic is a stated reason",
+    "status": "official_press",
+    "src": [
+     "https://freedomhouse.org/country/kyrgyzstan/freedom-net/2026"
+    ]
+   }
+  ],
+  "points": [
+   {
+    "text": "Aknet, MEGA, Mega-Line and Kyrgyztelecom appear in BGP only as ElCat customers (switched between Oct 2025 and Aug 2026).",
+    "status": "measured",
+    "src": [
+     "data/routing/upstream-history.json",
+     "https://knews.kg/2026/08/29/kompaniya-elkat-stanet-edinstvennym-postavshhikom-mezhdunarodnogo-internet-trafika-v-kyrgyzstan"
+    ]
+   },
+   {
+    "text": "O!, Saima, AsiaInfo (the .kg name servers) and KG-IX reach the world through the private IPNET. Beeline connects directly to Kazakhstan's TNS-Plus. ElCat's CEO confirmed the split on 1 Dec 2026.",
+    "status": "measured",
+    "src": [
+     "data/routing/atlas-outbound-2026-12-01.json",
+     "https://economist.kg/technology/2026/12/01/elkat-snizhenie-skorosti-interneta/"
+    ]
+   },
+   {
+    "text": "Under Art. 14 of the Digital Code, an official of the national security body can suspend telecom networks by written decision, with no court order and no time limit.",
+    "status": "official_text",
+    "src": [
+     "https://cbd.minjust.gov.kg/3-48/edition/35412/ru"
+    ]
+   },
+   {
+    "text": "Resolution No. 756 contains no shutdown power, but it concentrates international links in one state company. Operators are only 'recommended' to transfer their contracts.",
+    "status": "official_text",
+    "src": [
+     "https://cbd.minjust.gov.kg/7-59236/edition/61842/ru"
+    ]
+   },
+   {
+    "text": "Public data shows no sharp speed drop after the monopoly began and no evidence that any operator gets preferential capacity. The question remains open.",
+    "status": "measured",
+    "src": [
+     "data/measurements/ookla-kg-quarterly-2024Q1-2026Q3.json",
+     "data/measurements/atlas-ping-peak-vs-night.json"
+    ]
+   }
+  ]
+ },
+ "sections": {
+  "timeline": {
+   "title": "Timeline",
+   "intro": "Documents, decisions and events. Each entry shows how well it is verified."
+  },
+  "network": {
+   "title": "Network map",
+   "intro": "How traffic left Kyrgyzstan before the decree (June 2025) and now (November 2026). Data: public BGP routing tables (RIPEstat) and RIPE Atlas traceroutes."
+  },
+  "legal": {
+   "title": "Powers to shut down and block",
+   "intro": "Which rules allow authorities to suspend service or block content, who decides, and whether a court is involved."
+  },
+  "precedents": {
+   "title": "Precedents",
+   "intro": "Internet disruptions during elections and protests: Kyrgyzstan 2020, Kazakhstan 2022, Belarus 2020 and 2025."
+  },
+  "impact": {
+   "title": "Impact on users",
+   "intro": "Speeds, prices, and a test of whether any operator gets preferential treatment. We show the evidence on both sides."
+  },
+  "open": {
+   "title": "Open questions",
+   "intro": "What we could not verify. If you have documents or data, please get in touch."
+  },
+  "sources": {
+   "title": "All sources",
+   "intro": "Every link that claims on this site rely on."
+  },
+  "contribute": {
+   "title": "Add your speed test",
+   "intro": "Public data doesn't break speeds down by operator. Your test helps fill that gap. We don't collect names, phone numbers, IP addresses or exact locations."
+  }
+ },
+ "charts": {
+  "dependence": {
+   "title": "How dependent is Kyrgyzstan on ElCat?",
+   "caption": "Share of IPv4 /24 blocks of Kyrgyz networks, by how the rest of the world reaches them. Excludes AS50053 and AS219438, which are registered in Kyrgyzstan but operate abroad."
+  },
+  "exit": {
+   "title": "Which Kyrgyz network traffic leaves through",
+   "caption": "Share of RIPE RIS collector AS paths, by the last Kyrgyz network before a foreign one."
+  },
+  "foreign": {
+   "title": "Kyrgyzstan's main foreign carriers",
+   "caption": "Share of AS paths, by the first foreign network. TNS-Plus is a Kazakh company."
+  },
+  "upstreams": {
+   "title": "Who supplied each operator's international connectivity",
+   "caption": "Upstream BGP neighbours by date, coloured by type of provider. The dashed line marks the start of the monopoly (15 Aug 2025)."
+  },
+  "speeds": {
+   "title": "Average download speed in Kyrgyzstan (Ookla)",
+   "caption": "Test-weighted mean of Speedtest results (Ookla Open Data, CC BY-NC-SA 4.0). Speedtest usually measures to a server inside the country, so international capacity is poorly captured."
+  },
+  "loss": {
+   "title": "Packet loss on RIPE Atlas probes",
+   "caption": "Pings to i-root over one week each in June 2025, November 2025 and November 2026. One probe is not a whole network."
+  },
+  "rtt": {
+   "title": "Latency to i-root on RIPE Atlas probes",
+   "caption": "Root DNS servers use anycast, so higher latency often means a different route was taken, not congestion."
+  },
+  "kz2022": {
+   "title": "Kazakhstan, January 2022: the blackout did not reach Kyrgyzstan",
+   "caption": "Google traffic index (IODA), daily mean relative to 3–4 January 2022."
+  }
+ },
+ "findings": {
+  "F1": {
+   "title": "86% of addresses depend on ElCat alone"
+  },
+  "F2": {
+   "title": "IPNET is a second international gateway"
+  },
+  "F3": {
+   "title": "Beeline keeps a direct link to Kazakhstan"
+  },
+  "F4": {
+   "title": "The major operators moved to ElCat"
+  },
+  "F5": {
+   "title": "ElCat added Uzbektelecom as an upstream"
+  },
+  "F6": {
+   "title": "There is also a chokepoint in Kazakhstan"
+  },
+  "F7": {
+   "title": "A domestic exchange point exists"
+  },
+  "F8": {
+   "title": "If the international links were cut"
+  },
+  "F9": {
+   "title": "ElCat alone cannot yet cut everything"
+  },
+  "F10": {
+   "title": "Both bypasses run through Kazakhstan"
+  },
+  "F11": {
+   "title": "Starlink probably routes through ElCat"
+  }
+ },
+ "legal": {
+  "L01": {
+   "title": "Law on protection from false information"
+  },
+  "L02": {
+   "title": "Kyrgyztelecom proposed as sole transit operator"
+  },
+  "L03": {
+   "title": "ElCat becomes state property"
+  },
+  "L04": {
+   "title": "Parliament adopts the Digital Code"
+  },
+  "L05": {
+   "title": "Presidential decree on a temporary state monopoly"
+  },
+  "L06": {
+   "title": "Law No. 179 bringing the Digital Code into force"
+  },
+  "L07": {
+   "title": "Temporary monopoly begins"
+  },
+  "L08": {
+   "title": "GKNB draft on operator database access and device suspension"
+  },
+  "L09": {
+   "title": "Digital Code in force"
+  },
+  "L10": {
+   "title": "Resolution No. 104: five national operators"
+  },
+  "L11": {
+   "title": "Law on suspending service to individual mobile devices"
+  },
+  "L12": {
+   "title": "Temporary monopoly expires"
+  },
+  "L13": {
+   "title": "Draft on permanent status published for consultation"
+  },
+  "L14": {
+   "title": "Resolution No. 756: ElCat made sole operator, with no end date"
+  },
+  "L15": {
+   "title": "Resolution No. 756 in force"
+  },
+  "L16": {
+   "title": "ElCat's CEO responds to speed complaints"
+  },
+  "L17": {
+   "title": "Schedule deadline and presidential election"
+  }
+ },
+ "powers": {
+  "DC-13-14": {
+   "title": "Digital Code, Arts. 13(3) and 14: suspending networks"
+  },
+  "DC-13-2": {
+   "title": "Digital Code, Art. 13(2): temporary bodies in emergencies"
+  },
+  "DC-134-5": {
+   "title": "Art. 134(5) and Resolution No. 104: national operators"
+  },
+  "DC-14-2": {
+   "title": "Art. 14(2): IMEI blacklist"
+  },
+  "DC-189-7": {
+   "title": "Art. 189(7): cutting interconnection between operators"
+  },
+  "FALSE-INFO-2021": {
+   "title": "False-information law (2021): website blocking"
+  },
+  "RES-756": {
+   "title": "Resolution No. 756"
+  }
+ },
+ "precedents": {
+  "KG-2020-10": {
+   "title": "Kyrgyzstan, 5 October 2020"
+  },
+  "KZ-2022-01": {
+   "title": "Kazakhstan, January 2022",
+   "relevance": "We checked: Kyrgyz traffic did not drop on those days (within ±5%). Kazakhstan cut off its own users, but transit to Kyrgyzstan kept working."
+  },
+  "BY-2020-08": {
+   "title": "Belarus, August 2020"
+  },
+  "BY-2025-01": {
+   "title": "Belarus, January 2025"
+  },
+  "KG-2025": {
+   "title": "Kyrgyzstan, 2025"
+  }
+ },
+ "related": {
+  "R3": {
+   "title": "Starlink launches with ElCat as partner"
+  },
+  "R4": {
+   "title": "Freedom on the Net 2026: 45/100"
+  }
+ },
+ "impact": {
+  "speeds_reading": "Fixed broadband kept getting faster, but more slowly: +52% in the year before the monopoly and +26% in the year after. This data can't show whether the monopoly caused the slowdown. Mobile stayed at about 45–52 Mbit/s throughout, with a small dip in Q4 2025.",
+  "complaints": "Mass complaints about speed came in September 2025, right after the monopoly began, and in late November 2026, right after Resolution No. 756. ElCat says its backbone has no problems and that quality depends on operators' own networks.",
+  "prices": "The unified wholesale price is $0.75 per Mbit/s. As a check: 1.7 Tbit/s × $0.75 ≈ 1.3bn som a year, close to the reported 2025 revenue of about 1.7bn som. The claimed operator savings (11m som a month) can't be checked, because no pre-monopoly wholesale prices are public. We also don't yet have retail prices from before August 2025.",
+  "question": "Do ElCat or any operator get preferential capacity? Is MEGA's new 880 code linked to the monopoly?",
+  "assessment": "Not shown. There is no measured evidence of preferential treatment, and no link between code 880 and the monopoly was found. Two measured facts do need explaining: ElCat's customers reach some destinations by longer paths than ElCat itself, and packet loss rose on one MEGA probe and one Aknet probe."
+ },
+ "open": [
+  {
+   "area": "Network",
+   "text": "Who owns IPNET today? The register lists 3 participants without names; it re-registered on 1 Jul 2025 for reasons not made public."
+  },
+  {
+   "area": "Network",
+   "text": "How much traffic actually uses the bypasses (IPNET, Beeline–TNS-Plus)? BGP does not show volumes."
+  },
+  {
+   "area": "Network",
+   "text": "Were Beeline's and O!'s contracts transferred to ElCat on paper while the physical links stayed in place?"
+  },
+  {
+   "area": "Network",
+   "text": "What routes do mobile users on Beeline, MEGA and O! take? This needs traceroutes from inside those networks."
+  },
+  {
+   "area": "Legal",
+   "text": "The number of the July 2025 decree. It does not appear in any source we found."
+  },
+  {
+   "area": "Legal",
+   "text": "Which laws now define the 'cases' in which Art. 14 of the Digital Code allows suspension (state of emergency, martial law, counter-terrorism)?"
+  },
+  {
+   "area": "Legal",
+   "text": "Is Resolution No. 756 binding on operators if the transfer is only 'recommended'? Does it apply to IPNET?"
+  },
+  {
+   "area": "Legal",
+   "text": "What legal basis did ElCat's exclusivity have between 14 Aug and 28 Nov 2026?"
+  },
+  {
+   "area": "Precedents",
+   "text": "Which 2025 shutdown in Kyrgyzstan did Access Now count?"
+  },
+  {
+   "area": "Impact",
+   "text": "Retail and wholesale prices before August 2025."
+  },
+  {
+   "area": "Impact",
+   "text": "Speeds by operator (M-Lab via BigQuery) and MEGA's subscriber numbers."
+  },
+  {
+   "area": "Impact",
+   "text": "Are Ookla's test servers in Kyrgyzstan located behind ElCat?"
+  }
+ ],
+ "form": {
+  "operator": "Operator",
+  "connection": "Connection type",
+  "region": "Region",
+  "district": "City / district",
+  "date": "Date",
+  "hour": "Hour",
+  "down": "Download, Mbit/s",
+  "up": "Upload, Mbit/s",
+  "ping": "Ping, ms",
+  "tool": "Test tool",
+  "server": "Test server (city / company)",
+  "conn_opts": [
+   "Mobile 4G/5G",
+   "Home (fiber/cable)",
+   "Other"
+  ],
+  "regions": [
+   "Bishkek",
+   "Osh (city)",
+   "Chüy",
+   "Issyk-Kul",
+   "Naryn",
+   "Talas",
+   "Jalal-Abad",
+   "Osh region",
+   "Batken"
+  ],
+  "tools": [
+   "Speedtest (Ookla)",
+   "M-Lab (speed.measurementlab.net)",
+   "fast.com",
+   "Other"
+  ],
+  "privacy": "Don't enter your name, phone number or address. Please don't send screenshots: they often show your IP address.",
+  "mlab_warn": "M-Lab publishes test results together with the tester's IP address.",
+  "submit": "Submit",
+  "download": "Download JSON",
+  "copy": "Copy",
+  "no_endpoint": "Online submission isn't switched on yet. Download or copy your entry and send it through the channel listed below.",
+  "sent": "Thank you! Your entry has been sent.",
+  "error": "Sending failed. Please download your entry and send it manually.",
+  "invalid": "Please check the values: speed 0–2000 Mbit/s, ping 1–2000 ms.",
+  "results_title": "Readers' results",
+  "results_none": "No published results yet. We only show groups of 5 or more tests."
+ },
+ "netevents": [
+  {
+   "id": "N1",
+   "date": "2025-07",
+   "status": "measured",
+   "src": [
+    "data/routing/upstream-history.json"
+   ],
+   "title": "Aknet and MEGA switch from Rostelecom to TNS-Plus",
+   "text": "July 2025: both operators replace Rostelecom (Russia) with Kazakhstan's TNS-Plus as their BGP upstream."
+  },
+  {
+   "id": "N2",
+   "date": "2025-10",
+   "status": "measured",
+   "src": [
+    "data/routing/upstream-history.json",
+    "https://knews.kg/2026/08/29/kompaniya-elkat-stanet-edinstvennym-postavshhikom-mezhdunarodnogo-internet-trafika-v-kyrgyzstan"
+   ],
+   "title": "Aknet and MEGA now connect only through ElCat; ElCat adds Uzbektelecom",
+   "text": "October 2025: ElCat becomes the only BGP upstream of Aknet and MEGA. ElCat itself gains Uzbektelecom as an upstream."
+  },
+  {
+   "id": "N3",
+   "date": "2025-12",
+   "status": "measured",
+   "src": [
+    "data/routing/upstream-history.json"
+   ],
+   "title": "Mega-Line moves to ElCat",
+   "text": "December 2025: RETN and TNS-Plus no longer appear as Mega-Line upstreams; ElCat is the only one."
+  },
+  {
+   "id": "N4",
+   "date": "2026-02",
+   "status": "measured",
+   "src": [
+    "data/routing/upstream-history.json"
+   ],
+   "title": "Beeline adds ElCat as a second upstream",
+   "text": "February 2026: ElCat appears next to TNS-Plus for Sky Mobile (Beeline); the direct link to Kazakhstan remains."
+  },
+  {
+   "id": "N5",
+   "date": "2026-08",
+   "status": "measured",
+   "src": [
+    "data/routing/upstream-history.json"
+   ],
+   "title": "Kyrgyztelecom drops its direct TNS-Plus link",
+   "text": "June–August 2026: ElCat becomes Kyrgyztelecom's only upstream."
+  },
+  {
+   "id": "N6",
+   "date": "2026-11-29",
+   "status": "measured",
+   "src": [
+    "data/asn-map.json"
+   ],
+   "title": "Snapshot: 86% of addresses depend on ElCat alone",
+   "text": "Bypasses remain via IPNET (O!, Saima, AsiaInfo, KG-IX) and Beeline's direct link to TNS-Plus."
+  }
+ ]
+}

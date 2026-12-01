@@ -1,0 +1,179 @@
+{
+ "meta": {
+  "title": "Precedents: election- and protest-related internet disruptions in Kyrgyzstan and neighbouring/comparable states",
+  "checked": "2026-12-01",
+  "types": {
+   "full_blackout": "Nation-scale loss of most connectivity",
+   "mobile_only": "Mobile data cut or reduced, fixed lines mostly working",
+   "regional": "Limited to a city or area",
+   "platform_block": "Specific apps/sites blocked, rest of internet works",
+   "throttling": "Speeds deliberately reduced",
+   "dpi_filtering": "Deep packet inspection used to block by domain/keyword"
+  },
+  "ioda_note": "IODA (Georgia Tech) API data was pulled for events from 2021 onward; it returned no series for 2020 windows. Raw files are in data/measurements/. GTR = Google Transparency Report traffic signal."
+ },
+ "events": [
+  {
+   "id": "KG-2020-10",
+   "country": "Kyrgyzstan",
+   "dates": "2020-10-05 evening to early 2020-10-06 (some networks recovered near midnight)",
+   "trigger": "Protests after the 4 Oct 2020 parliamentary election",
+   "types": [
+    "mobile_only",
+    "regional",
+    "throttling"
+   ],
+   "description": "Partial disruption. NetBlocks recorded it on both cellular and fixed-line networks (named AS41750 Mega-Line and AS12997 Kyrgyztelecom) from about 17:00 UTC (23:00 Bishkek). Onset times differed by provider, which NetBlocks said suggests operators were compelled individually. Freedom House describes mobile internet shut down for a few hours in central Bishkek, where clashes took place.",
+   "official_explanation": "None from the government. Mobile operators blamed technical problems and network overload and denied receiving government orders (Freedom House).",
+   "attribution": "NetBlocks measurement; government role not confirmed",
+   "relevance_today": "In 2020 each operator still had its own international upstreams (see data/asn-map.json, baseline), so any restriction had to go operator by operator. In Nov 2026 about 86% of address space depends on ElCat alone.",
+   "sources": [
+    "https://netblocks.org/reports/internet-disrupted-in-kyrgyzstan-as-protests-break-out-over-alleged-vote-rigging-JBQp0YAo",
+    "https://freedomhouse.org/country/kyrgyzstan/freedom-net/2021",
+    "https://www.article19.org/resources/kyrgyzstan-attacks-on-journalists-and-access-to-information-following-disputed-election/"
+   ]
+  },
+  {
+   "id": "KZ-2022-01",
+   "country": "Kazakhstan",
+   "dates": "2022-01-03 (local throttling) to 2022-01-10/11; full restoration reported by 17 Jan",
+   "trigger": "Fuel-price protests that turned into nationwide unrest; state of emergency",
+   "types": [
+    "mobile_only",
+    "regional",
+    "full_blackout",
+    "platform_block"
+   ],
+   "description": "It escalated in stages. On 3 Jan mobile data was throttled in central Almaty. On 4 Jan from about 14:30 UTC there were mobile disruptions on Kazakhtelecom, Kcell, Beeline KZ and Tele2/Altel, with wireline cuts in Almaty, and Telegram, WhatsApp and Signal were blocked in places. From 5 Jan, about 10:45–11:00 UTC, a nation-scale blackout began. It was briefly lifted for a televised address and in short daily windows, and connectivity stayed near 5% of normal from 8 to 10 Jan. Banking and card payments were badly affected.",
+   "measured": {
+    "source": "IODA GTR signal, KZ, daily mean relative to 3–4 Jan baseline (computed from data/measurements/ioda-KZ-2022-01-03_11.json)",
+    "values": {
+     "2022-01-05": 0.49,
+     "2022-01-06": 0.06,
+     "2022-01-07": 0.14,
+     "2022-01-08": 0.33,
+     "2022-01-09": 0.17,
+     "2022-01-10": 0.69,
+     "2022-01-11": 1.34
+    },
+    "note": "Daily mean of UTC days; 5 Jan is partial because the blackout began ~11:00 UTC."
+   },
+   "official_explanation": "Kcell said authorities ordered the disruptions under the Law on Communications for counter-terrorism and public-safety reasons.",
+   "attribution": "NetBlocks, Cloudflare, Kentik, IODA, Access Now",
+   "kyrgyz_spillover": {
+    "finding": "In IODA's Google-traffic signal, Kyrgyzstan's traffic stayed within ±5% of normal on every day of the Kazakh blackout (3–11 Jan 2022). Kazakhstan cut its own users, but transit to Kyrgyzstan through Kazakh carriers such as TNS-Plus kept working.",
+    "data": "data/measurements/ioda-KG-2022-01-03_11.json",
+    "status": "measured"
+   },
+   "sources": [
+    "https://netblocks.org/reports/internet-disrupted-in-kazakhstan-amid-energy-price-protests-oy9YQgy3",
+    "https://www.accessnow.org/kazakhstan-internet-shutdowns-protests-almaty-timeline-whats-happening/",
+    "https://pulse.internetsociety.org/en/shutdowns/kazakhstan-cuts-off-internet-access/"
+   ]
+  },
+  {
+   "id": "BY-2020-08",
+   "country": "Belarus",
+   "dates": "2020-08-09 to 2020-08-12 (61 hours); then repeated localised cuts on Sundays into December 2020",
+   "trigger": "Presidential election of 9 Aug 2020 and mass protests",
+   "types": [
+    "full_blackout",
+    "mobile_only",
+    "dpi_filtering",
+    "platform_block",
+    "regional"
+   ],
+   "description": "Nation-scale disruption for 61 hours (NetBlocks/HRW). Mobile access was reduced to 2G, so voice and SMS still worked. DPI filtering first blocked any domain containing listed keywords, then from 13 Aug only exact domains (news, opposition sites, webmail, VPNs). Beltelecom and the National Traffic Exchange Centre are the single gateway. Later there were targeted mobile cuts in central Minsk during Sunday marches: 23 Aug (~3h20m on MTS and A1), 26 Aug, and repeatedly through Sep–Dec 2020. A1 said service was reduced at the authorities' request 'to ensure national security'. The Information Ministry blocked 70+ websites without a court.",
+   "official_explanation": "At first the government blamed foreign cyberattacks. An operator later said the restrictions were ordered by the authorities, and later reporting (Index on Censorship, Jan 2025) says Lukashenko admitted the 2020 shutdown was ordered.",
+   "relevance_today": "The closest structural parallel: one state gateway for all international traffic, which Kyrgyzstan's Resolution No. 756 now aims to create.",
+   "sources": [
+    "https://netblocks.org/reports/internet-disruption-hits-belarus-on-election-day-YAE2jKB3",
+    "https://www.hrw.org/news/2020/08/28/belarus-internet-disruptions-online-censorship",
+    "https://meduza.io/en/feature/2020/08/12/bye-bye-bynet"
+   ]
+  },
+  {
+   "id": "BY-2025-01",
+   "country": "Belarus",
+   "dates": "2025-01-09 (preliminary disruption); 2025-01-25 to results announcement after the 26 Jan 2025 vote",
+   "trigger": "Presidential election of 26 Jan 2025 (no mass protests)",
+   "types": [
+    "platform_block",
+    "throttling"
+   ],
+   "description": "Access Now says multiple platforms were blocked or throttled from the day before the vote until the Central Election Commission declared the result, after a disruption on 9 Jan. Earlier, YouTube, Telegram and Discord were reported temporarily blocked about two weeks before the vote (Motolko Help, via IFEX). Lukashenko had threatened a full shutdown if protests happened.",
+   "measured": {
+    "source": "IODA, BY, 24–28 Jan 2025 (data/measurements/ioda-BY-2025-01-24_28.json)",
+    "finding": "No nation-scale outage: BGP-visible networks and active-probing /24s stayed at 99–100% of median, and Google traffic stayed at 0.9–1.1 of median. Consistent with targeted platform blocks rather than a blackout."
+   },
+   "relevance_today": "This shows the lower-visibility option: platform blocks and throttling instead of a blackout. Country-level outage monitors barely register it, so it needs app- or site-level tests (OONI) to detect.",
+   "sources": [
+    "https://www.accessnow.org/wp-content/uploads/2026/03/KeepItOn-Internet-Shutdowns-2025-Annual-Report.pdf",
+    "https://csometer.info/updates/belarus-weekend-unfree-elections-marked-internet-and-vpn-blocking/",
+    "https://ifex.org/belarus-lukashenka-threatens-internet-shutdown-ahead-of-election/",
+    "https://www.rferl.org/a/belarus-lukashenka-internet-shutdown-protests/33211982.html"
+   ]
+  },
+  {
+   "id": "KG-2025",
+   "country": "Kyrgyzstan",
+   "dates": "2025 (unknown)",
+   "types": [
+    "unknown"
+   ],
+   "description": "Access Now's 2025 #KeepItOn report counts one shutdown in Kyrgyzstan in 2025 but gives no date, place, type or trigger in its text. Not identified.",
+   "status": "unverified",
+   "sources": [
+    "https://www.accessnow.org/wp-content/uploads/2026/03/KeepItOn-Internet-Shutdowns-2025-Annual-Report.pdf"
+   ]
+  }
+ ],
+ "related_kyrgyz_developments": [
+  {
+   "date": "2025-11-18",
+   "summary": "The GKNB (security service) published draft amendments that would require operators to give it access to subscriber databases and systems at their own cost, and to suspend individual mobile devices during emergencies or armed conflict on its written order.",
+   "verification": "media",
+   "source": "https://www.azattyqasia.org/a/33588238.html",
+   "id": "R1"
+  },
+  {
+   "date": "2026-07-07",
+   "summary": "President signed a law (amending several acts in connection with the Digital Code) that lets an authorised security official suspend mobile service to individual devices during a state of emergency, mass riots or armed conflict. Service is restored by court decision or by the same official. No time limit was reported. Official text, name and number not checked.",
+   "verification": "media",
+   "sources": [
+    "https://24.kg/vlast/380931_vlasti_krrazreshili_otklyuchat_mobilnuyu_svyaz_otdelnyih_ustroystv_vperiodchp/",
+    "https://www.azattyqasia.org/a/v-kyrgyzstane-razreshili-otklyuchat-svyaz-otdelnym-mobilnym-ustroystvam-vo-vremya-chp/33798391.html"
+   ],
+   "id": "R2"
+  },
+  {
+   "date": "2026-05-23",
+   "summary": "Starlink became officially available in Kyrgyzstan with ElCat as 'project partner'. ElCat said subscribers get local IP addresses, and called the traffic 'sovereign Kyrgyz traffic'. In BGP (Nov 2026) Starlink AS14593 appears as a downstream neighbour of ElCat AS8449, which suggests Kyrgyz Starlink traffic may hand off via ElCat. That is an inference, not confirmed. If so, Starlink would not be a bypass of ElCat.",
+   "verification": "media + inference from BGP",
+   "sources": [
+    "https://ru.themoscowtimes.com/2026/05/25/v-kirgizstane-zapustili-sputnikovii-internet-starlink-a196150",
+    "https://stat.ripe.net/data/asn-neighbours/data.json?resource=AS8449"
+   ],
+   "id": "R3"
+  },
+  {
+   "date": "2026",
+   "summary": "Freedom on the Net 2026: Kyrgyzstan 45/100 (Partly Free), down from 47. Reasons given: the state monopoly over international internet traffic (ElCat) and moving oversight of the former Digital Ministry to the President's office. Subscores that fell: A4 (obstacles to diversity of providers) 3→1 and A5 (independent regulator) 1→0; C3 rose 2→3 after prison sentences were commuted.",
+   "verification": "official_press (Freedom House page)",
+   "source": "https://freedomhouse.org/country/kyrgyzstan/freedom-net/2026",
+   "id": "R4"
+  }
+ ],
+ "comparison_notes": [
+  "In all three countries, disruptions were tied to elections or protests and escalated in steps: localised mobile throttling or blocks first, then wider cuts. Kazakhstan 2022 and Belarus 2020 reached nation-scale blackouts; Belarus 2025 stayed at platform blocks.",
+  "Mobile networks were hit first or hardest in every case, while voice and SMS usually kept working (Belarus 2020: 2G).",
+  "Operators gave technical explanations (overload, cyberattack) at first. Admissions that the authorities ordered the cuts came later, from an operator (Kcell 2022, A1 2020) or from the head of state (Lukashenko).",
+  "Kazakhstan's blackout did not measurably affect Kyrgyz connectivity, even though most Kyrgyz international traffic transits Kazakh carriers."
+ ],
+ "open_questions": [
+  "Which 2025 Kyrgyz shutdown Access Now counted (date, region, type).",
+  "Whether IODA has 2020 data for Kyrgyzstan or Belarus through other endpoints, so the Oct 2020 event can be measured rather than cited.",
+  "OONI measurement history for Kyrgyzstan (platform and site blocks): not yet pulled.",
+  "The exact name and number of the 7 Jul 2026 device-suspension law, and whether it amended the Digital Code itself."
+ ]
+}

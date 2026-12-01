@@ -1,0 +1,290 @@
+{
+ "meta": {
+  "title": "Legal timeline: ElCat monopoly and powers to suspend or restrict connectivity in Kyrgyzstan",
+  "checked": "2026-12-01",
+  "verification_levels": {
+   "official_text": "Read in the Ministry of Justice central legal database (cbd.minjust.gov.kg) or register",
+   "official_press": "Official press release or announcement; full text not read",
+   "media": "Reported by media; official text not read",
+   "unverified": "Claimed but not confirmed"
+  }
+ },
+ "events": [
+  {
+   "date": "2021-08-23",
+   "type": "law",
+   "title_ru": "Закон КР «О защите от недостоверной (ложной) информации»",
+   "verification": "media",
+   "summary": "Lets the telecom regulator suspend a website or page for up to two months without a court order, after the owner fails to remove content within 24 hours of a complaint. Law No. 179 of 2025 (which brought the Digital Code into force) does not list it among repealed acts, so it remains in force.",
+   "number": "not verified",
+   "sources": [
+    "https://kaktus.media/doc/454930_kabmin_pridymal_mehanizm_blokirovki_saytov_i_socsetey_za_pyblikaciu_feykovoy_informacii.html",
+    "https://24.kg/vlast/224717_zakon_gulshat_asyilbaevoy_vminkulte_pridumali_kak_blokirovat_saytyi/amp/",
+    "https://cpj.org/2025/07/kyrgyzstan-tightens-control-over-media-with-new-false-news-laws/"
+   ],
+   "id": "L01"
+  },
+  {
+   "date": "2024-11",
+   "type": "proposal",
+   "title": "Kyrgyztelecom proposed as sole international transit operator",
+   "verification": "media",
+   "summary": "Eight operators, including ElCat, IPNET and NurTelecom, objected in a letter to the Digital Ministry. The plan was not adopted in that form.",
+   "sources": [
+    "https://kaktus.media/doc/512830_kyrgyztelekom_stanet_edinstvennym_operatorom_mejdynarodnogo_tranzita_trafika_v_strane.html",
+    "https://economist.kg/biznes/2024/11/18/intierniet-opieratory-v-kr-vystupili-protiv-monopolizatsii-kyrghyztieliekoma/"
+   ],
+   "id": "L02"
+  },
+  {
+   "date": "2025-03",
+   "type": "ownership",
+   "title": "ElCat becomes state property",
+   "verification": "media",
+   "summary": "The Presidential Administration announced in March 2025 that ElCat had passed to state ownership; the Prosecutor General's Office said in July 2025 that the transfer was complete. ElCat sits under the Presidential Affairs Department (Управление делами Президента).",
+   "sources": [
+    "https://ru.kabar.kg/news/prezident-podpisal-ukaz-o-vvedenii-gosmonopolii-na-mezhdunarodnyj-internet-trafik/",
+    "https://24.kg/en/article/387040"
+   ],
+   "id": "L03"
+  },
+  {
+   "date": "2025-06-18",
+   "type": "law",
+   "title_ru": "Цифровой кодекс КР (принят Жогорку Кенешем)",
+   "verification": "official_text",
+   "summary": "Parliament adopts the Digital Code; signed 31 Jul 2025 as Code No. 178.",
+   "sources": [
+    "https://cbd.minjust.gov.kg/3-48/edition/35412/ru"
+   ],
+   "id": "L04"
+  },
+  {
+   "date": "2025-07-28",
+   "type": "decree",
+   "title_ru": "Указ Президента КР «О неотложных мерах по организации эффективного управления государственными компаниями и развитию цифровой и телекоммуникационной инфраструктуры Кыргызской Республики»",
+   "verification": "official_press",
+   "number": "not found (UP number not shown in any source reached; not found in cbd.minjust.gov.kg search)",
+   "summary": "Trial regime 15 Aug 2025 – 14 Aug 2026: 100% state monopoly on supply and transit of international internet traffic, with ElCat as exclusive operator. Operators must transfer all contracts for buying international traffic to ElCat within two months (mandatory wording). The Cabinet transfers its 100% stake in Aknet to ElCat. Legal basis cited: Art. 31-1 of the Law on Normative Legal Acts (time-limited 'trial' regulation) and Arts. 66 and 71 of the Constitution. The reproduced text contains no security, interception or traffic-control clause.",
+   "sources": [
+    "https://president.kg/ru/news/22/39396",
+    "https://kaktus.media/doc/528527_elkat_polychil_ekskluzivnoe_pravo_na_postavky_mejdynarodnogo_internet_trafika.html",
+    "https://www.interfax.ru/world/1038520",
+    "https://economist.kg/biznes/2025/07/29/elkat-poluchit-ghosmonopoliiu-na-miezhdunarodnyi-intierniet-trafik-i-100-doli-v-akniet/"
+   ],
+   "id": "L05"
+  },
+  {
+   "date": "2025-07-31",
+   "type": "law",
+   "title_ru": "Закон КР от 31 июля 2025 года № 179 «О введении в действие Цифрового кодекса Кыргызской Республики»",
+   "verification": "official_text",
+   "summary": "Published in Erkin-Too on 5 Aug 2025 (No. 58); the Code takes effect six months after publication, i.e. 5 Feb 2026. Repeals the 1998 Law on Electric (and Postal) Communications and its amendments, the Law on Personal Information, the Law on E-Government and the Law on E-Signature, among others. It does NOT repeal the 2021 false-information law. Until other acts are aligned, they apply only where they do not contradict the Code.",
+   "sources": [
+    "https://cbd.minjust.gov.kg/4-5604/edition/35394/ru"
+   ],
+   "id": "L06"
+  },
+  {
+   "date": "2025-08-15",
+   "type": "milestone",
+   "title": "Trial monopoly begins",
+   "verification": "official_press",
+   "summary": "Start of the decree's trial regime; two-month contract transfer window runs to about mid-October 2025. BGP data show Aknet and Alfa Telecom moving to ElCat in October 2025 (see data/asn-map.json).",
+   "sources": [
+    "https://kaktus.media/doc/528527_elkat_polychil_ekskluzivnoe_pravo_na_postavky_mejdynarodnogo_internet_trafika.html"
+   ],
+   "id": "L07"
+  },
+  {
+   "date": "2025-11-18",
+   "type": "draft",
+   "title": "GKNB draft: operator database access and per-device suspension",
+   "verification": "media",
+   "summary": "Draft amendments to laws on operational-search and counter-intelligence activity, licensing and the Criminal Procedure Code. Operators would give the GKNB access to subscriber databases and systems at their own cost, and suspend individual devices during emergencies or armed conflict.",
+   "sources": [
+    "https://www.azattyqasia.org/a/33588238.html"
+   ],
+   "id": "L08"
+  },
+  {
+   "date": "2026-02-05",
+   "type": "milestone",
+   "title": "Digital Code in force",
+   "verification": "official_text",
+   "summary": "Computed: six months after publication on 5 Aug 2025 (Law No. 179, Art. 1 and Art. 4).",
+   "sources": [
+    "https://cbd.minjust.gov.kg/4-5604/edition/35394/ru"
+   ],
+   "id": "L09"
+  },
+  {
+   "date": "2026-02-13",
+   "type": "cabinet_resolution",
+   "title_ru": "Постановление Кабинета Министров КР от 13 февраля 2026 года № 104 «О национальных операторах телекоммуникаций Кыргызской Республики»",
+   "verification": "official_text",
+   "summary": "Names five national telecom operators: Aknet, Alfa Telecom (MEGA), Kyrgyztelecom, Sky Mobile (Beeline), ElCat. Under the Digital Code (Art. 1 p.101) a national operator must have a state share of at least 80%. The annexed Procedure says national operators may not suspend or interrupt networks or services without the regulator's prior permission, and must work with emergency headquarters and the civil-protection body during emergencies. Published in Erkin Too on 17 Feb 2026 (No. 11).",
+   "note": "NurTelecom (O!) is not on the list. Sky Mobile's inclusion implies a state share of 80% or more; media reported that state-owned Eldik Bank bought Beeline Kyrgyzstan in Aug 2025 (not independently verified here).",
+   "sources": [
+    "https://cbd.minjust.gov.kg/7-52972/edition/49332/ru",
+    "https://cbd.minjust.gov.kg/50-673/edition/49337/ru"
+   ],
+   "id": "L10"
+  },
+  {
+   "date": "2026-07-07",
+   "type": "law",
+   "title": "Law allowing suspension of mobile service to individual devices (signed)",
+   "verification": "media",
+   "summary": "Signed by the President; in force ten days after publication. During a state of emergency, mass riots or armed conflict, an authorised security-services official can order operators in writing to suspend service to specific devices. Restored by court decision or by the same official. Official name and number not yet checked.",
+   "sources": [
+    "https://24.kg/vlast/380931_vlasti_krrazreshili_otklyuchat_mobilnuyu_svyaz_otdelnyih_ustroystv_vperiodchp/",
+    "https://www.azattyqasia.org/a/v-kyrgyzstane-razreshili-otklyuchat-svyaz-otdelnym-mobilnym-ustroystvam-vo-vremya-chp/33798391.html"
+   ],
+   "id": "L11"
+  },
+  {
+   "date": "2026-08-14",
+   "type": "milestone",
+   "title": "Trial monopoly expires",
+   "verification": "media",
+   "summary": "End date of the decree's trial regime. No act extending the trial regime was found for the 14 Aug – 27 Nov 2026 gap.",
+   "sources": [
+    "https://24.kg/en/article/387040"
+   ],
+   "id": "L12"
+  },
+  {
+   "date": "2026-08-29",
+   "type": "draft",
+   "title": "Draft cabinet resolution on a permanent sole operator (public consultation)",
+   "verification": "media",
+   "summary": "Submitted by the Presidential Affairs Department. As described, it would require operators to obtain international traffic exclusively through ElCat. It reported a $0.75/Mbps unified tariff, international traffic up 266% to 1.7 Tbit/s, and 2025 revenue of almost 1.7bn som.",
+   "sources": [
+    "https://24.kg/en/article/387040",
+    "https://knews.kg/2026/08/29/kompaniya-elkat-stanet-edinstvennym-postavshhikom-mezhdunarodnogo-internet-trafika-v-kyrgyzstan",
+    "https://economist.kg/vlast/2026/08/28/elkat-mozhet-poluchit-bessrochnuiu-monopoliiu-na-mezhdunarodnyi-internet-trafik/"
+   ],
+   "id": "L13"
+  },
+  {
+   "date": "2026-11-19",
+   "type": "cabinet_resolution",
+   "title_ru": "Постановление Кабинета Министров КР от 19 ноября 2026 года № 756 «О мерах по определению единственного оператора телекоммуникаций по поставке, транзиту и предоставлению международного интернет-трафика»",
+   "verification": "official_text",
+   "number_note": "The official number is 756. Several media outlets reported it as No. 765.",
+   "summary": "The draft WAS adopted. ElCat is made the sole operator for supply, transit and provision of international internet traffic, with an 'exclusive indefinite right' to cross-border interconnection and to the passing, transit and termination of international traffic. International traffic covers any leased channel (L1, L2/L2VPN/MPLS/VPLS/Ethernet, L3/IP transit) between nodes in different states. Operators are RECOMMENDED (not ordered) to transfer international channel leases to ElCat, receive international traffic only through its infrastructure, and agree a transfer schedule within 60 days of entry into force. The regulator must monitor compliance and, with ElCat, approve a tariff policy. The status of the national operators under Resolution No. 104 is not affected. Stated aims: long-term digital sovereignty, 'continuity of state control over strategic information flows', national security. Legal basis: Art. 18(5) of the Law on Competition and Arts. 13 and 17 of the Constitutional Law on the Cabinet. Published in Erkin Too on 20 Nov 2026 (No. 88).",
+   "sources": [
+    "https://cbd.minjust.gov.kg/7-59236/edition/61842/ru",
+    "https://economist.kg/vlast/2026/11/20/elkat-stal-edinstvennym-operatorom-mezhdunarodnogo-internet-trafika-v-kyrgyzstane/",
+    "https://media.kg/news/kabmin-naznachil-elkat-edinstvennym-operatorom-mezhdunarodnogo-internet-trafika/"
+   ],
+   "id": "L14"
+  },
+  {
+   "date": "2026-11-28",
+   "type": "milestone",
+   "title": "Resolution No. 756 in force",
+   "verification": "media",
+   "summary": "Kaktus gives 28 Nov. The official text says 'seven days after official publication' and publication was 20 Nov, which gives 27 or 28 Nov depending on how the days are counted.",
+   "sources": [
+    "https://kaktus.media/doc/557207_elkat_stal_edinstvennym_postavshikom_mejdynarodnogo_internet_trafika.html"
+   ],
+   "id": "L15"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "statement",
+   "title": "ElCat CEO on speed complaints",
+   "verification": "media",
+   "summary": "ElCat says it has no backbone capacity problems. MEGA buys all of its traffic from ElCat, O! only part, and Beeline uses alternative channels without ElCat.",
+   "sources": [
+    "https://economist.kg/technology/2026/12/01/elkat-snizhenie-skorosti-interneta/"
+   ],
+   "id": "L16"
+  },
+  {
+   "date": "2027-01-27",
+   "type": "milestone",
+   "title": "60-day schedule deadline and presidential election",
+   "verification": "computed",
+   "summary": "Counting 60 calendar days from 28 Nov 2026 gives 27 Jan 2027, election day (26 Jan if counted from 27 Nov). This is the deadline to AGREE a transfer schedule, not to complete the transfer.",
+   "sources": [
+    "https://cbd.minjust.gov.kg/7-59236/edition/61842/ru"
+   ],
+   "id": "L17"
+  }
+ ],
+ "powers": [
+  {
+   "id": "DC-13-14",
+   "instrument": "Digital Code, Art. 13(3) and Art. 14",
+   "verification": "official_text",
+   "who_orders": "An authorised official of the state body for national security (in practice the GKNB), by a reasoned written decision",
+   "grounds": "State governance, national security, defence, law enforcement and emergencies (natural disasters, quarantines, etc.), 'in cases established by legislation'",
+   "what": "Suspension of telecom networks and of telecom services, carried out by operators. The wording covers whole networks, not only individual sites.",
+   "court": "Not required to suspend. Restoration by a court decision or by the official who ordered the suspension.",
+   "time_limit": "None stated",
+   "notice_to_public": "None stated",
+   "compensation": "Cabinet compensates operators' losses; nothing for users",
+   "source": "https://cbd.minjust.gov.kg/3-48/edition/35412/ru"
+  },
+  {
+   "id": "DC-13-2",
+   "instrument": "Digital Code, Art. 13(2)",
+   "verification": "official_text",
+   "who_orders": "Telecom regulator",
+   "grounds": "Emergencies",
+   "what": "May create special temporary bodies to operate networks and services, fully or partly, on the territory of an emergency or crisis",
+   "court": "Not mentioned",
+   "source": "https://cbd.minjust.gov.kg/3-48/edition/35412/ru"
+  },
+  {
+   "id": "DC-134-5",
+   "instrument": "Digital Code, Art. 134(5) + Resolution No. 104 Procedure, p.6(4)",
+   "verification": "official_text",
+   "who_orders": "Telecom regulator (prior permission)",
+   "what": "National operators (ElCat, Aknet, MEGA, Beeline, Kyrgyztelecom) may not suspend or interrupt networks or services without the regulator's prior permission, for governance, security, defence, law-enforcement and emergency purposes. The text can be read either as a guarantee against arbitrary outages or as giving a state body control over when outages happen.",
+   "source": "https://cbd.minjust.gov.kg/50-673/edition/49337/ru"
+  },
+  {
+   "id": "DC-14-2",
+   "instrument": "Digital Code, Art. 14(2)",
+   "verification": "official_text",
+   "what": "Operators must deny network access to mobile devices whose IMEI is on the state blacklist (procedure set by the Cabinet)",
+   "source": "https://cbd.minjust.gov.kg/3-48/edition/35412/ru"
+  },
+  {
+   "id": "DC-189-7",
+   "instrument": "Digital Code, Art. 189(7)",
+   "verification": "media",
+   "what": "Operators may not unilaterally interrupt interconnection, except by court judgment or for listed commercial reasons (fraud, unpaid fees). Relevant to whether ElCat could cut a downstream operator.",
+   "source": "https://zakon.kg/law/digital-codex-kr/"
+  },
+  {
+   "id": "FALSE-INFO-2021",
+   "instrument": "Law on protection from false information (2021) + implementing Cabinet procedure",
+   "verification": "media",
+   "who_orders": "Telecom regulator (Service for regulation and supervision in communications) on a complaint",
+   "what": "Suspension of a website or page for up to 2 months if the owner does not remove content within 24 hours",
+   "court": "Not required (extrajudicial)",
+   "source": "https://24.kg/vlast/224717_zakon_gulshat_asyilbaevoy_vminkulte_pridumali_kak_blokirovat_saytyi/amp/"
+  },
+  {
+   "id": "RES-756",
+   "instrument": "Cabinet Resolution No. 756 (2026)",
+   "verification": "official_text",
+   "what": "Contains NO shutdown, throttling or blocking power. Its relevance is structural: it concentrates international interconnection in one state-controlled company. A suspension order under Digital Code Art. 14 could then be carried out at one point instead of many.",
+   "source": "https://cbd.minjust.gov.kg/7-59236/edition/61842/ru"
+  }
+ ],
+ "open_questions": [
+  "Number of the July 2025 presidential decree: not in any source reached, and not returned by cbd.minjust.gov.kg search.",
+  "Which 'cases established by legislation' (Digital Code Art. 14(1)) currently authorise suspension: the Constitutional Law on the State of Emergency, the Law on Martial Law and counter-terrorism laws were not checked against official texts.",
+  "Whether operators are legally obliged to follow Resolution No. 756, given it only 'recommends' contract transfers. The regulator is told to 'ensure control' of compliance, but no sanction is stated.",
+  "Legal basis for ElCat's exclusivity between 15 Aug 2026 (trial end) and 27/28 Nov 2026 (Resolution 756 in force).",
+  "Whether IPNET (not a national operator, not state-owned) falls under Resolution No. 756, and whether it has agreed a schedule.",
+  "2025 Law on Mass Media and 2025 Code of Offences amendments on 'false information': reported by HRW and CPJ, official texts not checked.",
+  "The exact number of the 2021 false-information law and the current wording of its implementing procedure."
+ ]
+}
