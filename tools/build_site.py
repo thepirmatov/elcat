@@ -181,3 +181,19 @@ with open(out, "w", encoding="utf-8") as fh:
     json.dump(bundle, fh, ensure_ascii=False, separators=(",", ":"))
     fh.write(";\n")
 print("wrote", out, os.path.getsize(out), "bytes;", len(sources), "sources")
+
+# ---- cache busting: stamp each asset link with a short hash of its contents ----
+import hashlib
+for page in ("index.html", "dossier.html"):
+    hp = os.path.join(ROOT, page)
+    html = open(hp, encoding="utf-8").read()
+    def stamp(m):
+        f = os.path.join(ROOT, m.group(2))
+        if not os.path.exists(f):
+            return m.group(0)
+        v = hashlib.sha1(open(f, "rb").read()).hexdigest()[:8]
+        return m.group(1) + m.group(2) + "?v=" + v + m.group(3)
+    new = re.sub(r'((?:href|src)=")(assets/[\w./-]+\.(?:css|js))(?:\?v=\w+)?(")', stamp, html)
+    if new != html:
+        open(hp, "w", encoding="utf-8").write(new)
+        print("stamped asset versions in", page)

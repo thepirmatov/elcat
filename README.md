@@ -34,7 +34,7 @@ A React + Tailwind + Lucide network graph showing parties (state, state telecoms
 ## Updating
 1. Edit `data/*.json` (facts, sources, status) or `content/*.json` (wording and translations). Items are matched by `id` (`F1`, `L14`, `KZ-2022-01` …).
 2. Run `python3 tools/build_site.py`. This regenerates `assets/data.js` and the numbered source list.
-3. Reload the page.
+3. Reload the page. The builder also stamps `?v=<hash>` on the CSS/JS links in `index.html` and `dossier.html`, so visitors get new files right away. Run it again after rebuilding the dossier bundle.
 
 Every item carries a verification status (`official_text`, `measured`, `media`, `inference`, `computed`, `unverified`), which is shown as a badge.
 
