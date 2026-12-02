@@ -13,7 +13,8 @@
    "open": "Open questions",
    "sources": "Sources",
    "contribute": "Add a test",
-   "overview": "Overview"
+   "overview": "Overview",
+   "compare": "Region"
   },
   "status": {
    "official_text": "Official text",
@@ -215,6 +216,10 @@
   "contribute": {
    "title": "Add your speed test",
    "intro": "Public data doesn't break speeds down by operator. Your test helps fill that gap. We don't collect names, phone numbers, IP addresses or exact locations."
+  },
+  "compare": {
+   "title": "Kyrgyzstan and its neighbours",
+   "intro": "How Kyrgyzstan compares with the rest of Central Asia and the other post-Soviet countries on the topics this site covers: speed, internet freedom, shutdowns, prices and who controls the way out to the internet."
   }
  },
  "charts": {
@@ -249,6 +254,14 @@
   "kz2022": {
    "title": "Kazakhstan, January 2022: the blackout did not reach Kyrgyzstan",
    "caption": "Google traffic index (IODA), daily mean relative to 3–4 January 2022."
+  },
+  "cmp_speed": {
+   "title": "Average download speed, before and after the monopoly (Ookla)",
+   "caption": "Test-weighted mean of Speedtest results per country, 2025 Q2 (before 15 Aug 2025) and 2026 Q3, same method as the Kyrgyz series. Greyed bars: too few tests in 2026 to compare. Speedtest mostly measures to servers inside the country, so it understates problems with international capacity."
+  },
+  "cmp_fotn": {
+   "title": "Internet freedom score (Freedom House, Freedom on the Net)",
+   "caption": "0–100, higher is freer. The 2026 report covers only 38 countries; for countries it dropped, the latest edition that covers them is shown with its year. Tajikistan, Turkmenistan, Moldova, Latvia and Lithuania are not covered."
   }
  },
  "findings": {
@@ -687,5 +700,75 @@
     ]
    }
   ]
+ },
+ "compare": {
+  "ca": "Central Asia",
+  "other": "Other post-Soviet",
+  "country": "Country",
+  "fixed26": "Fixed, Mbit/s",
+  "mobile26": "Mobile, Mbit/s",
+  "fotn": "Freedom score",
+  "shut": "Shutdowns 2025",
+  "price": "$ per GB (2023)",
+  "gateway": "International gateway",
+  "q_before": "2025 Q2",
+  "q_after": "2026 Q3",
+  "matrix_title": "All indicators at a glance",
+  "matrix_note": "Speeds: 2026 Q3. Freedom: latest Freedom on the Net edition (year in brackets). Shutdowns: Access Now 2025, * includes shutdowns imposed from across the border; platform blocks are counted. Price: average for 1 GB of mobile data, 2023 edition (rank out of 237).",
+  "gw_title": "Who controls the way out",
+  "gw_sub": "International gateway rules in Central Asia, Belarus and Russia.",
+  "not_covered": "not covered",
+  "few_tests": "too few tests",
+  "status": {
+   "F": "Free",
+   "PF": "Partly free",
+   "NF": "Not free"
+  },
+  "regime": {
+   "single": "Single state gateway",
+   "single_loosened": "Single gateway, loosened",
+   "opening": "Opening up",
+   "several": "Several carriers",
+   "central_control": "Central control"
+  },
+  "findings": [
+   {
+    "id": "C1",
+    "title": "Fixed internet: Kyrgyzstan is in the middle",
+    "text": "In 2026 Q3 fixed connections in Kyrgyzstan averaged 147 Mbit/s. That is behind Uzbekistan (214) and Kazakhstan (165) and ahead of Turkmenistan (95) and Tajikistan (69). Since 2025 Q2 the Kyrgyz figure rose 27%, about the same as Kazakhstan (+26%) and well behind Uzbekistan (+56%).",
+    "status": "computed"
+   },
+   {
+    "id": "C2",
+    "title": "Mobile internet: Kyrgyzstan fell behind its neighbours",
+    "text": "Kyrgyz mobile speeds dropped from 52 to 50 Mbit/s (−5%) between 2025 Q2 and 2026 Q3. Over the same period Kazakhstan rose to 123 Mbit/s (+7%) and Uzbekistan to 105 Mbit/s (+15%), so both are now more than twice as fast. Only Tajikistan and Turkmenistan are slower, and Turkmenistan's sample is small.",
+    "status": "computed"
+   },
+   {
+    "id": "C3",
+    "title": "Still the freest in Central Asia, but the gap is closing",
+    "text": "Kyrgyzstan is the only Central Asian country that Freedom House rates 'Partly Free' (45/100 in 2026, down from 47). Kazakhstan (37) and Uzbekistan (29) are 'Not Free' in the 2025 edition, and Tajikistan and Turkmenistan are not assessed. Freedom House named the ElCat monopoly as a reason for the Kyrgyz decline.",
+    "status": "official_press"
+   },
+   {
+    "id": "C4",
+    "title": "Kyrgyzstan closed its gateway as neighbours began opening theirs",
+    "text": "In August 2025 Kyrgyzstan adopted the single-gateway model of Turkmenistan, Belarus and, until recently, Tajikistan. Tajikistan let two mobile operators buy international capacity directly in 2023, and Uzbekistan opened direct foreign connections as a pilot in September 2025. Kazakhstan, through which most Kyrgyz traffic travels, has several competing international carriers.",
+    "status": "inference"
+   },
+   {
+    "id": "C5",
+    "title": "Shutdowns: Russia far ahead, Kyrgyzstan on the list",
+    "text": "Access Now counted 29 shutdowns in Eastern Europe and Central Asia in 2025. Russia had 19, Ukraine 4 (3 of them imposed by Russia), Belarus 2, and Kyrgyzstan, Turkmenistan, Latvia and Lithuania 1 each. No shutdowns were recorded in Kazakhstan, Uzbekistan or Tajikistan. Access Now gives no details of the Kyrgyz case.",
+    "status": "media"
+   },
+   {
+    "id": "C6",
+    "title": "Mobile data was the cheapest in the region, before the monopoly",
+    "text": "In the 2023 price comparison, 1 GB of mobile data in Kyrgyzstan cost $0.17 on average, the lowest of the 15 countries and 8th lowest of 237 worldwide. Turkmenistan was the most expensive at $11.42. No newer comparable figure exists, so the effect of the August 2025 monopoly on prices cannot be compared across countries yet.",
+    "status": "media"
+   }
+  ],
+  "findings_title": "What the comparison shows"
  }
 }

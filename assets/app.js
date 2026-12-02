@@ -159,7 +159,7 @@
   const catLabel = k => { const v = CATL[k]; return typeof v === "string" ? v : (v[lang] || v.ru); };
 
   // ---------- sections ----------
-  const SECTIONS = ["overview", "network", "legal", "timeline", "precedents", "impact", "open", "contribute", "sources"];
+  const SECTIONS = ["overview", "network", "legal", "timeline", "precedents", "compare", "impact", "open", "contribute", "sources"];
   const TOPIC = { overview: "overview", network: "network", legal: "legal", timeline: "timeline", precedents: "precedents", impact: "impact", open: "open", contribute: "contribute", sources: "sources" };
 
   // ---------- dashboard home ----------
@@ -198,7 +198,7 @@
       "<div class='card tile tile-chart' data-t='network' style='--i:7;--shade:9'><div class='th'><h3>" + esc(T("charts.foreign.title")) + "</h3><span class='pill'>" + esc(T("ui.after")) + "</span></div>" + barsHTML(fbars, "var(--d1)") + chips(["data/asn-map.json"]) + "</div>" +
       "<div class='card tile tile-chart' data-t='impact' style='--i:8'><div class='th'><h3>" + esc(T("charts.speeds.title")) + "</h3><span class='pill'>2024–2026</span></div><div class='sparkrow'><div><div class='v sm'><span class='cu' data-to='" + nf(fx[fx.length - 1], 0) + "'>" + nf(fx[fx.length - 1], 0) + "</span> <small>" + esc(T("ui.mbps")) + "</small></div><div class='l'><i class='dot' style='background:var(--d1)'></i>" + esc(T("ui.fixed")) + "</div></div><div><div class='v sm'><span class='cu' data-to='" + nf(mb[mb.length - 1], 0) + "'>" + nf(mb[mb.length - 1], 0) + "</span> <small>" + esc(T("ui.mbps")) + "</small></div><div class='l'><i class='dot' style='background:var(--d3)'></i>" + esc(T("ui.mobile")) + "</div></div></div>" + sparkSVG(fx, mb) + chips(["data/measurements/ookla-kg-quarterly-2024Q1-2026Q3.json"]) + "</div>";
     const dossier = "<a class='card tile tile-dossier' href='dossier.html?lang=" + lang + "' style='--i:9'><span class='kick'>" + esc(T("ui.dossier_kicker")) + "</span><span class='dt'>" + esc(T("ui.dossier_cta")) + "</span><span class='ds'>" + esc(T("ui.dossier_sub")) + "</span><span class='go'>→</span></a>";
-    const counts = { network: D.asn.findings.length, legal: D.legal.powers.length, timeline: timelineItems().length, precedents: D.precedents.events.length, impact: D.impact.hypothesis_preferential_capacity.evidence_for.length + D.impact.hypothesis_preferential_capacity.evidence_against.length, open: (T("open") || []).length, contribute: "", sources: D.sources.length };
+    const counts = { network: D.asn.findings.length, legal: D.legal.powers.length, timeline: timelineItems().length, precedents: D.precedents.events.length, compare: (T("compare.findings") || []).length, impact: D.impact.hypothesis_preferential_capacity.evidence_for.length + D.impact.hypothesis_preferential_capacity.evidence_against.length, open: (T("open") || []).length, contribute: "", sources: D.sources.length };
     const explore = SECTIONS.slice(1).map((v, i) => "<a class='card tile tile-x' data-t='" + v + "' href='#/" + v + "' style='--i:" + (10 + i) + "'><span class='xn'>" + esc(String(counts[v])) + "</span><span class='xt'>" + esc(T("ui.nav." + v)) + "</span><span class='xs'>" + esc(String(T("sections." + v + ".intro")).split(/(?<=[.!?])\s/)[0]) + "</span></a>").join("");
     const pts = s.points.map((p, i) => "<div class='kf' style='--i:" + i + "'>" + reg({ id: "S" + (i + 1), text: p.text, status: p.status, src: p.src }) + "</div>").join("");
     const sp = T("speed");
@@ -349,6 +349,81 @@
       "<div class='grid g2' style='margin-top:12px'>" + cards + "</div><h3 style='margin-top:20px'>" + (L("Related developments in Kyrgyzstan", "Связанные события в Кыргызстане")) + "</h3><div class='grid g2'>" + rel + "</div>");
   }
 
+  // ---------- regional comparison ----------
+  const R = D.region;
+  const cname = c => (R.names[c] && (R.names[c][lang] || R.names[c].ru)) || c;
+  const cmpRows = () => [["ca", R.groups.ca], ["other", R.groups.other]];
+  const cstat = id => { const f = (C.en.compare.findings || []).find(x => x.id === id); return f && f.status; };
+  let cmpType = "fixed";
+  function ooklaRow(type, period) { const e = D.ookla_region.data.find(r => r.type === type && r.period === period); return e ? e.countries : {}; }
+  // grouped horizontal bars: before (neutral) and after (accent) per country
+  function cmpSpeed(w) {
+    const a = ooklaRow(cmpType, "2025-Q2"), b = ooklaRow(cmpType, "2026-Q3"), bad = R.speed_unreliable_2026.countries;
+    const lw = Math.min(150, w * 0.32), bh = 9, rowh = 30, gh = 26;
+    const max = Math.max(...Object.values(a).concat(Object.values(b)).filter(Boolean).map(v => v.down_mbps));
+    const sx = v => (w - lw - 48) * v / max;
+    let g = "", y = 0;
+    cmpRows().forEach(([gk, list]) => {
+      g += "<text x='0' y='" + (y + 16) + "' class='lbl' style='font-weight:600'>" + esc(T("compare." + gk)) + "</text>"; y += gh;
+      list.forEach(c => {
+        const hl = c === "KGZ";
+        g += "<text x='0' y='" + (y + 15) + "' class='lbl'" + (hl ? " style='font-weight:700'" : "") + ">" + esc(cname(c)) + "</text>";
+        [["a", a[c]], ["b", b[c]]].forEach(([k, v], j) => {
+          const val = v && v.down_mbps, yy = y + j * (bh + 3) + 3, unrel = k === "b" && bad.includes(c);
+          const col = k === "a" ? css("--neutral") : unrel ? css("--mid") : hl ? css("--s2") : css("--s1");
+          const nm = k === "a" ? T("compare.q_before") : T("compare.q_after");
+          g += "<rect x='" + lw + "' y='" + yy + "' width='" + Math.max(val ? 3 : 0, sx(val || 0)) + "' height='" + bh + "' rx='3' fill='" + col + "' data-tip='" + esc("<b>" + cname(c) + "</b><br>" + nm + ": " + nf(val) + " " + T("ui.mbps") + (v ? "<br>" + nf(v.tests, 0) + " tests" : "") + (unrel ? "<br>" + T("compare.few_tests") : "")) + "'/>";
+          g += "<text x='" + (lw + Math.max(3, sx(val || 0)) + 5) + "' y='" + (yy + bh - 1) + "'" + (unrel ? " style='opacity:.6'" : "") + ">" + (val ? nf(val, 0) + (unrel ? " ?" : "") : "—") + "</text>";
+        });
+        y += rowh;
+      });
+      y += 6;
+    });
+    return svg(w, y, g, "speed comparison") + legend([{ c: css("--neutral"), l: T("compare.q_before") }, { c: css("--s1"), l: T("compare.q_after") }, { c: css("--s2"), l: cname("KGZ") + ", " + T("compare.q_after") }, { c: css("--mid"), l: T("compare.few_tests") }]);
+  }
+  const FCOL = { F: "--s3", PF: "--s4", NF: "--s2" };
+  function cmpFotn(w) {
+    const lw = Math.min(150, w * 0.32), bh = 14, rowh = 24, gh = 26, sx = v => (w - lw - 70) * v / 100;
+    let g = "", y = 0;
+    cmpRows().forEach(([gk, list]) => {
+      g += "<text x='0' y='" + (y + 16) + "' class='lbl' style='font-weight:600'>" + esc(T("compare." + gk)) + "</text>"; y += gh;
+      list.slice().sort((p, q) => ((R.fotn.rows[q] || {}).score || -1) - ((R.fotn.rows[p] || {}).score || -1)).forEach(c => {
+        const r = R.fotn.rows[c], hl = c === "KGZ";
+        g += "<text x='0' y='" + (y + 13) + "' class='lbl'" + (hl ? " style='font-weight:700'" : "") + ">" + esc(cname(c)) + "</text>";
+        if (r) {
+          g += "<rect x='" + lw + "' y='" + (y + 2) + "' width='" + sx(r.score) + "' height='" + bh + "' rx='3' fill='var(" + FCOL[r.status] + ")'" + (hl ? " stroke='" + css("--ink") + "' stroke-width='1.5'" : "") + " data-tip='" + esc("<b>" + cname(c) + "</b><br>" + r.score + "/100 · " + T("compare.status." + r.status) + " · FOTN " + r.edition + (r.prev != null ? "<br>" + r.prev + " → " + r.score : "")) + "'/>";
+          g += "<text x='" + (lw + sx(r.score) + 5) + "' y='" + (y + 13) + "'>" + r.score + (r.edition !== 2026 ? " (" + r.edition + ")" : "") + "</text>";
+        } else g += "<text x='" + lw + "' y='" + (y + 13) + "' class='muted' style='opacity:.6'>" + esc(T("compare.not_covered")) + "</text>";
+        y += rowh;
+      });
+      y += 6;
+    });
+    return svg(w, y, g, "freedom scores") + legend(["F", "PF", "NF"].map(k => ({ c: "var(" + FCOL[k] + ")", l: T("compare.status." + k) })));
+  }
+  function renderCompare() {
+    const cf = T("compare");
+    const fs = (cf.findings || []).map(f => reg({ id: f.id, title: f.title, text: f.text, status: cstat(f.id), src: ({ C1: [R.speed_unreliable_2026.source], C2: [R.speed_unreliable_2026.source], C3: R.fotn.rows.KGZ.src.concat(R.fotn.rows.KAZ.src, R.fotn.rows.UZB.src), C4: R.gateways.flatMap(g => g.src).filter(u => /^https/.test(u)).slice(0, 6), C5: R.shutdowns_2025.src, C6: R.price_gb_2023.src })[f.id] })).join("");
+    const speedHead = "<div class='tabs' role='group'><button data-cmpt='fixed' aria-pressed='" + (cmpType === "fixed") + "'>" + esc(T("ui.fixed")) + "</button><button data-cmpt='mobile' aria-pressed='" + (cmpType === "mobile") + "'>" + esc(T("ui.mobile")) + "</button></div>";
+    const gw = R.gateways.map(x => {
+      const extra = "<div class='meta'><span class='badge gw gw-" + x.regime + "'>" + esc(T("compare.regime." + x.regime)) + "</span></div>";
+      return reg({ id: x.id, title: cname(x.c), text: lang === "en" ? x.text : (T("compare_gw." + x.id) || x.text), status: x.status, src: x.src, extra });
+    }).join("");
+    const f26 = ooklaRow("fixed", "2026-Q3"), m26 = ooklaRow("mobile", "2026-Q3"), bad = R.speed_unreliable_2026.countries;
+    const gwBy = Object.fromEntries(R.gateways.map(x => [x.c, x.regime]));
+    const sp = (o, c) => o[c] ? nf(o[c].down_mbps, 0) + (bad.includes(c) ? "?" : "") : "—";
+    const mtx = tableHTML([T("compare.country"), T("compare.fixed26"), T("compare.mobile26"), T("compare.fotn"), T("compare.shut"), T("compare.price"), T("compare.gateway")],
+      R.groups.ca.concat(R.groups.other).map(c => { const fo = R.fotn.rows[c], pr = R.price_gb_2023.rows[c], sh = R.shutdowns_2025.counts[c];
+        return [cname(c), sp(f26, c), sp(m26, c), fo ? fo.score + " (" + fo.edition + ")" : "—", sh == null ? "—" : sh + (R.shutdowns_2025.cross_border.includes(c) ? "*" : ""), pr ? "$" + pr[0].toFixed(2).replace(".", lang === "en" ? "." : ",") + " (#" + pr[1] + ")" : "—", gwBy[c] ? T("compare.regime." + gwBy[c]) : "—"]; }));
+    return block("compare",
+      "<h3>" + esc(cf.findings_title) + "</h3><div class='grid g2'>" + fs + "</div>" +
+      "<div style='margin-top:16px'>" + chartBox("cmp_speed", "c-cmp-speed", [R.speed_unreliable_2026.source, "https://github.com/teamookla/ookla-open-data"], speedHead) + "</div>" +
+      "<div style='margin-top:12px'>" + chartBox("cmp_fotn", "c-cmp-fotn", [...new Set(Object.values(R.fotn.rows).flatMap(r => r.src))]) + "</div>" +
+      "<h3 style='margin-top:22px'>" + esc(T("compare.gw_title")) + "</h3><p class='small muted'>" + esc(T("compare.gw_sub")) + "</p><div class='grid g2'>" + gw + "</div>" +
+      "<div class='card' style='margin-top:16px'><h3>" + esc(T("compare.matrix_title")) + "</h3>" + mtx + "<p class='cap'>" + esc(T("compare.matrix_note")) + "</p>" + chips(["data/region.json", R.speed_unreliable_2026.source].concat(R.shutdowns_2025.src, R.price_gb_2023.src)) + "</div>" +
+      "<p class='small muted' style='margin-top:12px'>" + esc(T("ui.method")) + ": <a href='tools/ookla_region.py'>tools/ookla_region.py</a> · <a href='data/region.json'>data/region.json</a></p>");
+  }
+  document.addEventListener("click", e => { const b = e.target.closest("[data-cmpt]"); if (!b) return; cmpType = b.dataset.cmpt; document.querySelectorAll("[data-cmpt]").forEach(x => x.setAttribute("aria-pressed", x === b)); const c = charts.find(c => c.el.id === "c-cmp-speed"); if (c) { c.el.querySelector(".tbl").innerHTML = c.table(); redraw(c); } });
+
   function renderImpact() {
     const I = D.impact, H = I.hypothesis_preferential_capacity;
     const ev = (list, key) => list.map(x => "<li>" + esc(lang === "en" ? x.text : (T("impact." + x.id) || x.text)) + " " + badge(x.status) + chips(x.sources) + "</li>").join("");
@@ -493,6 +568,8 @@
     mount("c-kz", w => lines(w, I.dates.map(d => fdate(d).replace(/ 2022$/, "")), [{ name: L("Kazakhstan", "Казахстан"), color: css("--s2"), values: I.KZ }, { name: L("Kyrgyzstan", "Кыргызстан"), color: css("--s1"), values: I.KG }], { ymax: 1.4, ticks: 7, dec: 1, ref: 1, h: 230 }) +
       legend([{ c: css("--s2"), l: L("Kazakhstan", "Казахстан") }, { c: css("--s1"), l: L("Kyrgyzstan", "Кыргызстан") }]),
       () => tableHTML(["", "KZ", "KG"], I.dates.map((d, i) => [d, nf(I.KZ[i], 2), nf(I.KG[i], 2)])));
+    mount("c-cmp-speed", cmpSpeed, () => { const a = ooklaRow(cmpType, "2025-Q2"), b = ooklaRow(cmpType, "2026-Q3"); return tableHTML([T("compare.country"), T("compare.q_before"), T("compare.q_after"), "Δ", "n (" + T("compare.q_after") + ")"], R.groups.ca.concat(R.groups.other).map(c => [cname(c), a[c] ? nf(a[c].down_mbps) : "—", b[c] ? nf(b[c].down_mbps) + (R.speed_unreliable_2026.countries.includes(c) ? "?" : "") : "—", a[c] && b[c] ? (b[c].down_mbps >= a[c].down_mbps ? "+" : "−") + nf(Math.abs(100 * (b[c].down_mbps / a[c].down_mbps - 1)), 0) + "%" : "—", b[c] ? nf(b[c].tests, 0) : "—"])); });
+    mount("c-cmp-fotn", cmpFotn, () => tableHTML([T("compare.country"), T("compare.fotn"), "", "FOTN"], R.groups.ca.concat(R.groups.other).map(c => { const r = R.fotn.rows[c]; return [cname(c), r ? String(r.score) : "—", r ? T("compare.status." + r.status) : T("compare.not_covered"), r ? String(r.edition) : "—"]; })));
     mount("c-loss", drawProbes, () => tableHTML([L("Probe", "Зонд"), L("Path", "Путь"), "loss Jun25", "Nov25", "Nov26", "RTT Jun25", "Nov25", "Nov26"],
       D.probes.map(r => [r.name + " #" + r.probe, r.path, ...["pre", "mid", "post"].map(p => r[p] ? nf(r[p].loss, 2) + "%" : "—"), ...["pre", "mid", "post"].map(p => r[p] ? nf(r[p].rtt) : "—")])));
     drawNet();
@@ -507,7 +584,7 @@
     document.getElementById("nav").innerHTML = SECTIONS.map(s => "<a href='#/" + s + "' data-sec='" + s + "' data-t='" + s + "'>" + esc(T("ui.nav." + s)) + "</a>").join("");
     const dl = document.getElementById("dossier-link"); if (dl) { dl.href = "dossier.html?lang=" + lang; dl.title = T("ui.dossier_kicker"); const t = dl.querySelector(".dl-t"); if (t) t.textContent = T("ui.dossier_short"); }
     charts.length = 0; COPY.clear();
-    document.getElementById("app").innerHTML = renderOverview() + renderTimeline() + renderNetwork() + renderLegal() + renderPrecedents() + renderImpact() + renderOpen() + renderContribute() + renderSources();
+    document.getElementById("app").innerHTML = renderOverview() + renderTimeline() + renderNetwork() + renderLegal() + renderPrecedents() + renderCompare() + renderImpact() + renderOpen() + renderContribute() + renderSources();
     document.getElementById("foot").innerHTML = "<p>" + esc(T("ui.footer")) + "</p><p>" + esc(T("ui.updated")) + ": " + esc(fdate(D.config.data_updated)) + (D.config.author ? " · " + esc(D.config.author) : "") + (D.config.contact ? " · " + esc(D.config.contact) : "") + "</p><p class='small'>Ookla data: Speedtest® by Ookla® Global Fixed and Mobile Network Performance Maps, CC BY-NC-SA 4.0. RIPE NCC data: RIPEstat, RIPE Atlas. IODA: Georgia Tech.</p>";
     mountCharts();
     route(true);

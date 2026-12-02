@@ -1,0 +1,511 @@
+{
+ "source": "Ookla Open Data, https://github.com/teamookla/ookla-open-data (CC BY-NC-SA 4.0)",
+ "method": "Zoom-16 tiles with centroid inside a simplified country polygon (johan/world.geo.json); test-weighted means of tile averages. Same method as the Kyrgyzstan series.",
+ "caveat": "Self-selected Speedtest users. Means, not medians, so they differ from Ookla's Speedtest Global Index. Where Speedtest is blocked or little used (Turkmenistan), samples are small and VPN users may be placed in the wrong country.",
+ "data": [
+  {
+   "type": "fixed",
+   "period": "2025-Q2",
+   "countries": {
+    "KGZ": {
+     "tests": 30941,
+     "devices": 11385,
+     "tiles": 3955,
+     "down_mbps": 116.29,
+     "up_mbps": 118.69,
+     "latency_ms": 10.6
+    },
+    "KAZ": {
+     "tests": 345649,
+     "devices": 126612,
+     "tiles": 25861,
+     "down_mbps": 131.08,
+     "up_mbps": 120.79,
+     "latency_ms": 14.6
+    },
+    "UZB": {
+     "tests": 114974,
+     "devices": 39244,
+     "tiles": 14012,
+     "down_mbps": 137.26,
+     "up_mbps": 116.81,
+     "latency_ms": 11.1
+    },
+    "TJK": {
+     "tests": 10708,
+     "devices": 3543,
+     "tiles": 1254,
+     "down_mbps": 57.98,
+     "up_mbps": 49.92,
+     "latency_ms": 22.1
+    },
+    "TKM": {
+     "tests": 4532,
+     "devices": 1081,
+     "tiles": 615,
+     "down_mbps": 111.26,
+     "up_mbps": 23.83,
+     "latency_ms": 143.9
+    },
+    "RUS": {
+     "tests": 3729630,
+     "devices": 1501342,
+     "tiles": 346972,
+     "down_mbps": 136.64,
+     "up_mbps": 133.69,
+     "latency_ms": 8.9
+    },
+    "BLR": {
+     "tests": 155937,
+     "devices": 51185,
+     "tiles": 16432,
+     "down_mbps": 105.2,
+     "up_mbps": 75.18,
+     "latency_ms": 13.5
+    },
+    "UKR": {
+     "tests": 740562,
+     "devices": 254415,
+     "tiles": 77770,
+     "down_mbps": 139.98,
+     "up_mbps": 127.18,
+     "latency_ms": 7.9
+    },
+    "MDA": {
+     "tests": 42817,
+     "devices": 15604,
+     "tiles": 5103,
+     "down_mbps": 197.31,
+     "up_mbps": 173.15,
+     "latency_ms": 6.3
+    },
+    "ARM": {
+     "tests": 64795,
+     "devices": 22548,
+     "tiles": 4062,
+     "down_mbps": 114.81,
+     "up_mbps": 110.73,
+     "latency_ms": 7.3
+    },
+    "AZE": {
+     "tests": 214409,
+     "devices": 73277,
+     "tiles": 14832,
+     "down_mbps": 132.8,
+     "up_mbps": 118.35,
+     "latency_ms": 7.5
+    },
+    "GEO": {
+     "tests": 53033,
+     "devices": 22038,
+     "tiles": 5586,
+     "down_mbps": 43.75,
+     "up_mbps": 42.69,
+     "latency_ms": 11.3
+    },
+    "EST": {
+     "tests": 40735,
+     "devices": 14781,
+     "tiles": 5621,
+     "down_mbps": 149.03,
+     "up_mbps": 118.2,
+     "latency_ms": 10.2
+    },
+    "LVA": {
+     "tests": 62996,
+     "devices": 19448,
+     "tiles": 7295,
+     "down_mbps": 189.04,
+     "up_mbps": 137.16,
+     "latency_ms": 17.0
+    },
+    "LTU": {
+     "tests": 70891,
+     "devices": 24087,
+     "tiles": 8918,
+     "down_mbps": 226.6,
+     "up_mbps": 180.48,
+     "latency_ms": 10.8
+    }
+   }
+  },
+  {
+   "type": "fixed",
+   "period": "2026-Q3",
+   "countries": {
+    "KGZ": {
+     "tests": 34930,
+     "devices": 13845,
+     "tiles": 4776,
+     "down_mbps": 147.47,
+     "up_mbps": 143.47,
+     "latency_ms": 10.2
+    },
+    "KAZ": {
+     "tests": 328628,
+     "devices": 131687,
+     "tiles": 30909,
+     "down_mbps": 164.99,
+     "up_mbps": 143.33,
+     "latency_ms": 12.9
+    },
+    "UZB": {
+     "tests": 131749,
+     "devices": 44443,
+     "tiles": 15533,
+     "down_mbps": 214.27,
+     "up_mbps": 168.22,
+     "latency_ms": 11.2
+    },
+    "TJK": {
+     "tests": 17452,
+     "devices": 5669,
+     "tiles": 2187,
+     "down_mbps": 69.49,
+     "up_mbps": 39.78,
+     "latency_ms": 26.4
+    },
+    "TKM": {
+     "tests": 5047,
+     "devices": 1698,
+     "tiles": 898,
+     "down_mbps": 95.2,
+     "up_mbps": 28.34,
+     "latency_ms": 122.7
+    },
+    "RUS": {
+     "tests": 1592,
+     "devices": 629,
+     "tiles": 276,
+     "down_mbps": 120.53,
+     "up_mbps": 77.21,
+     "latency_ms": 24.9
+    },
+    "BLR": {
+     "tests": 762,
+     "devices": 285,
+     "tiles": 219,
+     "down_mbps": 196.31,
+     "up_mbps": 91.29,
+     "latency_ms": 17.1
+    },
+    "UKR": {
+     "tests": 653773,
+     "devices": 229764,
+     "tiles": 69990,
+     "down_mbps": 180.09,
+     "up_mbps": 158.38,
+     "latency_ms": 7.5
+    },
+    "MDA": {
+     "tests": 49467,
+     "devices": 18111,
+     "tiles": 5612,
+     "down_mbps": 261.55,
+     "up_mbps": 219.92,
+     "latency_ms": 6.0
+    },
+    "ARM": {
+     "tests": 56248,
+     "devices": 20666,
+     "tiles": 3942,
+     "down_mbps": 152.31,
+     "up_mbps": 142.73,
+     "latency_ms": 6.8
+    },
+    "AZE": {
+     "tests": 213606,
+     "devices": 76181,
+     "tiles": 17119,
+     "down_mbps": 204.43,
+     "up_mbps": 182.2,
+     "latency_ms": 5.6
+    },
+    "GEO": {
+     "tests": 51494,
+     "devices": 22248,
+     "tiles": 4971,
+     "down_mbps": 52.32,
+     "up_mbps": 47.68,
+     "latency_ms": 10.4
+    },
+    "EST": {
+     "tests": 44391,
+     "devices": 15591,
+     "tiles": 6230,
+     "down_mbps": 162.89,
+     "up_mbps": 114.18,
+     "latency_ms": 13.0
+    },
+    "LVA": {
+     "tests": 72890,
+     "devices": 22467,
+     "tiles": 9006,
+     "down_mbps": 201.2,
+     "up_mbps": 140.59,
+     "latency_ms": 19.9
+    },
+    "LTU": {
+     "tests": 77445,
+     "devices": 26743,
+     "tiles": 9977,
+     "down_mbps": 278.01,
+     "up_mbps": 217.41,
+     "latency_ms": 12.5
+    }
+   }
+  },
+  {
+   "type": "mobile",
+   "period": "2025-Q2",
+   "countries": {
+    "KGZ": {
+     "tests": 11168,
+     "devices": 5954,
+     "tiles": 3260,
+     "down_mbps": 52.17,
+     "up_mbps": 18.45,
+     "latency_ms": 31.7
+    },
+    "KAZ": {
+     "tests": 127308,
+     "devices": 67881,
+     "tiles": 24734,
+     "down_mbps": 115.17,
+     "up_mbps": 24.9,
+     "latency_ms": 28.6
+    },
+    "UZB": {
+     "tests": 66888,
+     "devices": 31254,
+     "tiles": 15100,
+     "down_mbps": 91.01,
+     "up_mbps": 21.88,
+     "latency_ms": 30.4
+    },
+    "TJK": {
+     "tests": 9097,
+     "devices": 4254,
+     "tiles": 2190,
+     "down_mbps": 27.82,
+     "up_mbps": 12.83,
+     "latency_ms": 39.2
+    },
+    "TKM": {
+     "tests": 1455,
+     "devices": 693,
+     "tiles": 480,
+     "down_mbps": 56.24,
+     "up_mbps": 19.0,
+     "latency_ms": 87.5
+    },
+    "RUS": {
+     "tests": 1422674,
+     "devices": 727016,
+     "tiles": 306521,
+     "down_mbps": 38.79,
+     "up_mbps": 12.69,
+     "latency_ms": 42.2
+    },
+    "BLR": {
+     "tests": 59764,
+     "devices": 28076,
+     "tiles": 14580,
+     "down_mbps": 30.52,
+     "up_mbps": 13.58,
+     "latency_ms": 35.0
+    },
+    "UKR": {
+     "tests": 122570,
+     "devices": 68975,
+     "tiles": 36846,
+     "down_mbps": 52.12,
+     "up_mbps": 18.29,
+     "latency_ms": 31.5
+    },
+    "MDA": {
+     "tests": 7234,
+     "devices": 4318,
+     "tiles": 2082,
+     "down_mbps": 69.76,
+     "up_mbps": 23.24,
+     "latency_ms": 23.7
+    },
+    "ARM": {
+     "tests": 14097,
+     "devices": 7660,
+     "tiles": 2330,
+     "down_mbps": 60.75,
+     "up_mbps": 22.73,
+     "latency_ms": 24.3
+    },
+    "AZE": {
+     "tests": 12890,
+     "devices": 7551,
+     "tiles": 3765,
+     "down_mbps": 103.86,
+     "up_mbps": 26.64,
+     "latency_ms": 28.2
+    },
+    "GEO": {
+     "tests": 21998,
+     "devices": 10878,
+     "tiles": 3878,
+     "down_mbps": 217.4,
+     "up_mbps": 35.27,
+     "latency_ms": 24.0
+    },
+    "EST": {
+     "tests": 21115,
+     "devices": 11409,
+     "tiles": 6388,
+     "down_mbps": 187.88,
+     "up_mbps": 24.91,
+     "latency_ms": 23.1
+    },
+    "LVA": {
+     "tests": 25665,
+     "devices": 13803,
+     "tiles": 7694,
+     "down_mbps": 166.57,
+     "up_mbps": 22.7,
+     "latency_ms": 23.8
+    },
+    "LTU": {
+     "tests": 39035,
+     "devices": 19681,
+     "tiles": 10754,
+     "down_mbps": 179.99,
+     "up_mbps": 25.8,
+     "latency_ms": 23.9
+    }
+   }
+  },
+  {
+   "type": "mobile",
+   "period": "2026-Q3",
+   "countries": {
+    "KGZ": {
+     "tests": 21536,
+     "devices": 10641,
+     "tiles": 5357,
+     "down_mbps": 49.77,
+     "up_mbps": 17.72,
+     "latency_ms": 31.5
+    },
+    "KAZ": {
+     "tests": 171335,
+     "devices": 83802,
+     "tiles": 29621,
+     "down_mbps": 122.77,
+     "up_mbps": 25.22,
+     "latency_ms": 29.7
+    },
+    "UZB": {
+     "tests": 80378,
+     "devices": 32132,
+     "tiles": 15802,
+     "down_mbps": 104.98,
+     "up_mbps": 21.25,
+     "latency_ms": 31.0
+    },
+    "TJK": {
+     "tests": 52691,
+     "devices": 12386,
+     "tiles": 4392,
+     "down_mbps": 35.26,
+     "up_mbps": 6.47,
+     "latency_ms": 57.1
+    },
+    "TKM": {
+     "tests": 1625,
+     "devices": 690,
+     "tiles": 520,
+     "down_mbps": 34.61,
+     "up_mbps": 14.25,
+     "latency_ms": 115.3
+    },
+    "RUS": {
+     "tests": 1200,
+     "devices": 637,
+     "tiles": 366,
+     "down_mbps": 147.46,
+     "up_mbps": 23.26,
+     "latency_ms": 38.8
+    },
+    "BLR": {
+     "tests": 708,
+     "devices": 410,
+     "tiles": 257,
+     "down_mbps": 80.36,
+     "up_mbps": 15.48,
+     "latency_ms": 36.0
+    },
+    "UKR": {
+     "tests": 136148,
+     "devices": 79316,
+     "tiles": 33391,
+     "down_mbps": 149.01,
+     "up_mbps": 26.54,
+     "latency_ms": 24.7
+    },
+    "MDA": {
+     "tests": 10213,
+     "devices": 5936,
+     "tiles": 2621,
+     "down_mbps": 123.43,
+     "up_mbps": 27.61,
+     "latency_ms": 24.4
+    },
+    "ARM": {
+     "tests": 16569,
+     "devices": 9072,
+     "tiles": 2794,
+     "down_mbps": 81.72,
+     "up_mbps": 26.47,
+     "latency_ms": 25.0
+    },
+    "AZE": {
+     "tests": 10249,
+     "devices": 7086,
+     "tiles": 3647,
+     "down_mbps": 121.25,
+     "up_mbps": 31.74,
+     "latency_ms": 26.8
+    },
+    "GEO": {
+     "tests": 29158,
+     "devices": 14967,
+     "tiles": 5472,
+     "down_mbps": 182.16,
+     "up_mbps": 27.11,
+     "latency_ms": 29.9
+    },
+    "EST": {
+     "tests": 25819,
+     "devices": 14115,
+     "tiles": 7712,
+     "down_mbps": 217.76,
+     "up_mbps": 23.23,
+     "latency_ms": 22.3
+    },
+    "LVA": {
+     "tests": 29874,
+     "devices": 15828,
+     "tiles": 8986,
+     "down_mbps": 160.64,
+     "up_mbps": 22.62,
+     "latency_ms": 24.2
+    },
+    "LTU": {
+     "tests": 44299,
+     "devices": 23047,
+     "tiles": 12802,
+     "down_mbps": 168.29,
+     "up_mbps": 25.14,
+     "latency_ms": 24.7
+    }
+   }
+  }
+ ]
+}

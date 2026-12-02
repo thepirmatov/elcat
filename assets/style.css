@@ -231,24 +231,24 @@ ol.tl .card { padding: 12px 14px; }
 /* =================== Dashboard redesign =================== */
 :root {
   --t-overview: #0284C7; --t-network: #0D9488; --t-legal: #7C3AED; --t-timeline: #CA8A04; --t-precedents: #DB2777;
-  --t-impact: #65A30D; --t-open: #EA580C; --t-contribute: #0891B2; --t-sources: #64748B;
+  --t-impact: #65A30D; --t-compare: #4F46E5; --t-open: #EA580C; --t-contribute: #0891B2; --t-sources: #64748B;
   --d1: #0D9488; --d2: #A8A29E; --d3: #DB2777; --d4: #CA8A04;
 }
 :root[data-theme="dark"], :root:not([data-theme="light"]) .force-none {
   --page: #090D17; --surface: #111726; --surface-2: #1A2235; --line: #222B40; --ring: rgba(148,163,184,.14); --ink-2: #B9C2D3; --muted: #7C879C;
   --t-overview: #7DD3FC; --t-network: #5EEAD4; --t-legal: #A78BFA; --t-timeline: #FDE047; --t-precedents: #F472B6;
-  --t-impact: #BEF264; --t-open: #FDBA74; --t-contribute: #67E8F9; --t-sources: #CBD5E1;
+  --t-impact: #BEF264; --t-compare: #A5B4FC; --t-open: #FDBA74; --t-contribute: #67E8F9; --t-sources: #CBD5E1;
   --d1: #5EEAD4; --d2: #475569; --d3: #F472B6; --d4: #FDE047;
 }
 @media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) {
   --page: #090D17; --surface: #111726; --surface-2: #1A2235; --line: #222B40; --ring: rgba(148,163,184,.14); --ink-2: #B9C2D3; --muted: #7C879C;
   --t-overview: #7DD3FC; --t-network: #5EEAD4; --t-legal: #A78BFA; --t-timeline: #FDE047; --t-precedents: #F472B6;
-  --t-impact: #BEF264; --t-open: #FDBA74; --t-contribute: #67E8F9; --t-sources: #CBD5E1;
+  --t-impact: #BEF264; --t-compare: #A5B4FC; --t-open: #FDBA74; --t-contribute: #67E8F9; --t-sources: #CBD5E1;
   --d1: #5EEAD4; --d2: #475569; --d3: #F472B6; --d4: #FDE047; } }
 
 [data-t="overview"] { --tc: var(--t-overview); } [data-t="network"] { --tc: var(--t-network); } [data-t="legal"] { --tc: var(--t-legal); }
 [data-t="timeline"] { --tc: var(--t-timeline); } [data-t="precedents"] { --tc: var(--t-precedents); } [data-t="impact"] { --tc: var(--t-impact); }
-[data-t="open"] { --tc: var(--t-open); } [data-t="contribute"] { --tc: var(--t-contribute); } [data-t="sources"] { --tc: var(--t-sources); }
+[data-t="compare"] { --tc: var(--t-compare); } [data-t="open"] { --tc: var(--t-open); } [data-t="contribute"] { --tc: var(--t-contribute); } [data-t="sources"] { --tc: var(--t-sources); }
 
 /* tinted cards: every card inside a topic view takes that topic's hue, in varying shades */
 section.view .card { --shade: 14; position: relative;
@@ -261,7 +261,7 @@ section.view .grid > .card:nth-child(4n), section.view .dash > .card:nth-child(4
 section.view .card[data-t] { --tc: var(--t-overview); }
 section.view .card[data-t="network"] { --tc: var(--t-network); } section.view .card[data-t="legal"] { --tc: var(--t-legal); } section.view .card[data-t="timeline"] { --tc: var(--t-timeline); }
 section.view .card[data-t="precedents"] { --tc: var(--t-precedents); } section.view .card[data-t="impact"] { --tc: var(--t-impact); } section.view .card[data-t="open"] { --tc: var(--t-open); }
-section.view .card[data-t="contribute"] { --tc: var(--t-contribute); } section.view .card[data-t="sources"] { --tc: var(--t-sources); }
+section.view .card[data-t="contribute"] { --tc: var(--t-contribute); } section.view .card[data-t="compare"] { --tc: var(--t-compare); } section.view .card[data-t="sources"] { --tc: var(--t-sources); }
 /* corner brackets */
 section.view .card::before, section.view .card::after { content: ""; position: absolute; width: 12px; height: 12px; pointer-events: none; opacity: .75; }
 section.view .card::before { top: 7px; left: 7px; border-top: 1.5px solid var(--tc, var(--accent)); border-left: 1.5px solid var(--tc, var(--accent)); border-top-left-radius: 4px; }
@@ -381,3 +381,9 @@ section.view[hidden] { display: none !important; }
   .dash .tile .src a { font-size: .7rem; padding: 5px 7px; }
   .tile-x { min-height: 0; }
 }
+
+/* regional comparison: gateway regime badges */
+.badge.gw { font-weight: 600; }
+.gw-single { background: color-mix(in srgb, var(--s2) 18%, transparent); }
+.gw-single_loosened, .gw-central_control { background: color-mix(in srgb, var(--s4) 20%, transparent); }
+.gw-opening, .gw-several { background: color-mix(in srgb, var(--s3) 20%, transparent); }

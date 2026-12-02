@@ -1,0 +1,79 @@
+{
+ "meta": {
+  "title": "Kyrgyzstan compared with Central Asia and other post-Soviet countries",
+  "compiled": "2026-12-02",
+  "note": "Speeds are computed by this project from Ookla Open Data with the same method as the Kyrgyz series (tools/ookla_region.py). Freedom scores, shutdown counts and prices are taken from the publishers named in each source. Freedom on the Net 2026 covers only 38 countries; for countries it dropped, the latest edition that covers them is shown with its year."
+ },
+ "groups": {"ca": ["KGZ", "KAZ", "UZB", "TJK", "TKM"], "other": ["RUS", "BLR", "UKR", "MDA", "ARM", "AZE", "GEO", "EST", "LVA", "LTU"]},
+ "names": {
+  "KGZ": {"en": "Kyrgyzstan", "ru": "Кыргызстан", "ky": "Кыргызстан"},
+  "KAZ": {"en": "Kazakhstan", "ru": "Казахстан", "ky": "Казакстан"},
+  "UZB": {"en": "Uzbekistan", "ru": "Узбекистан", "ky": "Өзбекстан"},
+  "TJK": {"en": "Tajikistan", "ru": "Таджикистан", "ky": "Тажикстан"},
+  "TKM": {"en": "Turkmenistan", "ru": "Туркменистан", "ky": "Түркмөнстан"},
+  "RUS": {"en": "Russia", "ru": "Россия", "ky": "Орусия"},
+  "BLR": {"en": "Belarus", "ru": "Беларусь", "ky": "Беларусь"},
+  "UKR": {"en": "Ukraine", "ru": "Украина", "ky": "Украина"},
+  "MDA": {"en": "Moldova", "ru": "Молдова", "ky": "Молдова"},
+  "ARM": {"en": "Armenia", "ru": "Армения", "ky": "Армения"},
+  "AZE": {"en": "Azerbaijan", "ru": "Азербайджан", "ky": "Азербайжан"},
+  "GEO": {"en": "Georgia", "ru": "Грузия", "ky": "Грузия"},
+  "EST": {"en": "Estonia", "ru": "Эстония", "ky": "Эстония"},
+  "LVA": {"en": "Latvia", "ru": "Латвия", "ky": "Латвия"},
+  "LTU": {"en": "Lithuania", "ru": "Литва", "ky": "Литва"}
+ },
+ "speed_unreliable_2026": {
+  "countries": ["RUS", "BLR"],
+  "note": "Speedtest samples in Russia and Belarus collapsed in 2026-Q3 (Russia fixed: 3,729,630 tests in 2025-Q2 vs 1,592 in 2026-Q3; Belarus: 155,937 vs 762). Their 2026 figures are not comparable and are greyed out.",
+  "source": "data/measurements/ookla-postsoviet-2025Q2-2026Q3.json"
+ },
+ "fotn": {
+  "note": "Freedom on the Net (Freedom House), 0-100, higher is freer. Free 70-100, Partly Free 40-69, Not Free 0-39. Tajikistan, Turkmenistan, Moldova, Latvia and Lithuania are not covered.",
+  "rows": {
+   "KGZ": {"score": 45, "prev": 47, "edition": 2026, "status": "PF", "src": ["https://freedomhouse.org/country/kyrgyzstan/freedom-net/2026", "https://oc-media.org/georgia-loses-free-internet-certification-in-freedom-house-report/"]},
+   "GEO": {"score": 68, "prev": 70, "edition": 2026, "status": "PF", "src": ["https://oc-media.org/georgia-loses-free-internet-certification-in-freedom-house-report/"]},
+   "UKR": {"score": 64, "edition": 2026, "status": "PF", "src": ["https://oc-media.org/georgia-loses-free-internet-certification-in-freedom-house-report/"]},
+   "BLR": {"score": 21, "edition": 2026, "status": "NF", "src": ["https://oc-media.org/georgia-loses-free-internet-certification-in-freedom-house-report/"]},
+   "RUS": {"score": 16, "edition": 2026, "status": "NF", "src": ["https://oc-media.org/georgia-loses-free-internet-certification-in-freedom-house-report/"]},
+   "KAZ": {"score": 37, "edition": 2025, "status": "NF", "src": ["https://en.orda.kz/kazakhstan-again-labeled-a-not-free-country-for-internet-freedom-9264/"]},
+   "UZB": {"score": 29, "prev": 27, "edition": 2025, "status": "NF", "src": ["https://freedomhouse.org/country/uzbekistan/freedom-net/2025"]},
+   "ARM": {"score": 72, "edition": 2025, "status": "F", "src": ["https://freedomhouse.org/country/armenia/freedom-net/2025"]},
+   "EST": {"score": 91, "edition": 2025, "status": "F", "src": ["https://en.orda.kz/kazakhstan-again-labeled-a-not-free-country-for-internet-freedom-9264/"]},
+   "AZE": {"score": 34, "edition": 2024, "status": "NF", "src": ["https://hetq.am/en/article/170223"]}
+  }
+ },
+ "shutdowns_2025": {
+  "note": "Access Now #KeepItOn 2025: 29 shutdowns in 7 countries of Eastern Europe and Central Asia. Access Now counts nationwide platform blocks as shutdowns (e.g. Latvia and Lithuania blocking VKontakte and Odnoklassniki under EU sanctions). * includes shutdowns imposed from across the border: Russia 19 includes 2 imposed by Ukraine; Ukraine 4 includes 3 imposed by Russia in occupied areas.",
+  "counts": {"RUS": 19, "UKR": 4, "BLR": 2, "KGZ": 1, "TKM": 1, "LVA": 1, "LTU": 1, "KAZ": 0, "UZB": 0, "TJK": 0, "MDA": 0, "ARM": 0, "AZE": 0, "GEO": 0, "EST": 0},
+  "cross_border": ["RUS", "UKR"],
+  "src": ["https://www.accessnow.org/wp-content/uploads/2026/03/KeepItOn-Internet-Shutdowns-2025-Annual-Report.pdf", "https://www.accessnow.org/press-release/breaking-records-breaking-connections-internet-shutdowns-in-eeca-in-2025/"]
+ },
+ "price_gb_2023": {
+  "note": "Average price of 1 GB of mobile data in US dollars, with global rank out of 237. 2023 edition, the latest on the publisher's page.",
+  "rows": {"KGZ": [0.17, 8], "RUS": [0.25, 15], "UKR": [0.27, 16], "MDA": [0.28, 19], "UZB": [0.30, 22], "KAZ": [0.41, 35], "BLR": [0.67, 66], "ARM": [0.98, 88], "EST": [1.15, 107], "LTU": [1.26, 117], "TJK": [1.65, 143], "AZE": [1.76, 147], "GEO": [1.91, 156], "LVA": [3.21, 197], "TKM": [11.42, 231]},
+  "src": ["https://bestbroadbanddeals.co.uk/mobiles/worldwide-data-pricing/"]
+ },
+ "gateways": [
+  {"id": "G-KGZ", "c": "KGZ", "regime": "single", "since": "2025-08-15",
+   "text": "Single state gateway. Since 15 Aug 2025 international traffic must pass through state-owned ElCat; by Nov 2026 most networks depend on it. IPNET and Beeline still bypass it through Kazakhstan.",
+   "status": "measured", "src": ["data/asn-map.json", "data/legal-timeline.json"]},
+  {"id": "G-TJK", "c": "TJK", "regime": "single_loosened", "since": "2016",
+   "text": "Single gateway. A state Unified Electronic Communications Centre (government decision of 30 Dec 2015) routes international traffic through Tajiktelecom. In 2023 the regulator let two mobile operators, MegaFon Tajikistan and Tcell, buy international capacity directly. A national exchange point, TJ-IX, opened in May 2025.",
+   "status": "media", "src": ["https://timesca.com/government-gets-full-control-of-internet-mobile-communication-in-tajikistan/", "https://www.intellinews.com/tajikistan-communications-regulator-loosening-monopoly-303422", "https://old.asiaplustj.info/en/news/tajikistan/society/20250523/tajikistan-launches-its-first-national-internet-traffic-exchange-point"]},
+  {"id": "G-TKM", "c": "TKM", "regime": "single", "since": "2000s",
+   "text": "Single state gateway. State-owned Turkmentelecom controls all international bandwidth; private providers were closed in the early 2000s.",
+   "status": "media", "src": ["https://pulse.internetsociety.org/blog/how-and-why-kazakhstan-and-turkmenistan-shut-down-the-internet", "https://opennet.net/sites/opennet.net/files/TM-November-14-2012.pdf"]},
+  {"id": "G-UZB", "c": "UZB", "regime": "opening", "since": "2025-09-18",
+   "text": "Opening up. For years private providers were barred by law from bypassing Uztelecom to reach the international internet. Cabinet Resolution No. 592 of 18 Sep 2025 lets mobile and fixed operators connect directly to foreign networks as a pilot until 1 Jan 2030, through connection centres run by a state network-management centre.",
+   "status": "media", "src": ["https://kun.uz/en/news/2025/09/20/uzbekistan-opens-direct-international-internet-access-to-telecom-operators", "https://freedomhouse.org/country/uzbekistan/freedom-net/2017"]},
+  {"id": "G-KAZ", "c": "KAZ", "regime": "several", "since": "2004",
+   "text": "Several carriers. No legal gateway monopoly since the 2004 telecoms law; Kazakhtelecom, Transtelecom and TNS-Plus all sell international transit, including to Kyrgyz networks. The state still ordered the 2022 blackout through the operators.",
+   "status": "media", "src": ["https://oecd.org/en/publications/improving-framework-conditions-for-the-digital-transformation-of-businesses-in-kazakhstan_368d4d01-en/full-report/component-7", "data/asn-map.json", "data/precedents.json"]},
+  {"id": "G-BLR", "c": "BLR", "regime": "single", "since": "2010",
+   "text": "Single state gateway. Beltelecom and the National Traffic Exchange Centre carry all international traffic. This is what made the 61-hour shutdown of August 2020 possible.",
+   "status": "media", "src": ["https://meduza.io/en/feature/2020/08/12/bye-bye-bynet", "https://www.hrw.org/news/2020/08/28/belarus-internet-disruptions-online-censorship"]},
+  {"id": "G-RUS", "c": "RUS", "regime": "central_control", "since": "2019",
+   "text": "Many carriers, central control. There is no single gateway, but the 2019 'sovereign internet' law puts Roskomnadzor-controlled filtering equipment (TSPU) inside operators' networks and lets the regulator take over routing in an emergency.",
+   "status": "media", "src": ["https://www.internetsociety.org/resources/internet-fragmentation/russias-sovereign-internet-law/", "https://en.zona.media/article/2026/04/07/russian_internet_censorship_2026"]}
+ ]
+}

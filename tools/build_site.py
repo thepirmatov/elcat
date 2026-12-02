@@ -21,6 +21,8 @@ atlas_out = J("data", "routing", "atlas-outbound-2026-12-01.json")
 ookla = J("data", "measurements", "ookla-kg-quarterly-2024Q1-2026Q3.json")
 peak = J("data", "measurements", "atlas-ping-peak-vs-night.json")
 config = J("data", "config.json")
+region = J("data", "region.json")
+ookla_region = J("data", "measurements", "ookla-postsoviet-2025Q2-2026Q3.json")
 content = {os.path.basename(p)[:-5]: json.load(open(p, encoding="utf-8")) for p in glob.glob(os.path.join(ROOT, "content", "*.json"))}
 
 # ---- names of networks used in charts -------------------------------------
@@ -129,7 +131,11 @@ PUBLISHERS = {"cbd.minjust.gov.kg": {"ru": "Минюст КР — база НП�
               "api.ioda.inetintel.cc.gatech.edu": "IODA (Georgia Tech)", "samenacouncil.org": "SAMENA Council",
               "pulse.internetsociety.org": "Internet Society Pulse", "meduza.io": "Meduza", "ifex.org": "IFEX",
               "www.rferl.org": "RFE/RL", "csometer.info": "CSO Meter", "www.article19.org": "ARTICLE 19",
-              "the-tech.media": "The Tech", "apps.db.ripe.net": "RIPE Database", "zakon.kg": "Zakon.kg"}
+              "the-tech.media": "The Tech", "apps.db.ripe.net": "RIPE Database", "zakon.kg": "Zakon.kg",
+              "oc-media.org": "OC Media", "en.orda.kz": "Orda.kz", "hetq.am": "Hetq", "timesca.com": "The Times of Central Asia",
+              "www.intellinews.com": "bne IntelliNews", "old.asiaplustj.info": "Asia-Plus", "kun.uz": "Kun.uz", "opennet.net": "OpenNet Initiative",
+              "oecd.org": "OECD", "www.internetsociety.org": "Internet Society", "en.zona.media": "Mediazona",
+              "bestbroadbanddeals.co.uk": "BestBroadbandDeals (ex-Cable.co.uk)"}
 WHAT = {s["url"]: s["what"] for s in asn["sources"]}
 urls = {}
 def walk(x, ctx):
@@ -144,7 +150,7 @@ def walk(x, ctx):
             urls.setdefault(u.rstrip(".,;"), set()).add(ctx)
         if re.fullmatch(r"data/[\w./-]+\.json", x):
             urls.setdefault(x, set()).add(ctx)
-for name, obj in (("network", asn), ("legal", legal), ("precedents", prec), ("impact", impact)):
+for name, obj in (("network", asn), ("legal", legal), ("precedents", prec), ("impact", impact), ("compare", region)):
     walk(obj, name)
 for lang, c in content.items():
     walk(c.get("summary", {}), "summary")
@@ -164,6 +170,7 @@ bundle = {
     "net": {"nodes": nodes, "graph": netgraph, "source": snap["source"]},
     "atlas_out": atlas_out, "ookla": ookla, "probes": probe_rows, "ioda": ioda,
     "sources": sources,
+    "region": region, "ookla_region": ookla_region,
 }
 cp = os.path.join(ROOT, "data", "crowd-results.json")
 if os.path.exists(cp):

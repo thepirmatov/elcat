@@ -14,6 +14,7 @@ assets/app.js         rendering, charts, network map, form
 assets/data.js        GENERATED bundle of data/ + content/ (do not edit)
 data/                 evidence base (JSON) with source URLs: edit these
   asn-map.json, legal-timeline.json, precedents.json, impact.json, config.json
+  region.json         comparison with Central Asia and other post-Soviet countries
   routing/            BGP snapshots, upstream history, Atlas traceroutes
   measurements/       Ookla, RIPE Atlas, IODA summaries
 content/ru.json       Russian texts (all sections)
@@ -40,6 +41,7 @@ Every item carries a verification status (`official_text`, `measured`, `media`, 
 To re-pull the measurements:
 - `tools/fetch_ripestat.sh` + `tools/analyze_exits.py`: BGP exit classification
 - `tools/ookla_kg.py`: Ookla quarterly speeds (needs `pip install duckdb`)
+- `tools/ookla_region.py`: Ookla speeds for the 15 post-Soviet countries (needs `pip install duckdb shapely`, plus country polygons from johan/world.geo.json)
 
 ## Reader speed-test form
 Set `submit_url` in `data/config.json` to your own endpoint, which receives JSON via POST. Leave it empty and the form only lets readers download or copy their record. Put your channel (Telegram bot, email) in `submit_channel_text`.

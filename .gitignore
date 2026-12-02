@@ -4,3 +4,7 @@
 *.pyc
 __pycache__/
 graph/node_modules/
+
+# press kit: kept local, not published
+press/
+press.html
