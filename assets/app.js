@@ -166,6 +166,28 @@
   const NUMRE = /-?\d+(?:[.,]\d+)?/;
   const countSpan = v => { const m = String(v).match(NUMRE); if (!m) return esc(v); const pre = String(v).slice(0, m.index), post = String(v).slice(m.index + m[0].length); return esc(pre) + "<span class='cu' data-to='" + m[0] + "'>" + esc(m[0]) + "</span>" + esc(post); };
   const daysTo = iso => Math.max(0, Math.ceil((new Date(iso + "T00:00:00+06:00") - new Date()) / 86400000));
+  // live countdown to the Resolution 756 schedule deadline: 27 Jan 2027, 00:00 Bishkek time (UTC+6)
+  // any future dated item gets the same live counter (dates are midnight Bishkek time)
+  const cdEnd = iso => new Date(iso + "T00:00:00+06:00").getTime();
+  const CD_END = cdEnd("2027-01-27");
+  const pad2 = n => String(n).padStart(2, "0");
+  const DAYW = { ru: { one: "день", few: "дня", many: "дней" }, en: { one: "day", other: "days" } };
+  const daysWord = n => { const w = DAYW[lang]; if (!w) return T("ui.days"); const f = new Intl.PluralRules(lang).select(n); return w[f] || w.many || w.other || T("ui.days"); };
+  const cdParts = (end = CD_END) => {
+    const t = Math.max(0, Math.floor((end - Date.now()) / 1000));
+    return { d: Math.floor(t / 86400), h: Math.floor(t % 86400 / 3600), m: Math.floor(t % 3600 / 60), s: t % 60 };
+  };
+  const liveText = end => { const p = cdParts(end); return p.d + " " + daysWord(p.d) + " " + pad2(p.h) + ":" + pad2(p.m) + ":" + pad2(p.s); };
+  setInterval(() => {
+    document.querySelectorAll(".live-cd").forEach(el => { if (el.offsetParent !== null) el.textContent = liveText(cdEnd(el.dataset.end)); });
+    const tile = document.querySelector(".tile-cd");
+    if (!tile || tile.offsetParent === null) return;
+    const p = cdParts(), d = tile.querySelector(".cd-d");
+    if (d && d.dataset.to !== String(p.d)) { d.dataset.to = p.d; d.textContent = p.d; const w = tile.querySelector(".cd-dw"); if (w) w.textContent = daysWord(p.d); }
+    tile.querySelector(".cd-h").textContent = pad2(p.h);
+    tile.querySelector(".cd-m").textContent = pad2(p.m);
+    tile.querySelector(".cd-s").textContent = pad2(p.s);
+  }, 1000);
   let donutKey = "after";
   function donutSVG(v) {
     const segs = [{ k: "elcat_only", c: "var(--d1)", l: T("ui.via_elcat") }, { k: "mixed", c: "var(--d2)", l: T("ui.mixed") }, { k: "no_elcat", c: "var(--d3)", l: T("ui.bypass") }];
@@ -188,8 +210,10 @@
     const s = T("summary"), hm = D.asn.headline;
     const kpiTopic = ["network", "network", "legal", "timeline", "impact", "precedents"];
     const kpis = s.kpis.map((x, i) => i === 3 ? "" : "<div class='card tile' data-t='" + kpiTopic[i] + "' style='--i:" + i + "'><div class='v'>" + countSpan(x.value) + "</div><div class='l'>" + esc(x.label) + "</div><div class='meta'>" + badge(x.status) + "</div>" + chips(x.src) + "</div>").join("");
-    const days = daysTo("2027-01-27");
-    const cd = "<div class='card tile tile-cd' data-t='timeline' style='--i:3'><div class='kick'>" + esc(T("ui.countdown_k")) + "</div><div class='v'><span class='cu' data-to='" + days + "'>" + days + "</span> <small>" + esc(T("ui.days")) + "</small></div><div class='l'>" + esc(s.kpis[3].label) + "</div><div class='meta'>" + badge(s.kpis[3].status) + "</div>" + chips(s.kpis[3].src) + "</div>";
+    const left = cdParts(), days = left.d;
+    const unit = (cls, v, k) => "<span class='cd-u'><b class='" + cls + "'>" + pad2(v) + "</b><small>" + esc(T("ui." + k)) + "</small></span>";
+    const cd = "<div class='card tile tile-cd' data-t='timeline' style='--i:3'><div class='kick'><i class='cd-dot' aria-hidden='true'></i>" + esc(T("ui.countdown_k")) + "</div><div class='v'><span class='cu cd-d' data-to='" + days + "'>" + days + "</span> <small class='cd-dw'>" + esc(daysWord(days)) + "</small></div>" +
+      "<div class='cd-live' aria-hidden='true'>" + unit("cd-h", left.h, "hours") + unit("cd-m", left.m, "minutes") + unit("cd-s", left.s, "seconds") + "</div><div class='l'>" + esc(s.kpis[3].label) + "</div><div class='meta'>" + badge(s.kpis[3].status) + "</div>" + chips(s.kpis[3].src) + "</div>";
     const fo = hm.foreign_handoff_as_share_of_paths.current_2026_11_29;
     const fbars = Object.entries(fo).slice(0, 5).map(([k, v]) => ({ l: k.replace(/^\d+ /, ""), v }));
     const ok = D.ookla.data, fx = ok.filter(r => r.type === "fixed").map(r => r.kyrgyzstan.down_mbps), mb = ok.filter(r => r.type === "mobile").map(r => r.kyrgyzstan.down_mbps);
@@ -235,7 +259,7 @@
     const f = ["all", "legal", "network", "precedent"].map(k => "<button data-tl='" + k + "' aria-pressed='" + (tlFilter === k) + "'>" + esc(T("ui.filter_" + k, k)) + "</button>").join("");
     const today = D.config.data_updated;
     const col = { legal: "var(--s7)", network: "var(--s1)", precedent: "var(--s2)" };
-    const li = timelineItems().map(x => "<li data-kind='" + x.kind + "' class='" + (String(x.date) > today ? "future" : "") + "' style='--c:" + col[x.kind] + "'" + (tlFilter !== "all" && tlFilter !== x.kind ? " hidden" : "") + "><div class='date'>" + esc(fdate(x.date)) + "</div>" + reg({ id: "t-" + x.id, title: x.title, text: x.text, status: x.status, src: x.src, kind: T("ui.filter_" + x.kind, x.kind), collapse: true }) + "</li>").join("");
+    const li = timelineItems().map(x => "<li data-kind='" + x.kind + "' class='" + (String(x.date) > today ? "future" : "") + "' style='--c:" + col[x.kind] + "'" + (tlFilter !== "all" && tlFilter !== x.kind ? " hidden" : "") + "><div class='date'>" + esc(fdate(x.date)) + (/^\d{4}-\d{2}-\d{2}$/.test(String(x.date)) && cdEnd(x.date) > Date.now() ? "<span class='live-cd' data-end='" + x.date + "'>" + liveText(cdEnd(x.date)) + "</span>" : "") + "</div>" + reg({ id: "t-" + x.id, title: x.title, text: x.text, status: x.status, src: x.src, kind: T("ui.filter_" + x.kind, x.kind), collapse: true }) + "</li>").join("");
     return block("timeline", "<div class='filters' role='group'>" + f + "</div><ol class='tl'>" + li + "</ol>");
   }
   document.addEventListener("click", e => {
@@ -589,13 +613,67 @@
     mountCharts();
     route(true);
   }
+  // ---------- section chips: arrows, mouse wheel and drag scrolling ----------
+  const navEl = document.getElementById("nav"), navL = document.getElementById("nav-l"), navR = document.getElementById("nav-r");
+  function updateNavArrows() {
+    const max = navEl.scrollWidth - navEl.clientWidth;
+    navL.hidden = navEl.scrollLeft <= 2;
+    navR.hidden = navEl.scrollLeft >= max - 2;
+  }
+  function centerActiveChip(behavior) {
+    const on = navEl.querySelector("a.on");
+    if (on) {
+      const r = on.getBoundingClientRect(), n = navEl.getBoundingClientRect();
+      navEl.scrollBy({ left: (r.left + r.width / 2) - (n.left + n.width / 2), behavior });
+    }
+    updateNavArrows();
+  }
+  navEl.addEventListener("scroll", updateNavArrows, { passive: true });
+  window.addEventListener("resize", updateNavArrows);
+  navL.addEventListener("click", () => navEl.scrollBy({ left: -navEl.clientWidth * 0.7, behavior: "smooth" }));
+  navR.addEventListener("click", () => navEl.scrollBy({ left: navEl.clientWidth * 0.7, behavior: "smooth" }));
+  // a vertical mouse wheel over the chips scrolls them sideways
+  navEl.addEventListener("wheel", e => {
+    if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+    const max = navEl.scrollWidth - navEl.clientWidth;
+    if (max <= 0) return;
+    if ((e.deltaY < 0 && navEl.scrollLeft <= 0) || (e.deltaY > 0 && navEl.scrollLeft >= max)) return;
+    e.preventDefault();
+    navEl.scrollLeft += e.deltaY;
+  }, { passive: false });
+  // click-and-drag with the mouse; a drag does not count as a click on a chip
+  let drag = null;
+  navEl.addEventListener("pointerdown", e => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    drag = { x: e.clientX, left: navEl.scrollLeft, moved: false, id: e.pointerId };
+  });
+  navEl.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.moved && Math.abs(dx) > 5) { drag.moved = true; navEl.classList.add("dragging"); navEl.setPointerCapture(drag.id); }
+    if (drag.moved) navEl.scrollLeft = drag.left - dx;
+  });
+  let swallowClick = false;
+  navEl.addEventListener("click", e => { if (swallowClick) { e.preventDefault(); e.stopPropagation(); } }, true);
+  const endDrag = () => {
+    if (drag && drag.moved) {
+      navEl.classList.remove("dragging");
+      swallowClick = true;
+      setTimeout(() => { swallowClick = false; }, 0);
+    }
+    drag = null;
+  };
+  navEl.addEventListener("pointerup", endDrag);
+  navEl.addEventListener("pointercancel", endDrag);
+  navEl.addEventListener("dragstart", e => e.preventDefault());
+
   // ---------- views (one topic per screen) ----------
   let curView = null;
   function showView(v, keepScroll) {
     if (!SECTIONS.includes(v)) v = "overview";
     document.querySelectorAll("#app > section.view").forEach(sec => { sec.hidden = sec.id !== v; });
     document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.sec === v));
-    const on = document.querySelector("#nav a.on"); if (on) on.parentNode.scrollTo({ left: on.offsetLeft - 16, behavior: curView ? "smooth" : "auto" });
+    centerActiveChip(curView ? "smooth" : "auto");
     const sec = document.getElementById(v);
     charts.forEach(c => { if (sec.contains(c.el)) redraw(c); });
     if (v === "network") drawNet();

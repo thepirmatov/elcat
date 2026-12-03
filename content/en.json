@@ -85,6 +85,9 @@
   "key_findings": "Key findings",
   "countdown_k": "Until the Resolution 756 deadline",
   "days": "days",
+  "hours": "h",
+  "minutes": "min",
+  "seconds": "s",
   "dossier_short": "Dossier"
  },
  "summary": {

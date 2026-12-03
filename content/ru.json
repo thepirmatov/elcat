@@ -85,6 +85,9 @@
   "key_findings": "Ключевые выводы",
   "countdown_k": "До срока по постановлению № 756",
   "days": "дней",
+  "hours": "ч",
+  "minutes": "мин",
+  "seconds": "сек",
   "dossier_short": "Досье"
  },
  "summary": {

@@ -54,7 +54,18 @@ header.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srg
 .seg button { border: 0; background: none; padding: 4px 10px; border-radius: 999px; cursor: pointer; font-size: .82rem; font-weight: 600; color: var(--ink-2); }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--page); }
 .iconbtn { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; width: 34px; height: 34px; cursor: pointer; display: grid; place-items: center; }
-nav.chips { display: flex; gap: 6px; overflow-x: auto; padding: 0 16px 10px; max-width: var(--maxw); margin: 0 auto; scrollbar-width: none; }
+.navwrap { position: relative; max-width: var(--maxw); margin: 0 auto; }
+nav.chips { display: flex; gap: 6px; overflow-x: auto; padding: 0 16px 10px; scrollbar-width: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+nav.chips.dragging { cursor: grabbing; scroll-behavior: auto; }
+nav.chips.dragging a { pointer-events: none; }
+nav.chips a { -webkit-user-drag: none; }
+.navarrow { position: absolute; top: 0; bottom: 10px; width: 52px; border: 0; padding: 0; cursor: pointer; z-index: 1; display: flex; align-items: center; color: var(--ink); }
+.navarrow[hidden] { display: none; }
+.navarrow.l { left: 0; justify-content: flex-start; padding-left: 8px; background: linear-gradient(to right, var(--page) 45%, transparent); }
+.navarrow.r { right: 0; justify-content: flex-end; padding-right: 8px; background: linear-gradient(to left, var(--page) 45%, transparent); }
+.navarrow span { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); display: grid; place-items: center; font-size: 1.2rem; line-height: 1; padding-bottom: 2px; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+.navarrow:hover span { border-color: var(--ink-2); }
+@media (pointer: coarse) { .navarrow { width: 36px; } .navarrow span { display: none; } nav.chips { cursor: auto; } }
 nav.chips::-webkit-scrollbar { display: none; }
 nav.chips a { flex: none; text-decoration: none; color: var(--ink-2); font-size: .88rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
 nav.chips a.on { color: var(--page); background: var(--ink); border-color: var(--ink); }
@@ -147,6 +158,9 @@ ol.tl li::before { content: ""; position: absolute; left: -26px; top: 18px; widt
 ol.tl .date { font-size: .8rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
 ol.tl li.future { opacity: .9; }
 ol.tl li.future .card { border-style: dashed; }
+.live-cd { display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; padding: 1px 8px; border-radius: 999px; font-size: .78rem; font-weight: 700; color: var(--t-timeline, var(--ink)); background: color-mix(in srgb, var(--t-timeline, var(--ink)) 12%, transparent); font-variant-numeric: tabular-nums; }
+.live-cd::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #ef4444; animation: cdpulse 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .live-cd::before { animation: none; } }
 
 /* legal powers */
 .power dl { display: grid; grid-template-columns: 1fr; gap: 2px; margin: 8px 0 0; }
@@ -294,6 +308,13 @@ nav.chips a.on::before { background: #0B0F1A; }
 .ans p { margin: 0; }
 .btn.cta { align-self: flex-start; background: var(--tc); color: #0B0F1A; text-decoration: none; margin-top: 4px; }
 .tile-cd .v { color: var(--t-timeline); }
+.tile-cd .cd-live { display: flex; gap: 14px; margin: 8px 0 2px; font-variant-numeric: tabular-nums; }
+.tile-cd .cd-u { display: inline-flex; align-items: baseline; gap: 3px; }
+.tile-cd .cd-u b { font-size: 1.35rem; font-weight: 750; color: var(--t-timeline); letter-spacing: -.01em; }
+.tile-cd .cd-u small { font-size: .78rem; font-weight: 600; color: var(--ink-2); }
+.tile-cd .cd-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #ef4444; margin-right: 7px; vertical-align: 1px; animation: cdpulse 1.6s ease-in-out infinite; }
+@keyframes cdpulse { 0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(239,68,68,.55); } 50% { opacity: .55; box-shadow: 0 0 0 5px rgba(239,68,68,0); } }
+@media (prefers-reduced-motion: reduce) { .tile-cd .cd-dot { animation: none; } }
 
 /* donut */
 .donut { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
